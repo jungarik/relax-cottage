@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+# Local model backups and generated exports
+/models/house_before_*.ifc
+/models/house_restored_preview.blend
+/models/kitchen_saved_*.blend
+/models/kitchen_layout_*.blend
+/exports/*
+!/exports/.gitkeep

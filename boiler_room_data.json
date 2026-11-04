@@ -1,0 +1,36 @@
+{
+  "id": "boiler_room",
+  "units": "mm",
+  "adjacency": {
+    "bathroom_side": "C",
+    "offset_along_wall": 0
+  },
+  "room": {
+    "dimension_reference": "interior_clear",
+    "length_along_bathroom_wall_C": 2000,
+    "depth_away_from_bathroom_wall_C": 4000,
+    "height": null,
+    "finished_floor_offset_from_bathroom": 0,
+    "exterior_wall_thickness": 300,
+    "exterior_wall_thickness_basis": "assumed_same_as_bathroom",
+    "ceiling": {
+      "type": "single_slope",
+      "height_at_wall_A": 2700,
+      "height_at_wall_B": 2200
+    }
+  },
+  "entrance": {
+    "user_wall_reference": "bathroom_D",
+    "access_from": "bathroom",
+    "offset": 500,
+    "width": 800,
+    "height": 2000,
+    "physical_wall": "shared_bathroom_C_boiler_room_D",
+    "offset_reference": "from_wall_A_inside_face_along_positive_Y_to_near_opening_edge"
+  },
+  "services": {
+    "supplies_hot_water": true,
+    "supplies_cold_water": true,
+    "water_exit_positions": null
+  }
+}

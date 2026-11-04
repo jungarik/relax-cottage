@@ -1,0 +1,163 @@
+{
+  "id": "bathroom",
+  "units": "mm",
+  "purpose": "survey_input_for_house_ifc",
+  "room": {
+    "dimension_reference": "interior_clear",
+    "length_along_kitchen_wall_C": 2000,
+    "depth_away_from_kitchen_wall_C": 4000,
+    "height_from_finished_floor": null,
+    "finished_floor_offset_from_kitchen": 20,
+    "exterior_wall_thickness": 300,
+    "ceiling": {
+      "type": "single_slope",
+      "height_at_wall_A": 2700,
+      "height_at_wall_B": 2200
+    }
+  },
+  "adjacency": {
+    "kitchen_wall": "C",
+    "offset_from_kitchen_corner_A_C_along_positive_Y": 0
+  },
+  "entrance": {
+    "access_from": "outdoor_yard",
+    "wall": "A",
+    "offset": 0,
+    "width": 900,
+    "height": 2100,
+    "swing": null,
+    "offset_reference": "right_inside_corner_next_to_kitchen"
+  },
+  "fixture_layout": {
+    "toilet": {
+      "wall": "B",
+      "distance_from_kitchen_wall_C": null,
+      "measurement_reference": null,
+      "model": null,
+      "width": null,
+      "projection": null,
+      "placement_rule": "center_between_partition_toilet_face_and_countertop_support_panel_outer_face",
+      "cistern": {
+        "required": true,
+        "model": null,
+        "dimensions": null
+      }
+    },
+    "countertop": {
+      "gap_after_toilet": null,
+      "gap_reference": "derived_farthest_toilet_edge_to_panel_outer_face",
+      "end_wall": "bathroom_C",
+      "wall": "B",
+      "depth": 600,
+      "top_height": 900,
+      "module_span": 1400,
+      "support_panel": {
+        "side": "washer_exposed_end",
+        "extends_to_floor": true,
+        "thickness": null
+      },
+      "thickness": 38
+    },
+    "preview": {
+      "status": "illustrative_only",
+      "toilet_width": 380,
+      "toilet_projection": 650,
+      "toilet_height": 420,
+      "module_order": [
+        "washer",
+        "sink"
+      ],
+      "mirror_height": 600,
+      "mirror_gap": 150,
+      "mirror_thickness": 6,
+      "support_panel_thickness": 18,
+      "toilet_cistern": {
+        "width": 380,
+        "depth": 180,
+        "height": 350,
+        "mount": "visible_at_rear"
+      }
+    },
+    "under_counter": {
+      "washer_width": 600,
+      "sink_module_width": 800,
+      "order": [
+        "washer",
+        "sink"
+      ]
+    },
+    "mirror": {
+      "wall": "B",
+      "length_reference": "full_countertop",
+      "height": null,
+      "bottom_height": null
+    },
+    "shower": {
+      "type": "floor_level",
+      "partition": {
+        "between": "toilet_and_shared_kitchen_wall_C",
+        "offset": 1200,
+        "offset_reference": "bathroom_face_of_shared_wall_to_shower_side_of_partition",
+        "thickness": 100,
+        "projection_from_wall_B": 900,
+        "height": null,
+        "height_reference": "to_sloped_ceiling"
+      },
+      "fittings": {
+        "manufacturer": "GROHE",
+        "series": "Grohtherm 800",
+        "preview_reference_article": "34558000",
+        "toilet_side": "hygiene_hand_shower",
+        "shower_side": "regular_hand_shower",
+        "toilet_side_mount_height": null,
+        "shower_side_mount_height": null,
+        "preview_heights_mm": {
+          "toilet_side": 700,
+          "shower_side": 1100
+        }
+      },
+      "curb": {
+        "height": 100,
+        "width": 100,
+        "length_reference": "clear_span_partition_to_shared_kitchen_wall_C",
+        "placement": "flush_with_partition_free_end_extending_into_shower"
+      }
+    },
+    "basin": {
+      "mount": "countertop_vessel",
+      "width": 600,
+      "depth": 400,
+      "height": 150,
+      "placement": "centered_on_sink_cabinet",
+      "model": null,
+      "mixer": {
+        "manufacturer": "GROHE",
+        "series": "BauLoop New XL",
+        "reference_article": "23764001",
+        "placement": "countertop_behind_basin_on_centerline",
+        "mount_offset_from_wall_B": null,
+        "preview_offset_from_wall_B": 50
+      }
+    }
+  },
+  "service_layout": {
+    "sockets": {
+      "count": 3,
+      "wall": "B",
+      "placement": "between_mirror_and_countertop_centered_on_washer_bay",
+      "mount_height": null
+    },
+    "radiator": {
+      "width": 600,
+      "depth": 100,
+      "height": 500,
+      "user_wall_reference": "C adjacent near bathroom entry",
+      "wall": "shared_kitchen_wall_C_bathroom_face",
+      "door_reference": "yard_entrance_inside_wall_A_plane_to_near_edge",
+      "mount_height": null,
+      "door_offset": 200,
+      "preview_floor_clearance": 100,
+      "rear_wall_clearance": 30
+    }
+  }
+}

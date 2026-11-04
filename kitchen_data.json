@@ -1,0 +1,265 @@
+{
+  "units": "mm",
+  "coordinate_system": {
+    "x": "along wall A, left to right",
+    "y": "into room",
+    "z": "above finished floor"
+  },
+  "room": {
+    "dimension_reference": "interior_clear",
+    "width": 8000,
+    "depth": 3000,
+    "height": 2900,
+    "wall_thickness": 300
+  },
+  "openings": [
+    {
+      "id": "window_left",
+      "type": "window",
+      "wall": "A",
+      "offset_from_left": 700,
+      "width": 1400,
+      "height": 1400,
+      "sill_height": 900
+    },
+    {
+      "id": "door",
+      "type": "door",
+      "wall": "A",
+      "offset_from_left": 2900,
+      "width": 900,
+      "height": 2100,
+      "opening_direction": "right",
+      "swing": "outward"
+    },
+    {
+      "id": "window_right",
+      "type": "window",
+      "wall": "A",
+      "offset_from_left": 5000,
+      "width": 1400,
+      "height": 1400,
+      "sill_height": 900
+    }
+  ],
+  "furniture": [
+    {
+      "id": "peninsula",
+      "type": "peninsula",
+      "length": 2000,
+      "width": 1200,
+      "height": 900,
+      "attachment": {
+        "wall": "B",
+        "wall_description": "blank wall opposite windows",
+        "attached_edge_length": 1200,
+        "projection_from_wall": 2000,
+        "offset_along_wall": null
+      },
+      "position": null,
+      "planned_equipment": [
+        "hob",
+        "sink"
+      ],
+      "seating": {
+        "side": "opposite_working_side",
+        "seats": 3
+      },
+      "clearance_to_wall_A": 1000,
+      "clearance_to_tall_units": 1200,
+      "placement_rule": "left edge X = tall_units total installed depth + 1200; Y from 1000 to 3000; exact X pending selection of exact installed depth",
+      "working_side": "towards_wall_C",
+      "working_modules": [
+        {
+          "id": "module_200",
+          "type": "cabinet",
+          "length_along_peninsula": 200,
+          "offset_from_wall_B": 0,
+          "depth": null,
+          "height": null,
+          "function": null
+        },
+        {
+          "id": "hob_module",
+          "type": "hob_cabinet",
+          "length_along_peninsula": 600,
+          "offset_from_wall_B": 200,
+          "depth": null,
+          "height": null,
+          "appliance": "hob"
+        },
+        {
+          "id": "prep_drawers",
+          "type": "drawer_cabinet",
+          "length_along_peninsula": 600,
+          "offset_from_wall_B": 800,
+          "depth": null,
+          "height": null,
+          "function": "food_preparation"
+        },
+        {
+          "id": "sink_module",
+          "type": "sink_cabinet",
+          "length_along_peninsula": 600,
+          "offset_from_wall_B": 1400,
+          "depth": null,
+          "height": null,
+          "appliance": "sink"
+        }
+      ],
+      "working_module_order": "from wall B towards free end (negative Y)",
+      "unallocated_length": 0,
+      "height_reference": "finished_floor_to_countertop_top"
+    },
+    {
+      "id": "tall_units_C",
+      "type": "tall_storage_run",
+      "wall": "C",
+      "run_length": 3000,
+      "depth": null,
+      "height": null,
+      "planned_equipment": [
+        "refrigerator",
+        "electric_oven",
+        "microwave",
+        "dishwasher"
+      ],
+      "storage": true,
+      "module_layout": null,
+      "depth_range": {
+        "min": 600,
+        "max": 630,
+        "status": "confirmed_range",
+        "includes_installation_clearances": null
+      }
+    }
+  ],
+  "appliances": [
+    {
+      "id": "dishwasher",
+      "type": "dishwasher",
+      "location": "tall_units_C",
+      "status": "location_confirmed",
+      "width": null,
+      "depth": null,
+      "height": null
+    },
+    {
+      "id": "hob",
+      "type": "gas_hob",
+      "location": "peninsula",
+      "burners": 4,
+      "cabinet_module_width": 600,
+      "width": null,
+      "depth": null,
+      "height": null,
+      "model": null,
+      "placement": {
+        "side": "towards_wall_C",
+        "offset_from_wall_B": 200,
+        "offset_reference": "nearest_edge_of_hob_cabinet_module",
+        "position": null,
+        "module_id": "hob_module"
+      }
+    },
+    {
+      "id": "refrigerator",
+      "type": "refrigerator",
+      "installation": "built_in",
+      "location": "tall_units_C",
+      "width": null,
+      "depth": null,
+      "height": null,
+      "model": null
+    }
+  ],
+  "electrical": [],
+  "plumbing": [],
+  "project": {
+    "type": "detached_summer_kitchen_studio",
+    "studio_within_existing_room": true,
+    "only_entrance": "door",
+    "wall_A_faces": "outdoor_yard"
+  },
+  "walls": {
+    "A": {
+      "description": "windows and yard entrance",
+      "axis": "y",
+      "coordinate": 0
+    },
+    "B": {
+      "description": "blank wall opposite A",
+      "axis": "y",
+      "coordinate": 3000
+    },
+    "C": {
+      "description": "left wall at X=0",
+      "axis": "x",
+      "coordinate": 0
+    },
+    "D": {
+      "description": "right wall at X=room.width",
+      "axis": "x",
+      "coordinate": 8000
+    }
+  },
+  "layout_preview": {
+    "status": "preliminary_not_fabrication",
+    "tall_run_depth": 630,
+    "tall_run_height": 2400,
+    "working_cabinet_depth": 600,
+    "countertop_thickness": 40,
+    "plinth_height": 100,
+    "rear_storage_depth": 300,
+    "knee_space": 300,
+    "module_gap": 3,
+    "wall_C_modules_from_A": [
+      {
+        "id": "fridge",
+        "length": 600
+      },
+      {
+        "id": "storage",
+        "length": 600
+      },
+      {
+        "id": "oven_microwave",
+        "length": 600
+      },
+      {
+        "id": "dishwasher",
+        "length": 600
+      },
+      {
+        "id": "storage_B",
+        "length": 600
+      }
+    ],
+    "seat_width": 450,
+    "seat_depth": 450,
+    "seat_height": 650,
+    "seat_center_beyond_counter": 200,
+    "note": "630 mm is approved for preliminary layout. All other unconfirmed dimensions here are illustrative assumptions only. Five nominal 600 mm modules omit fillers and installation tolerances. Appliance blocks are cabinet envelopes, not appliance dimensions.",
+    "appliance_fronts": {
+      "note": "Illustrative fronts and maximum opening envelopes; not manufacturer dimensions. All heights from finished floor.",
+      "front_thickness": 20,
+      "fridge_split_height": 800,
+      "oven_bottom": 900,
+      "oven_height": 600,
+      "microwave_bottom": 1500,
+      "microwave_height": 380,
+      "dishwasher_bottom": 100,
+      "dishwasher_height": 760,
+      "opening_projection": {
+        "fridge": 600,
+        "oven_microwave": 500,
+        "dishwasher": 650
+      },
+      "opening_height": {
+        "fridge": 1000,
+        "oven_microwave": 900,
+        "dishwasher": 100
+      }
+    }
+  }
+}

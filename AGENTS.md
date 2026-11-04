@@ -1,0 +1,77 @@
+# Kitchen design
+
+Use Blender with Bonsai and IfcOpenShell Python to author and validate the IFC4 model.
+Use models/house.ifc as the source of truth for BIM geometry, placements, equipment and engineering systems. IFC length units are millimeters. Convert to meters only at Blender or SI API boundaries. kitchen_data.json is the historical bootstrap input and still feeds the legacy Blender preview.
+Room width and depth are confirmed clear internal dimensions measured between the inner wall surfaces. Wall thickness extends outward from this interior footprint. Room height is measured from the finished floor to the ceiling.
+Wall A contains, from left to right: window_left, door, window_right.
+X runs along Wall A from left to right, Y into the room, Z above finished floor.
+Unknown measurements are null. Never replace missing measurements with invented values without clearly labeling a separate demonstration.
+Keep geometry, furniture, electrical, plumbing and rendering in their corresponding scripts.
+Generated Blender scenes belong in models/ and exported images and drawings in exports/.
+Preserve existing user files. Validate measurements before generating geometry.
+
+## Confirmed layout requirements
+- This is a detached summer kitchen/studio, entirely within the existing 8000 x 3000 mm clear interior; no adjoining room is being incorporated.
+- Wall A windows and its door face the outdoor yard. This door is the only entrance.
+- The peninsula footprint is 2000 x 1200 mm. Its 1200 mm edge attaches to a blank wall, so it projects 2000 mm into the room perpendicular to that wall.
+- The peninsula attaches to wall B (opposite the windows). Its exact offset along B remains unknown; keep it null. Countertop top height is confirmed at 900 mm above the finished floor. Its left edge is constrained to the installed depth of wall C tall units plus a 1200 mm clear aisle. The nominal clearance from its free end to wall A is 1000 mm, before any protrusions or door swing.
+- The user requests a hob and sink on the peninsula, with seating on the opposite side. The dishwasher is confirmed in the wall C cabinetry, not on the peninsula; its exact module position and mounting height remain unknown. The electric oven has been moved to the wall C tall units, along with a microwave, for convenient mounting height. Equipment fit and service routes remain to be resolved. Seating count is confirmed as three.
+- Record newly confirmed project requirements in models/house.ifc. Treat the requirements below as the migration baseline and defer to the IFC if later revisions differ.
+
+## Wall identification
+- A: yard-facing wall with windows and entrance, interior plane Y=0.
+- B: blank wall opposite A, interior plane Y=room.depth (3000 mm).
+- C: left short wall, interior plane X=0.
+- D: right short wall, interior plane X=room.width (8000 mm).
+- Left and right refer to the project coordinate system; identifiers do not change with the viewing direction.
+
+## Wall C tall units and aisle
+- Provide a refrigerator and storage tall units along the full 3000 mm length of wall C; include the electric oven, microwave and dishwasher. Module widths, appliance models and mounting heights are unknown.
+- The user confirmed a 600-630 mm depth range for wall C cabinetry/appliances. Keep the exact depth null until selected. Installed depth must account for the selected refrigerator, fronts and installation clearances.
+- Maintain 1200 mm clear from the tall-unit fronts to the nearest peninsula edge. This gives a provisional peninsula X start of 1800-1830 mm and X end of 3000-3030 mm. These are derived ranges, not confirmed placement coordinates.
+
+- Dishwasher placement in wall C cabinetry is confirmed. Leave its dimensions, exact module position and mounting height unset in IFC until selected; coordinate water supply and drainage with this location.
+
+## Confirmed equipment and seating details
+- Peninsula seating: 3 people on the side opposite the working side. The working side faces wall C.
+- Hob: gas, 4 burners, sized for a 600 mm cabinet module. Actual appliance dimensions, cutout and model remain unknown; 600 mm is not an assumed cutout dimension.
+- Working-side module order from wall B towards the free peninsula end (negative Y): a 200 mm cabinet module, followed by a 600 mm hob cabinet module. The 200 mm offset is to the hob cabinet module edge, not the appliance or cutout. The next module is a 600 mm drawer cabinet / preparation zone (offset 800 mm), followed by a 600 mm sink cabinet at the free end (offset 1400 mm). The confirmed module sequence is 200 + 600 + 600 + 600 = 2000 mm; no length remains unallocated. Actual sink dimensions and cutout remain unknown. Module depths, cabinet carcass heights, countertop thickness and exact hob/cutout placement remain unknown; this module offset is not a validated gas hob installation clearance.
+- Refrigerator: built-in, in wall C cabinetry; model and dimensions remain unknown.
+- Yard entrance door swings outward. Retain the existing right opening_direction value; its hinge/viewing convention has not been clarified.
+
+- Peninsula countertop height is 900 mm from finished floor to the top surface. This includes plinth, cabinet and countertop; do not use 900 mm as the cabinet carcass height. Countertop thickness and component heights remain unknown.
+
+## Preliminary furniture preview
+- User approved a 630 mm wall C block depth for preliminary layout, producing peninsula X=1830..3030 mm with a 1200 mm aisle. Final installed depth is still subject to appliance selection.
+- Use layout_preview in kitchen_data.json for explicitly illustrative dimensions only. These are not fabrication specifications and must not replace unknown final dimensions.
+- Preview wall C from A to B: five nominal 600 mm bays for fridge, storage, oven/microwave, dishwasher, storage. Fillers and appliance installation details are unresolved.
+- Preview working cabinet depth 600 mm, rear storage 300 mm and knee space 300 mm; these remain proposals. Three seat blocks are illustrative.
+
+## Illustrative appliance-front study
+- furniture.py adds flush fronts and wire opening envelopes using layout_preview.appliance_fronts. Projections (fridge 600, oven 500, dishwasher 650 mm) and installation heights are assumptions, not selected appliance specifications.
+- The reported remaining aisle is a simple 1200 mm minus assumed projection, not full door-sweep, body-space or collision validation. Leave unknown appliance dimensions unset in IFC.
+
+## BIM workflow
+- scripts/bootstrap_ifc.py reads the historical JSON once and writes a verified IFC4 model. It refuses to overwrite an existing house.ifc. Continue editing the accepted IFC through Bonsai or IfcOpenShell and retain product GlobalIds across revisions.
+- Keep the detached summer kitchen as its own IfcBuilding on the site. Kitchen axes are local and its surveyed position on the site is unknown. Add the main house as a separate building when its survey is available.
+- The IFC records measured space, walls and openings. Door and window fillings carry identity and placement while frame and leaf geometry are unresolved. The floor and ceiling elevations describe reference levels. Structural layers and thicknesses remain unset.
+- Preserve confirmed furniture and equipment requirements in IFC property sets. Leave unknown parameters unset. Keep illustrative furniture, seat blocks and door opening envelopes in the legacy Blender previews until mounting dimensions are confirmed.
+- Model future electrical, plumbing, heating and structural elements in IFC using suitable classes and relationships. Derive drawings, quantities and checks from the saved IFC revision and write outputs under exports/.
+- Use a separate models/house_render.blend for EEVEE/Cycles presentation. Refresh derived geometry from IFC by GlobalId and retain render materials, lights, cameras and textures in the Blender file. Use Blender MCP for visual checks and Blender automation.
+- Keep bathroom survey input in bathroom_data.json in millimeters. The bathroom adjoins the kitchen on side C. Leave unknown measurements unset and use models/house.ifc for the coordinated BIM model after import.
+- The bathroom has its own entrance from the yard on its yard-facing wall A. The opening is 900 x 2100 mm at zero offset from the right inside corner beside kitchen wall C, viewed from the yard. Swing remains unknown.
+- Bathroom clear dimensions are 2000 mm along C and 4000 mm away from C, with a sloped ceiling, 2700 mm at A and 2200 mm at B. The finished floor is 20 mm above the kitchen floor and the exterior walls are 300 mm thick. The bathroom starts at Y=0 and shares existing kitchen wall C. The coordinated geometry is in house.ifc.
+- Center the toilet along wall B between the toilet-facing shower partition face and the outer face of the countertop support panel. Countertop depth is 600 mm and its top is 900 mm above the bathroom finished floor. Actual toilet dimensions remain unknown. Bathroom countertop thickness is 38 mm, giving 862 mm to its underside.
+- Under the bathroom countertop provide a 600 mm washer bay and an 800 mm sink cabinet. A mirror runs along the full countertop length on wall B. Mirror height/level remains open; preview choices are illustrative.
+- Bathroom countertop spans the 600 mm washer and 800 mm sink cabinet, plus a floor-reaching support panel at the exposed washer end. Fit the countertop and mirror flush to bathroom end wall C. Derive the toilet-to-panel gap from the selected toilet width and panel thickness. Mirror length follows countertop. Panel thickness is unknown; preview uses 18 mm.
+- Floor-level bathroom shower: 100 mm partition, 900 mm projection from wall B and a top following the sloped ceiling from 2200 mm at B to 2425 mm at its free end. Its shower-facing face is 1200 mm from the bathroom face of the shared kitchen wall C, giving a 1200 mm clear shower width. Drain and floor build-up remain unspecified.
+- Bathroom vessel basin: 600 mm wide, 400 mm deep and 150 mm high, centered on the sink cabinet and seated on the countertop. The bowl shape is illustrative until a model is selected.
+- Partition fittings: GROHE Grohtherm 800 for hygiene spray on the toilet side and regular shower on the opposite side. Preview uses article 34558000 and illustrative mounting heights of 700 and 1100 mm above bathroom finished floor. Final article, spray heads, heights and plumbing connections remain to be confirmed.
+- Shower curb: 100 mm high and 100 mm wide across the full 1200 mm clear span between partition and shared kitchen wall C. Align its approach face with the partition free end and extend its width into the shower.
+- Bathroom ceiling slopes linearly from 2700 mm at A to 2200 mm at B across the 2000 mm clear depth along Y. Fit the exterior side wall and shower partition to the ceiling plane. Retain the full shared kitchen wall C.
+- Bathroom toilet requires a cistern. Show a visible rear cistern in the Blender preview with illustrative dimensions until a model is selected.
+- Boiler room is planned on the bathroom C side and will supply hot and cold water. See boiler_room_data.json for survey input. The bathroom-to-boiler door is through the shared wall (bathroom C / boiler room D), 800 x 2000 mm, offset 500 mm along +Y from inside wall A to the near opening edge. Existing sewer location and elevations await field measurements.
+- Boiler room clear plan is 4000 x 2000 mm, same floor level as the bathroom, with the same ceiling slope from 2700 mm at A to 2200 mm at B. Exterior walls use 300 mm, assumed to match the bathroom.
+- Bathroom basin mixer is a countertop-mounted GROHE BauLoop New XL, reference article 23764001, behind the vessel basin on its centerline. Preview uses a 50 mm wall B offset. Final mounting and drill coordinates remain open.
+- Bathroom services: three outlets centered above the washer bay between countertop and mirror; final mounting and electrical design pending. Radiator 600 x 100 x 500 mm near the entrance, on the bathroom face of shared kitchen wall C. Its near edge is 200 mm from the inside plane of yard entrance wall A. Final mounting height remains open; preview floor clearance is 100 mm.
+- Bathroom radiator rear face is 30 mm clear of the shared wall. With its 100 mm body depth the front projects 130 mm into the room.
