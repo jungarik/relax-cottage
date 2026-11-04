@@ -75,3 +75,9 @@ Preserve existing user files. Validate measurements before generating geometry.
 - Bathroom basin mixer is a countertop-mounted GROHE BauLoop New XL, reference article 23764001, behind the vessel basin on its centerline. Preview uses a 50 mm wall B offset. Final mounting and drill coordinates remain open.
 - Bathroom services: three outlets centered above the washer bay between countertop and mirror; final mounting and electrical design pending. Radiator 600 x 100 x 500 mm near the entrance, on the bathroom face of shared kitchen wall C. Its near edge is 200 mm from the inside plane of yard entrance wall A. Final mounting height remains open; preview floor clearance is 100 mm.
 - Bathroom radiator rear face is 30 mm clear of the shared wall. With its 100 mm body depth the front projects 130 mm into the room.
+
+## Kitchen variant 01
+- Applies to branch kitchen/variant-01. This layout supersedes the historical kitchen module sequence above. Keep kitchen_data.json as the baseline survey and bootstrap snapshot.
+- Center the 600 mm gas hob module lengthwise on the peninsula, with its axis 1000 mm from B, on the working side facing C.
+- Wall C combines the refrigerator and an adjacent oven/microwave tower with three 600 mm base modules. Center the sink on the middle base module. Upper cabinet depth is 400 mm.
+- The preview places the refrigerator and tower near A and the dishwasher in the base bay nearest the tower. Cabinet heights, exact appliance dimensions and service points are illustrative or pending.
