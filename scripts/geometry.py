@@ -168,9 +168,9 @@ def build_bathroom_entrance_door():
         ('lower infill',(x+125,x+w-125,y+4,y+61,z+120,transom_z-30),infill),
         ('upper infill',(x+125,x+w-125,y+4,y+61,transom_z+30,z+h-125),infill),
         ('horizontal transom',(x+65,x+w-65,y+3,y+62,transom_z-30,transom_z+30),white),
-        ('handle plate left yard view',(x+78,x+110,y-10,y+4,handle_z-90,handle_z+90),metal),
-        ('handle stem',(x+86,x+102,y-45,y-8,handle_z-8,handle_z+8),metal),
-        ('handle lever',(x+86,x+205,y-48,y-33,handle_z-8,handle_z+8),metal),
+        ('handle plate right yard view',(x+w-110,x+w-78,y-10,y+4,handle_z-90,handle_z+90),metal),
+        ('handle stem',(x+w-102,x+w-86,y-45,y-8,handle_z-8,handle_z+8),metal),
+        ('handle lever',(x+w-205,x+w-86,y-48,y-33,handle_z-8,handle_z+8),metal),
     ]:
         obj = box(collection, 'PREVIEW yard door ' + label, b)
         obj.data.materials.append(material)
