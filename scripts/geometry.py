@@ -179,3 +179,43 @@ def build_bathroom_entrance_door():
     collection['SourceGlobalId'] = door.GlobalId
     collection['Alignment'] = 'exterior_face_flush_to_Wall_A'
     return collection
+
+
+def build_bathroom_shower_glass():
+    """Schematic full-width glass envelope; leaf arrangement unresolved."""
+    import ifcopenshell
+    import ifcopenshell.util.element
+    import ifcopenshell.util.placement
+    model = ifcopenshell.open(str(ROOT / 'models/house.ifc'))
+    room = next(e for e in model.by_type('IfcSpace') if e.Name == 'Bathroom')
+    curb = next(e for e in model.by_type('IfcWall') if e.Name == 'Bathroom shower curb')
+    partition = next(e for e in model.by_type('IfcWall') if e.Name == 'Bathroom shower partition')
+    requirements = ifcopenshell.util.element.get_psets(room)
+    floor = requirements['Bathroom_Survey']['FinishedFloorOffsetMm']
+    top = floor + requirements['Bathroom_ShowerEnclosure']['TopHeightMm']
+    layout = ifcopenshell.util.element.get_psets(partition)['Bathroom_ShowerLayout']
+    x, y, z = ifcopenshell.util.placement.get_local_placement(curb.ObjectPlacement)[:3, 3]
+    width = layout['OffsetToShowerFaceMm']
+    assert width > 0 and top > floor + 100
+    collection = bpy.data.collections.get('Bathroom shower glass - illustrative')
+    if collection is None:
+        collection = bpy.data.collections.new('Bathroom shower glass - illustrative')
+        bpy.context.scene.collection.children.link(collection)
+    for obj in list(collection.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    # Curb height 100 is confirmed. Thickness 8 and mounting on curb centre are illustrative.
+    obj = box(collection, 'PREVIEW shower glass door envelope', (x,x+width,y+46,y+54,floor+100,top))
+    mat = bpy.data.materials.get('Shower glass schematic') or bpy.data.materials.new('Shower glass schematic')
+    mat.diffuse_color = (0.3, 0.65, 0.72, 0.35)
+    mat.use_nodes = True
+    node = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    node.inputs['Base Color'].default_value = (0.65,0.85,0.9,1)
+    node.inputs['Roughness'].default_value = 0.08
+    node.inputs['Transmission Weight'].default_value = 1
+    node.inputs['IOR'].default_value = 1.45
+    obj.data.materials.append(mat)
+    obj['Status'] = 'Schematic enclosure envelope, not one confirmed 1200 mm leaf; thickness and mounting illustrative'
+    obj['TopHeightAFFMm'] = requirements['Bathroom_ShowerEnclosure']['TopHeightMm']
+    obj['IFC_SourceGlobalId'] = room.GlobalId
+    obj['CeilingGapMm'] = layout['HeightAtFreeEndMm'] - requirements['Bathroom_ShowerEnclosure']['TopHeightMm']
+    return collection
