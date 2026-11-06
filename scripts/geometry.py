@@ -133,7 +133,11 @@ def build_bathroom_entrance_door():
     x, y, z = placement[:3, 3]
     w, h = survey['WidthMm'], survey['HeightMm']
     assert w > 0 and h > 0
-    assert abs(y) < 0.001, 'Expected entrance at internal Wall A plane'
+    wall = next(e for e in model.by_type('IfcWall') if e.Name == 'Bathroom Wall A')
+    outer_y = ifcopenshell.util.placement.get_local_placement(wall.ObjectPlacement)[1, 3]
+    assert abs(y - outer_y) < 0.001, 'Expected entrance at external Wall A plane'
+    requirements = ifcopenshell.util.element.get_psets(door)['Bathroom_EntranceDoorRequirements']
+    transom_z = z + requirements['TransomCenterHeightMm']
     name = 'Bathroom yard door - illustrative'
     collection = bpy.data.collections.get(name)
     if collection is None:
@@ -152,19 +156,26 @@ def build_bathroom_entrance_door():
     white = mat('Door PVC schematic white', (0.82, 0.84, 0.82))
     infill = mat('Door unspecified infill schematic', (0.63, 0.67, 0.66))
     # Demonstration only: profile 60, depth 70, threshold 20 mm.
-    # Interior face is Y=0; all door volume extends toward the yard.
+    # Exterior frame face is flush with Wall A; profile extends into wall.
+    metal = mat("Door schematic handle metal", (0.18, 0.19, 0.2))
+    handle_z = z + 1000  # illustrative handle height, not confirmed
     for label, b, material in [
-        ('frame left', (x,x+60,y-70,y,z,z+h),white),
-        ('frame right',(x+w-60,x+w,y-70,y,z,z+h),white),
-        ('frame head',(x+60,x+w-60,y-70,y,z+h-60,z+h),white),
-        ('threshold',(x+60,x+w-60,y-70,y,z,z+20),white),
-        ('leaf placeholder',(x+65,x+w-65,y-60,y-5,z+25,z+h-65),white),
-        ('infill placeholder',(x+125,x+w-125,y-61,y-4,z+120,z+h-125),infill),
+        ('frame left', (x,x+60,y,y+70,z,z+h),white),
+        ('frame right',(x+w-60,x+w,y,y+70,z,z+h),white),
+        ('frame head',(x+60,x+w-60,y,y+70,z+h-60,z+h),white),
+        ('threshold',(x+60,x+w-60,y,y+70,z,z+20),white),
+        ('leaf placeholder',(x+65,x+w-65,y+5,y+60,z+25,z+h-65),white),
+        ('lower infill',(x+125,x+w-125,y+4,y+61,z+120,transom_z-30),infill),
+        ('upper infill',(x+125,x+w-125,y+4,y+61,transom_z+30,z+h-125),infill),
+        ('horizontal transom',(x+65,x+w-65,y+3,y+62,transom_z-30,transom_z+30),white),
+        ('handle plate left yard view',(x+78,x+110,y-10,y+4,handle_z-90,handle_z+90),metal),
+        ('handle stem',(x+86,x+102,y-45,y-8,handle_z-8,handle_z+8),metal),
+        ('handle lever',(x+86,x+205,y-48,y-33,handle_z-8,handle_z+8),metal),
     ]:
         obj = box(collection, 'PREVIEW yard door ' + label, b)
         obj.data.materials.append(material)
         obj['IFC_GlobalId'] = door.GlobalId
         obj['Status'] = 'ILLUSTRATIVE profile, leaf and infill; selected product and swing unknown'
     collection['SourceGlobalId'] = door.GlobalId
-    collection['Alignment'] = 'interior_face_flush_to_Wall_A_Y0'
+    collection['Alignment'] = 'exterior_face_flush_to_Wall_A'
     return collection
