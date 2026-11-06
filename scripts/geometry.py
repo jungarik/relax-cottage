@@ -204,7 +204,14 @@ def build_bathroom_shower_glass():
     for obj in list(collection.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
     # Curb height 100 is confirmed. Thickness 8 and mounting on curb centre are illustrative.
-    obj = box(collection, 'PREVIEW shower glass door envelope', (x,x+width,y+46,y+54,floor+100,top))
+    enclosure = requirements['Bathroom_ShowerEnclosure']
+    first = enclosure['PanelWidthFromWallCMm']
+    second = enclosure['PanelWidthNearPartitionMm']
+    assert abs(first + second - width) < 0.001
+    split = x + width - first
+    # Nominal division 800/400; illustrative 4 mm joint centred on division.
+    panels = [box(collection, 'PREVIEW shower glass 800 from wall C', (split+2,x+width,y+46,y+54,floor+100,top)),
+              box(collection, 'PREVIEW shower glass 400 near partition', (x,split-2,y+46,y+54,floor+100,top))]
     mat = bpy.data.materials.get('Shower glass schematic') or bpy.data.materials.new('Shower glass schematic')
     mat.diffuse_color = (0.3, 0.65, 0.72, 0.35)
     mat.use_nodes = True
@@ -213,9 +220,11 @@ def build_bathroom_shower_glass():
     node.inputs['Roughness'].default_value = 0.08
     node.inputs['Transmission Weight'].default_value = 1
     node.inputs['IOR'].default_value = 1.45
-    obj.data.materials.append(mat)
-    obj['Status'] = 'Schematic enclosure envelope, not one confirmed 1200 mm leaf; thickness and mounting illustrative'
-    obj['TopHeightAFFMm'] = requirements['Bathroom_ShowerEnclosure']['TopHeightMm']
-    obj['IFC_SourceGlobalId'] = room.GlobalId
-    obj['CeilingGapMm'] = layout['HeightAtFreeEndMm'] - requirements['Bathroom_ShowerEnclosure']['TopHeightMm']
+    for obj, nominal in zip(panels, (first, second)):
+        obj.data.materials.append(mat)
+        obj['Status'] = 'Nominal panel division confirmed; joint, thickness and mounting illustrative; opening roles pending'
+        obj['NominalWidthMm'] = nominal
+        obj['TopHeightAFFMm'] = enclosure['TopHeightMm']
+        obj['IFC_SourceGlobalId'] = room.GlobalId
+        obj['CeilingGapMm'] = layout['HeightAtFreeEndMm'] - enclosure['TopHeightMm']
     return collection
