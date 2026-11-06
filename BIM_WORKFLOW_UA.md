@@ -122,3 +122,7 @@ IDS перевіряє інформаційні вимоги, а не геоме
 - [buildingSMART — IDS](https://www.buildingsmart.org/standards/bsi-standards/information-delivery-specification-ids/)
 - [IfcOpenShell — документація](https://docs.ifcopenshell.org/)
 - [IfcClash — перевірка перетинів](https://docs.ifcopenshell.org/ifcclash.html)
+
+## Очищення робочої папки — 2026-11-07
+
+За підтвердженням користувача видалено шість застарілих локальних Blender-копій, які ігнорувалися Git. У `models/` залишено `house.ifc`, `house_preview.blend` та службовий `.gitkeep`. Історію подальших змін ведемо Git-комітами.
