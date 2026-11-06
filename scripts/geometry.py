@@ -119,3 +119,52 @@ def build(data):
 if __name__ == '__main__':
     with (ROOT / 'kitchen_data.json').open(encoding='utf-8-sig') as stream:
         build(json.load(stream))
+
+def build_bathroom_entrance_door():
+    """Illustrative PVC entrance; opening and alignment derived from IFC."""
+    import ifcopenshell
+    import ifcopenshell.util.element
+    import ifcopenshell.util.placement
+    model = ifcopenshell.open(str(ROOT / 'models/house.ifc'))
+    door = next(e for e in model.by_type('IfcDoor') if e.Name == 'Bathroom yard entrance')
+    opening = door.FillsVoids[0].RelatingOpeningElement
+    survey = ifcopenshell.util.element.get_psets(opening)['Bathroom_EntranceSurvey']
+    placement = ifcopenshell.util.placement.get_local_placement(door.ObjectPlacement)
+    x, y, z = placement[:3, 3]
+    w, h = survey['WidthMm'], survey['HeightMm']
+    assert w > 0 and h > 0
+    assert abs(y) < 0.001, 'Expected entrance at internal Wall A plane'
+    name = 'Bathroom yard door - illustrative'
+    collection = bpy.data.collections.get(name)
+    if collection is None:
+        collection = bpy.data.collections.new(name)
+        bpy.context.scene.collection.children.link(collection)
+    for obj in list(collection.objects):
+        bpy.data.objects.remove(obj, do_unlink=True)
+    def mat(name, color):
+        m = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+        m.diffuse_color = (*color, 1)
+        m.use_nodes = True
+        n = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+        n.inputs['Base Color'].default_value = (*color, 1)
+        n.inputs['Roughness'].default_value = 0.35
+        return m
+    white = mat('Door PVC schematic white', (0.82, 0.84, 0.82))
+    infill = mat('Door unspecified infill schematic', (0.63, 0.67, 0.66))
+    # Demonstration only: profile 60, depth 70, threshold 20 mm.
+    # Interior face is Y=0; all door volume extends toward the yard.
+    for label, b, material in [
+        ('frame left', (x,x+60,y-70,y,z,z+h),white),
+        ('frame right',(x+w-60,x+w,y-70,y,z,z+h),white),
+        ('frame head',(x+60,x+w-60,y-70,y,z+h-60,z+h),white),
+        ('threshold',(x+60,x+w-60,y-70,y,z,z+20),white),
+        ('leaf placeholder',(x+65,x+w-65,y-60,y-5,z+25,z+h-65),white),
+        ('infill placeholder',(x+125,x+w-125,y-61,y-4,z+120,z+h-125),infill),
+    ]:
+        obj = box(collection, 'PREVIEW yard door ' + label, b)
+        obj.data.materials.append(material)
+        obj['IFC_GlobalId'] = door.GlobalId
+        obj['Status'] = 'ILLUSTRATIVE profile, leaf and infill; selected product and swing unknown'
+    collection['SourceGlobalId'] = door.GlobalId
+    collection['Alignment'] = 'interior_face_flush_to_Wall_A_Y0'
+    return collection
