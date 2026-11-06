@@ -13,7 +13,6 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / "models" / "house.ifc"
-BACKUP = TARGET.with_name("house_before_bathroom.ifc")
 
 
 def bounds(model, product):
@@ -100,8 +99,6 @@ def add_bathroom(data):
     if e.get("swing") is not None:
         props(door, "Bathroom_DoorSurvey", {"Swing": e["swing"]})
 
-    if BACKUP.exists():
-        raise FileExistsError(BACKUP)
     with tempfile.TemporaryDirectory(dir=TARGET.parent) as folder:
         candidate = Path(folder)/TARGET.name
         model.write(str(candidate))
@@ -122,9 +119,8 @@ def add_bathroom(data):
         expected = (depth*h-width*door_height)*t/1e9
         if not math.isclose(shape.get_volume(net.geometry), expected, abs_tol=1e-6):
             raise ValueError("Bathroom wall opening did not cut correctly")
-        BACKUP.hardlink_to(TARGET)
         os.replace(candidate, TARGET)
-    print(f"Verified IFC4 bathroom; door X={door_x:g}..{door_x+width:g}, Z={z:g}..{z+door_height:g} mm. Previous IFC: {BACKUP}")
+    print(f"Verified IFC4 bathroom; door X={door_x:g}..{door_x+width:g}, Z={z:g}..{z+door_height:g} mm.")
 
 
 if __name__ == "__main__":

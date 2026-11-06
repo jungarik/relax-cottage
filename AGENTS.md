@@ -57,7 +57,7 @@ Preserve existing user files. Validate measurements before generating geometry.
 - The IFC records measured space, walls and openings. Door and window fillings carry identity and placement while frame and leaf geometry are unresolved. The floor and ceiling elevations describe reference levels. Structural layers and thicknesses remain unset.
 - Preserve confirmed furniture and equipment requirements in IFC property sets. Leave unknown parameters unset. Keep illustrative furniture, seat blocks and door opening envelopes in the legacy Blender previews until mounting dimensions are confirmed.
 - Model future electrical, plumbing, heating and structural elements in IFC using suitable classes and relationships. Derive drawings, quantities and checks from the saved IFC revision and write outputs under exports/.
-- Use a separate models/house_render.blend for EEVEE/Cycles presentation. Refresh derived geometry from IFC by GlobalId and retain render materials, lights, cameras and textures in the Blender file. Use Blender MCP for visual checks and Blender automation.
+- Use one working Blender file: models/house_preview.blend, including EEVEE/Cycles presentation. Refresh derived geometry from IFC by GlobalId and retain render materials, lights, cameras and textures in this file. Use Blender MCP for visual checks and Blender automation. Do not create backup copies or per-change .blend files; set Blender save_version=0 while working on this project. Use Git history and branches for revisions and concepts. Existing historical user files are preserved unless cleanup is requested.
 - Keep bathroom survey input in bathroom_data.json in millimeters. The bathroom adjoins the kitchen on side C. Leave unknown measurements unset and use models/house.ifc for the coordinated BIM model after import.
 - The bathroom has its own entrance from the yard on its yard-facing wall A. The opening is 900 x 2100 mm at zero offset from the right inside corner beside kitchen wall C, viewed from the yard. Swing remains unknown.
 - Bathroom clear dimensions are 2000 mm along C and 4000 mm away from C, with a sloped ceiling, 2700 mm at A and 2200 mm at B. The finished floor is 20 mm above the kitchen floor and the exterior walls are 300 mm thick. The bathroom starts at Y=0 and shares existing kitchen wall C. The coordinated geometry is in house.ifc.
@@ -81,3 +81,8 @@ Preserve existing user files. Validate measurements before generating geometry.
 - Center the 600 mm gas hob module lengthwise on the peninsula, with its axis 1000 mm from B, on the working side facing C.
 - Wall C combines the refrigerator and an adjacent oven/microwave tower with three 600 mm base modules. Center the sink on the middle base module. Upper cabinet depth is 400 mm.
 - The preview places the refrigerator and tower near A and the dishwasher in the base bay nearest the tower. Cabinet heights, exact appliance dimensions and service points are illustrative or pending.
+
+## Revision history and working files
+- Keep models/house.ifc as the only working IFC; do not create house_before_* or other IFC backup copies.
+- Keep models/house_preview.blend as the only working Blender scene.
+- Use Git history for rollback and Git branches for separate concepts. After each completed change, validate the affected files and create a descriptive Git commit including the relevant IFC, Blender scene, scripts and documentation. Do not commit unrelated changes or create automatic file backups.
