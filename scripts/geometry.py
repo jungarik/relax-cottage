@@ -209,9 +209,9 @@ def build_bathroom_shower_glass():
     second = enclosure['PanelWidthNearPartitionMm']
     assert abs(first + second - width) < 0.001
     split = x + width - first
-    # Nominal division 800/400; illustrative 4 mm joint centred on division.
-    panels = [box(collection, 'PREVIEW shower glass 800 from wall C', (split+2,x+width,y+46,y+54,floor+100,top)),
-              box(collection, 'PREVIEW shower glass 400 near partition', (x,split-2,y+46,y+54,floor+100,top))]
+    # Nominal division 400/800; illustrative 4 mm joint centred on division.
+    panels = [box(collection, 'PREVIEW shower glass 400 from wall C', (split+2,x+width,y+46,y+54,floor+100,top)),
+              box(collection, 'PREVIEW shower glass 800 near partition', (x,split-2,y+46,y+54,floor+100,top))]
     mat = bpy.data.materials.get('Shower glass schematic') or bpy.data.materials.new('Shower glass schematic')
     mat.diffuse_color = (0.3, 0.65, 0.72, 0.35)
     mat.use_nodes = True
@@ -227,4 +227,22 @@ def build_bathroom_shower_glass():
         obj['TopHeightAFFMm'] = enclosure['TopHeightMm']
         obj['IFC_SourceGlobalId'] = room.GlobalId
         obj['CeilingGapMm'] = layout['HeightAtFreeEndMm'] - enclosure['TopHeightMm']
+    # Illustrative pull on the 800 mm panel, near joint: centre 1000 mm AFF.
+    handle_mat = bpy.data.materials.get('Shower handle schematic') or bpy.data.materials.new('Shower handle schematic')
+    handle_mat.diffuse_color = (0.18,0.2,0.22,1)
+    handle_mat.use_nodes = True
+    node = next(n for n in handle_mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    node.inputs['Base Color'].default_value = (0.18,0.2,0.22,1)
+    node.inputs['Metallic'].default_value = 0.8
+    node.inputs['Roughness'].default_value = 0.25
+    hx = split - 60
+    hz = floor + 1000
+    for label, bounds in [
+        ('pull', (hx-8,hx+8,y+8,y+24,hz-100,hz+100)),
+        ('mount lower', (hx-8,hx+8,y+16,y+46,hz-88,hz-72)),
+        ('mount upper', (hx-8,hx+8,y+16,y+46,hz+72,hz+88)),
+    ]:
+        obj = box(collection, 'PREVIEW shower handle ' + label, bounds)
+        obj.data.materials.append(handle_mat)
+        obj['Status'] = 'ILLUSTRATIVE handle position, height, dimensions and hardware'
     return collection
