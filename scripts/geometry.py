@@ -209,9 +209,9 @@ def build_bathroom_shower_glass():
     second = enclosure['PanelWidthNearPartitionMm']
     assert abs(first + second - width) < 0.001
     split = x + width - first
-    # Nominal division 400/800; illustrative 4 mm joint centred on division.
+    # Nominal division from IFC; illustrative 4 mm joint centred on division.
     panels = [box(collection, 'PREVIEW shower glass 400 from wall C', (split+2,x+width,y+46,y+54,floor+100,top)),
-              box(collection, 'PREVIEW shower glass 800 near partition', (x,split-2,y+46,y+54,floor+100,top))]
+              box(collection, f'PREVIEW shower glass {second} near partition', (x,split-2,y+46,y+54,floor+100,top))]
     mat = bpy.data.materials.get('Shower glass schematic') or bpy.data.materials.new('Shower glass schematic')
     mat.diffuse_color = (0.3, 0.65, 0.72, 0.35)
     mat.use_nodes = True
@@ -227,7 +227,7 @@ def build_bathroom_shower_glass():
         obj['TopHeightAFFMm'] = enclosure['TopHeightMm']
         obj['IFC_SourceGlobalId'] = room.GlobalId
         obj['CeilingGapMm'] = layout['HeightAtFreeEndMm'] - enclosure['TopHeightMm']
-    # Illustrative pull on the 800 mm panel, near joint: centre 1000 mm AFF.
+    # Illustrative pull on the panel by the partition, near joint: centre 1000 mm AFF.
     handle_mat = bpy.data.materials.get('Shower handle schematic') or bpy.data.materials.new('Shower handle schematic')
     handle_mat.diffuse_color = (0.18,0.2,0.22,1)
     handle_mat.use_nodes = True
