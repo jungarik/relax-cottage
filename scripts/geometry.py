@@ -182,7 +182,7 @@ def build_bathroom_entrance_door():
 
 
 def build_bathroom_shower_glass():
-    """Schematic full-width glass envelope; leaf arrangement unresolved."""
+    """Schematic glass panels and door hardware from IFC enclosure requirements."""
     import ifcopenshell
     import ifcopenshell.util.element
     import ifcopenshell.util.placement
@@ -210,7 +210,7 @@ def build_bathroom_shower_glass():
     assert abs(first + second - width) < 0.001
     split = x + width - first
     # Nominal division from IFC; illustrative 4 mm joint centred on division.
-    panels = [box(collection, 'PREVIEW shower glass 400 from wall C', (split+2,x+width,y+46,y+54,floor+100,top)),
+    panels = [box(collection, f'PREVIEW shower glass {first} from wall C', (split+2,x+width,y+46,y+54,floor+100,top)),
               box(collection, f'PREVIEW shower glass {second} near partition', (x,split-2,y+46,y+54,floor+100,top))]
     mat = bpy.data.materials.get('Shower glass schematic') or bpy.data.materials.new('Shower glass schematic')
     mat.diffuse_color = (0.3, 0.65, 0.72, 0.35)
@@ -222,7 +222,7 @@ def build_bathroom_shower_glass():
     node.inputs['IOR'].default_value = 1.45
     for obj, nominal in zip(panels, (first, second)):
         obj.data.materials.append(mat)
-        obj['Status'] = 'Nominal panel division confirmed; joint, thickness and mounting illustrative; opening roles pending'
+        obj['Status'] = 'Nominal panel division confirmed; joint, thickness and mounting illustrative; door swing pending'
         obj['NominalWidthMm'] = nominal
         obj['TopHeightAFFMm'] = enclosure['TopHeightMm']
         obj['IFC_SourceGlobalId'] = room.GlobalId
