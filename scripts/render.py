@@ -87,13 +87,16 @@ def setup_bathroom():
         return obj
     # Washer front is decorative only, within the existing illustrative bay.
     import math
+    washer = sc.objects['PREVIEW Bathroom washer bay']
+    xs = [(washer.matrix_world @ Vector(point)).x for point in washer.bound_box]
+    washer_x = (min(xs) + max(xs)) / 2
     for radius,depth,y,mat,name in [(.215,.012,1.388,stone,'washer rim'),(.17,.014,1.379,dark,'washer glass')]:
-        bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=radius,depth=depth,location=(-3.2,y,.45),rotation=(math.pi/2,0,0))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=radius,depth=depth,location=(washer_x,y,.45),rotation=(math.pi/2,0,0))
         o=move(bpy.context.object,'Concept | '+name);o.data.materials.append(mat)
         for poly in o.data.polygons:poly.use_smooth=True
-    bpy.ops.mesh.primitive_cube_add(size=1,location=(-3.2,1.387,.79))
+    bpy.ops.mesh.primitive_cube_add(size=1,location=(washer_x,1.387,.79))
     o=move(bpy.context.object,'Concept | washer controls');o.dimensions=(.48,.012,.055);o.data.materials.append(stone)
-    for x in (-3.35,-3.05):
+    for x in (washer_x-.15,washer_x+.15):
         bpy.ops.mesh.primitive_uv_sphere_add(segments=16,ring_count=8,radius=.014,location=(x,1.375,.79))
         o=move(bpy.context.object,'Concept | washer dial');o.data.materials.append(chrome)
     # Neutral studio world and broad softboxes, not a final lighting design.
