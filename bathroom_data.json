@@ -2,6 +2,21 @@
   "id": "bathroom",
   "units": "mm",
   "purpose": "survey_input_for_house_ifc",
+  "construction_survey": {
+    "floor_state": "rough_screed_without_insulation_or_finish_screed",
+    "wall_A_height": {
+      "min_mm": 2565,
+      "max_mm": 2578,
+      "reference": "rough_screed_top_to_ceiling",
+      "endpoint_positions": null
+    },
+    "wall_B_height": {
+      "min_mm": 2371,
+      "max_mm": 2389,
+      "reference": "rough_screed_top_to_ceiling",
+      "endpoint_positions": null
+    }
+  },
   "room": {
     "dimension_reference": "interior_clear",
     "length_along_kitchen_wall_C": 2000,
