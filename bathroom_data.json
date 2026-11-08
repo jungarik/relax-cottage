@@ -7,11 +7,13 @@
     "wall_A_to_wall_B_plan": {
       "near_yard_door_projection": {
         "clear_distance_mm": 2093,
-        "length_along_wall_A_mm": 285
+        "length_along_wall_A_mm": 285,
+        "offset_from_boiler_side_rough_jamb_mm": 0
       },
       "from_projection_to_boiler_room": {
         "clear_distance_mm": 2139
-      }
+      },
+      "geometry": "continuous_wall_from_boiler_side_jamb_then_single_step_away_from_wall_B"
     },
     "wall_A_height": {
       "min_mm": 2565,
@@ -28,7 +30,8 @@
     "wall_A_yard_entrance": {
       "rough_opening_width_mm": 966,
       "opening_head_height_from_rough_screed_mm": 2167,
-      "door_frame_to_wall_B_mm": 2253
+      "door_frame_to_wall_B_mm": 2253,
+      "wall_A_length_from_kitchen_side_rough_jamb_toward_kitchen_mm": 20
     }
   },
   "room": {
