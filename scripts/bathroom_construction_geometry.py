@@ -77,6 +77,34 @@ def build(root):
     outline("Rough doorway: 966 mm wide, head 2167 mm",
             [(jamb, 0, 0), (jamb, 0, head), (width, 0, head), (width, 0, 0)])
     outline("Door frame datum: 2253 mm to wall B", [(jamb, frame_y, 0), (width, frame_y, 0)])
+    # Cut the foreground wall below eye level so the recess and floor stay visible.
+    cut = 0.42
+    surface("Wall A - cutaway", [(0,0,0), (shoulder,0,0), (shoulder,0,cut), (0,0,cut)], masonry)
+    surface("Wall A projection face", [(shoulder,step,0), (jamb,step,0), (jamb,step,cut), (shoulder,step,cut)], orange)
+    for x in (shoulder, jamb):
+        surface(f"Projection return {x:.3f}", [(x,0,0), (x,step,0), (x,step,cut), (x,0,cut)], orange)
+    surface("Projection cut face", [(shoulder,0,cut), (jamb,0,cut), (jamb,step,cut), (shoulder,step,cut)], orange)
+    view_rotation = Vector((3, -6, 3)).to_track_quat("Z", "Y")
+
+    def label(text, location, size=0.095):
+        font = bpy.data.curves.new(text, "FONT")
+        font.body = text
+        font.size = size
+        font.align_x = "CENTER"
+        obj = bpy.data.objects.new(text, font)
+        collection.objects.link(obj)
+        obj.location = location
+        obj.rotation_euler = view_rotation.to_euler()
+        obj.color = (0.95, 0.98, 1.0, 1)
+
+    mm = lambda metres: round(metres * 1000)
+    label(f"B: {mm(b_min)}–{mm(b_max)} mm", (1.5, depth, b_max + 0.11))
+    label(f"A: {mm(a_min)}–{mm(a_max)} mm", (1.15, 0, a_max + 0.12))
+    label(f"Opening: {mm(opening)} mm / head {mm(head)} mm", (width-opening/2, 0, head + 0.14), 0.082)
+    label(f"Projection: {mm(run)} × {mm(step)} mm", ((shoulder+jamb)/2, -0.12, cut + 0.06), 0.08)
+    label(f"A–B: {mm(depth)} mm / {mm(depth-step)} mm at projection", (1.8, 0.75, 0.12), 0.086)
+    label(f"Frame–B: {mm(depth-frame_y)} mm", (width-opening/2, frame_y-0.10, 0.02), 0.08)
+    label("A / B length: 4000 mm provisional", (1.4, -0.26, 0.02), 0.083)
     scene["WallALengthProvisionalMm"] = round(width * 1000)
     scene["WallBLengthProvisionalMm"] = round(width * 1000)
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
@@ -101,6 +129,6 @@ def build(root):
             space.shading.color_type = "OBJECT"
             space.region_3d.view_location = (width / 2, depth / 2, 1.15)
             space.region_3d.view_distance = 6.4
-            space.region_3d.view_rotation = Vector((3, -6, 3)).to_track_quat("Z", "Y")
+            space.region_3d.view_rotation = view_rotation
             space.region_3d.view_perspective = "ORTHO"
     return scene
