@@ -60,6 +60,13 @@
       "axis_from_bathroom_wall_D_mm": 1700,
       "wall_D_reference": "rough_bathroom_wall_kitchen_side",
       "axis_from_wall_B_mm": 80
+    },
+    "waste_outlet_50_kitchen_side": {
+      "diameter_mm": 50,
+      "axis_from_bathroom_wall_D_mm": 580,
+      "wall_D_reference": "rough_bathroom_wall_kitchen_side",
+      "axis_from_wall_B_mm": 315,
+      "height_mm": null
     }
   },
   "room": {
