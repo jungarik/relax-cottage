@@ -54,6 +54,12 @@
       "wall_C_reference": "bathroom_end_wall_boiler_room_side",
       "axis_from_wall_B_mm": 120,
       "height_mm": null
+    },
+    "waste_outlet_110": {
+      "diameter_mm": 110,
+      "axis_from_bathroom_wall_D_mm": 1700,
+      "wall_D_reference": "rough_bathroom_wall_kitchen_side",
+      "axis_from_wall_B_mm": 80
     }
   },
   "room": {

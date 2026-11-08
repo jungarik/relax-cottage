@@ -169,6 +169,20 @@ def build(root):
             [(outlet_x, outlet_y, marker_z), (outlet_x+0.35, outlet_y-0.5, 0.25)])
     label("Waste Ø50: 490 mm from C / 120 mm from B",
           (outlet_x+0.83, outlet_y-0.53, 0.27), 0.08)
+    toilet_radius = survey["ToiletWasteOutletDiameterMm"] / 2000
+    toilet_y = depth - survey["ToiletWasteOutletAxisFromWallBMm"] / 1000
+    toilet_x = width - survey["ToiletWasteOutletAxisFromBathroomWallDMm"] / 1000
+    if not (toilet_radius < toilet_y < depth - toilet_radius
+            and side_point(toilet_y, 0)[0] + toilet_radius < toilet_x < width - toilet_radius):
+        raise ValueError("Toilet waste outlet falls outside the survey footprint")
+    outline("Waste outlet Ø110 - plan marker",
+            [(toilet_x + toilet_radius*cos(k*pi/24),
+              toilet_y + toilet_radius*sin(k*pi/24), marker_z)
+             for k in range(49)])
+    outline("Toilet waste annotation leader",
+            [(toilet_x, toilet_y, marker_z), (toilet_x+0.32, toilet_y-0.33, 0.38)])
+    label("Waste Ø110: 1700 mm from D / 80 mm from B",
+          (toilet_x+0.76, toilet_y-0.35, 0.40), 0.08)
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
     for key, value in survey.items():
         if key.endswith("Mm"):
