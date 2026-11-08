@@ -158,10 +158,12 @@ def build(root):
     outlet_radius = survey["WasteOutletDiameterMm"] / 2000
     outlet_y = depth - survey["WasteOutletAxisFromWallBMm"] / 1000
     outlet_x = side_point(outlet_y, 0)[0] + survey["WasteOutletAxisFromBathroomWallCMm"] / 1000
-    marker_z = 0.012  # Plan marker only; actual outlet elevation is unmeasured.
+    marker_z = props["Bathroom_WasteOutletDesign"]["OutletTopAboveRoughScreedMm"] / 1000
+    if not 0 < marker_z < min(a_min, b_min):
+        raise ValueError("Invalid design height for waste outlets")
     if not (0 < outlet_y < depth and side_point(outlet_y, 0)[0] < outlet_x < width):
         raise ValueError("Waste outlet falls outside the survey footprint")
-    outline("Waste outlet Ø50 - plan marker",
+    outline("Waste outlet Ø50 - design outlet",
             [(outlet_x + outlet_radius * cos(k*pi/24),
               outlet_y + outlet_radius * sin(k*pi/24), marker_z)
              for k in range(49)])
@@ -175,7 +177,7 @@ def build(root):
     if not (toilet_radius < toilet_y < depth - toilet_radius
             and side_point(toilet_y, 0)[0] + toilet_radius < toilet_x < width - toilet_radius):
         raise ValueError("Toilet waste outlet falls outside the survey footprint")
-    outline("Waste outlet Ø110 - plan marker",
+    outline("Waste outlet Ø110 - design outlet",
             [(toilet_x + toilet_radius*cos(k*pi/24),
               toilet_y + toilet_radius*sin(k*pi/24), marker_z)
              for k in range(49)])
@@ -189,7 +191,7 @@ def build(root):
     if not (kitchen_radius < kitchen_y < depth-kitchen_radius
             and side_point(kitchen_y, 0)[0]+kitchen_radius < kitchen_x < width-kitchen_radius):
         raise ValueError("Kitchen-side waste outlet falls outside the survey footprint")
-    outline("Waste outlet Ø50 near D - plan marker",
+    outline("Waste outlet Ø50 near D - design outlet",
             [(kitchen_x + kitchen_radius*cos(k*pi/24),
               kitchen_y + kitchen_radius*sin(k*pi/24), marker_z)
              for k in range(49)])
@@ -197,6 +199,15 @@ def build(root):
             [(kitchen_x,kitchen_y,marker_z), (kitchen_x,kitchen_y-0.57,0.63)])
     label("Waste Ø50: 580 mm from D / 315 mm from B",
           (kitchen_x,kitchen_y-0.63,0.65), 0.08)
+    for name, x, y in (
+        ("Ø50 near C", outlet_x, outlet_y),
+        ("Ø110", toilet_x, toilet_y),
+        ("Ø50 near D", kitchen_x, kitchen_y),
+    ):
+        outline(f"{name} schematic riser", [(x,y,0), (x,y,marker_z)])
+    label(f"Waste outlet tops: +{mm(marker_z)} mm from rough screed",
+          (1.7, depth-0.55, 0.96), 0.085)
+    scene["WasteOutletTopAboveRoughScreedMm"] = mm(marker_z)
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
     for key, value in survey.items():
         if key.endswith("Mm"):

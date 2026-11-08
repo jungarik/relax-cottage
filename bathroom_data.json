@@ -226,5 +226,13 @@
       "preview_floor_clearance": 100,
       "rear_wall_clearance": 30
     }
+  },
+  "waste_outlet_design": {
+    "outlet_top_above_rough_screed_mm": 400,
+    "applies_to": [
+      "waste_outlet_50",
+      "waste_outlet_110",
+      "waste_outlet_50_kitchen_side"
+    ]
   }
 }
