@@ -13,7 +13,9 @@ def build(root):
     bathroom = next(space for space in model.by_type("IfcSpace") if space.Name == "Bathroom")
     props = get_psets(bathroom)
     survey = props["Bathroom_ConstructionSurvey"]
-    width = 4.0  # Provisional length of both walls A and B pending survey.
+    width = survey["WallCToDAtAMm"] / 1000
+    rear_width = survey["WallCToDAtBMm"] / 1000
+    rear_left = width - rear_width  # Align both widths to the kitchen-side wall in the preview.
     depth = survey["WallAToBFromProjectionToBoilerRoomMm"] / 1000
     step = depth - survey["WallAToBAtDoorProjectionMm"] / 1000
     run = survey["WallAProjectionLengthAlongWallMm"] / 1000
@@ -54,20 +56,21 @@ def build(root):
     concrete = (0.45, 0.43, 0.39)
     masonry = (0.64, 0.57, 0.48)
     orange = (0.92, 0.40, 0.13)
-    surface("Rough screed - local Z0", [(0, 0, 0), (shoulder, 0, 0), (shoulder, step, 0), (width, step, 0), (width, depth, 0), (0, depth, 0)], concrete)
+    surface("Rough screed - local Z0", [(0, 0, 0), (shoulder, 0, 0), (shoulder, step, 0), (width, step, 0), (width, depth, 0), (rear_left, depth, 0)], concrete)
     beam_height = survey.get("WallBRingBeamHeightMm", 0) / 1000
     if not 0 <= beam_height < b_min:
         raise ValueError("Ring beam height exceeds wall B height")
     beam_bottom = b_min - beam_height
-    surface("Wall B - cutaway surface", [(0, depth, 0), (width, depth, 0), (width, depth, beam_bottom), (0, depth, beam_bottom)], masonry)
+    surface("Wall B - cutaway surface", [(rear_left, depth, 0), (width, depth, 0), (width, depth, beam_bottom), (rear_left, depth, beam_bottom)], masonry)
     if beam_height:
         surface("Wall B concrete ring beam",
-                [(0,depth,beam_bottom), (width,depth,beam_bottom), (width,depth,b_min), (0,depth,b_min)],
+                [(rear_left,depth,beam_bottom), (width,depth,beam_bottom), (width,depth,b_min), (rear_left,depth,b_min)],
                 (0.36, 0.49, 0.58))
-    surface("Side wall - illustrative slope", [(0, 0, 0), (0, depth, 0), (0, depth, b_min), (0, 0, a_min)], masonry)
+    surface("Side wall - illustrative slope", [(0, 0, 0), (rear_left, depth, 0), (rear_left, depth, b_min), (0, 0, a_min)], masonry)
     for wall, y, low, high in (("A", 0, a_min, a_max), ("B", depth, b_min, b_max)):
         surface(f"Wall {wall} survey range {low*1000:.0f}-{high*1000:.0f} mm",
-                [(0, y, low), (width, y, low), (width, y, high), (0, y, high)], orange)
+                [(rear_left if wall == "B" else 0, y, low), (width, y, low),
+                 (width, y, high), (rear_left if wall == "B" else 0, y, high)], orange)
     def outline(label, points):
         curve = bpy.data.curves.new(label, "CURVE")
         curve.dimensions = "3D"
@@ -117,14 +120,15 @@ def build(root):
     label(f"Wall run {mm(run)} mm / step {mm(step)} mm", ((shoulder+jamb)/2, -0.12, cut + 0.06), 0.08)
     label(f"A–B: {mm(depth)} mm / {mm(depth-step)} mm by doorway", (1.8, 0.75, 0.12), 0.086)
     label(f"Frame–B: {mm(depth-frame_y)} mm", (width-opening/2, frame_y-0.10, 0.02), 0.08)
-    label("A / B length: 4000 mm provisional", (1.4, -0.26, 0.02), 0.083)
+    label(f"C–D: {mm(width)} mm at A / {mm(rear_width)} mm at B", (1.4, -0.26, 0.02), 0.083)
     pier_center = (kitchen_jamb + width) / 2
     outline("Kitchen-side jamb dimension leader",
             [(pier_center, step, head * 0.65), (width + 0.26, step, head * 0.65)])
     label(f"{mm(width-kitchen_jamb)} mm toward kitchen",
           (width + 0.53, step, head * 0.65), 0.09)
-    scene["WallALengthProvisionalMm"] = round(width * 1000)
-    scene["WallBLengthProvisionalMm"] = round(width * 1000)
+    for key in ("WallALengthProvisionalMm", "WallBLengthProvisionalMm"):
+        if key in scene:
+            del scene[key]
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
     for key, value in survey.items():
         if key.endswith("Mm"):
@@ -134,7 +138,7 @@ def build(root):
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.length_unit = "MILLIMETERS"
     scene["Datum"] = "Local rough screed Z=0; elevation relative to kitchen unknown"
-    scene["Footprint"] = "2139 mm A-B, locally 2093 mm. Walls A and B provisionally 4000 mm pending rough measurement."
+    scene["Footprint"] = "2139 mm A-B, locally 2093 mm. C–D measured 3879 mm at A and 3949 mm at B; preview aligns both to the kitchen-side wall."
     scene["Ceiling"] = "Orange strips show measured ranges. Side slope is schematic; sample positions unknown."
     window = bpy.context.window
     if window is None:

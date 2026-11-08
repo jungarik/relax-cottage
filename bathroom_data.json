@@ -37,6 +37,10 @@
       "material": "concrete",
       "height_mm": 170,
       "top_reference": "rough_ceiling"
+    },
+    "wall_C_to_wall_D_plan": {
+      "at_wall_A_mm": 3879,
+      "at_wall_B_mm": 3949
     }
   },
   "room": {
