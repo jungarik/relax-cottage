@@ -271,7 +271,7 @@
     }
   },
   "rough_shower_design": {
-    "shower_face_from_kitchen_side_wall_D_mm": 1000,
+    "shower_face_from_kitchen_side_wall_D_mm": 900,
     "partition_projection_from_wall_B_mm": 900,
     "partition_thickness_mm": 100,
     "curb_height_mm": 200,
