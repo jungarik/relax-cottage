@@ -4,15 +4,19 @@ from math import cos, pi, sin
 from pathlib import Path
 
 import bpy
-import ifcopenshell
-from ifcopenshell.util.element import get_psets
 from mathutils import Vector
 
 
-def build(root):
-    model = ifcopenshell.open(str(Path(root) / "models/house.ifc"))
-    bathroom = next(space for space in model.by_type("IfcSpace") if space.Name == "Bathroom")
-    props = get_psets(bathroom)
+def build(root, snapshot=None):
+    if snapshot is None:
+        import ifcopenshell
+        from ifcopenshell.util.element import get_psets
+
+        model = ifcopenshell.open(str(Path(root) / "models/house.ifc"))
+        bathroom = next(space for space in model.by_type("IfcSpace") if space.Name == "Bathroom")
+        guid, props = bathroom.GlobalId, get_psets(bathroom)
+    else:
+        guid, props = snapshot
     survey = props["Bathroom_ConstructionSurvey"]
     width = survey["WallCToDAtAMm"] / 1000
     rear_width = survey["WallCToDAtBMm"] / 1000
@@ -33,6 +37,13 @@ def build(root):
     kitchen_jamb = width - survey["WallALengthFromKitchenSideRoughJambTowardKitchenMm"] / 1000
     jamb = kitchen_jamb - opening
     shoulder = jamb - run
+    design = props.get("Bathroom_YardDoorOpeningDesign", {})
+    jamb -= design.get("BoilerSideJambExpansionMm", 0) / 1000
+    kitchen_jamb += design.get("KitchenSideJambExpansionMm", 0) / 1000
+    if abs(kitchen_jamb-width) < 1e-9:
+        kitchen_jamb = width
+    opening = kitchen_jamb - jamb
+    run = jamb - shoulder
     if not (0 < shoulder < jamb < kitchen_jamb <= width):
         raise ValueError("Door and wall step exceed provisional wall length")
 
@@ -102,9 +113,9 @@ def build(root):
         obj.color = (*orange, 1)
         collection.objects.link(obj)
 
-    outline("A continuation: 285 mm from boiler-side jamb",
+    outline(f"A continuation: {round(run*1000)} mm from boiler-side jamb",
             [(shoulder, 0, 0), (shoulder, step, 0), (jamb, step, 0)])
-    outline("Rough doorway: 966 mm wide, head 2167 mm",
+    outline("Yard rough doorway - design outline",
             [(jamb, step, 0), (jamb, step, head), (kitchen_jamb, step, head), (kitchen_jamb, step, 0)])
     outline("Door frame datum: 2253 mm to wall B", [(jamb, frame_y, 0), (kitchen_jamb, frame_y, 0)])
     # Cut the foreground wall below eye level so the recess and floor stay visible.
@@ -113,8 +124,9 @@ def build(root):
     surface("Wall A continuation face", [(shoulder,step,0), (jamb,step,0), (jamb,step,cut), (shoulder,step,cut)], orange)
     surface("Single wall A step toward boiler room",
             [(shoulder,0,0), (shoulder,step,0), (shoulder,step,cut), (shoulder,0,cut)], orange)
-    surface("Wall A kitchen-side jamb segment",
-            [(kitchen_jamb,step,0), (width,step,0), (width,step,head), (kitchen_jamb,step,head)], orange)
+    if kitchen_jamb < width:
+        surface("Wall A kitchen-side jamb segment",
+                [(kitchen_jamb,step,0), (width,step,0), (width,step,head), (kitchen_jamb,step,head)], orange)
     view_rotation = Vector((3, -6, 3)).to_track_quat("Z", "Y")
 
     def label(text, location, size=0.095):
@@ -140,14 +152,15 @@ def build(root):
     label(f"A–B: {mm(depth)} mm / {mm(depth-step)} mm by doorway", (1.8, 0.75, 0.12), 0.086)
     label(f"Frame–B: {mm(depth-frame_y)} mm", (width-opening/2, frame_y-0.10, 0.02), 0.08)
     label(f"C–D: {mm(width)} mm at A / {mm(rear_width)} mm at B", (1.4, -0.26, 0.02), 0.083)
-    pier_center = (kitchen_jamb + width) / 2
-    outline("Kitchen-side jamb dimension leader",
-            [(pier_center, step, head * 0.65), (width + 0.26, step, head * 0.65)])
-    label(f"{mm(width-kitchen_jamb)} mm toward kitchen",
-          (width + 0.53, step, head * 0.65), 0.09)
-    for key in ("WallALengthProvisionalMm", "WallBLengthProvisionalMm"):
-        if key in scene:
-            del scene[key]
+    if kitchen_jamb < width:
+        pier_center = (kitchen_jamb + width) / 2
+        outline("Kitchen-side jamb dimension leader",
+                [(pier_center, step, head * 0.65), (width + 0.26, step, head * 0.65)])
+        label(f"{mm(width-kitchen_jamb)} mm toward kitchen",
+              (width + 0.53, step, head * 0.65), 0.09)
+        for key in ("WallALengthProvisionalMm", "WallBLengthProvisionalMm"):
+            if key in scene:
+                del scene[key]
     outline("Boiler-room rough opening",
             [side_point(door_a,0), side_point(door_a,boiler_head),
              side_point(door_b,boiler_head), side_point(door_b,0)])
@@ -224,7 +237,8 @@ def build(root):
             [(corner_x,corner_y,marker_z), (corner_x+0.25,corner_y+0.42,0.55)])
     label(f"Waste Ø{mm(corner_radius*2)}: {mm(corner_y)} mm from A / {mm(corner_x-side_x)} mm from C",
           (corner_x+0.85,corner_y+0.44,0.57), 0.08)
-    scene["IFC_SourceGlobalId"] = bathroom.GlobalId
+    scene["IFC_SourceGlobalId"] = guid
+    scene["YardOpeningShownWidthMm"] = mm(opening)
     for key, value in survey.items():
         if key.endswith("Mm"):
             scene[key] = value

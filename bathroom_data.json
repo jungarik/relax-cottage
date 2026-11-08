@@ -242,5 +242,12 @@
       "waste_outlet_50_kitchen_side",
       "waste_outlet_50_near_a_boiler_side"
     ]
+  },
+  "yard_entrance_design": {
+    "rough_opening_width_mm": 1006,
+    "boiler_side_expansion_mm": 20,
+    "kitchen_side_expansion_mm": 20,
+    "boiler_side_wall_run_mm": 265,
+    "remaining_kitchen_side_pier_mm": 0
   }
 }
