@@ -281,5 +281,17 @@
     "curb_height_mm": 200,
     "curb_thickness_mm": 100,
     "base_reference": "top_of_rough_screed"
+  },
+  "shower_pex_design": {
+    "material": "PEX",
+    "supply": [
+      "hot",
+      "cold"
+    ],
+    "provisional_entry_axis_from_wall_B_mm": 330,
+    "entry_wall": "boiler_room_side",
+    "route_layer": "above_xps",
+    "xps_thickness_mm": 50,
+    "entry_height_mm": null
   }
 }

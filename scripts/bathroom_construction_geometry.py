@@ -327,6 +327,17 @@ def build(root, snapshot=None):
         if floor_xps is not None:
             floor_xps.hide_viewport = True
             floor_xps.hide_render = True
+    pex = props.get("Bathroom_ShowerPEXDesign")
+    if pex:
+        entry_offset = pex["ProvisionalEntryAxisFromWallBMm"] / 1000
+        entry_y = depth - entry_offset
+        if not door_b < entry_y < depth:
+            raise ValueError("PEX entry falls outside the wall segment beside the boiler doorway")
+        x, y, _ = side_point(entry_y, 0)
+        # Graphic leader only; the wall penetration elevation is unmeasured.
+        outline("PEX entry - plan reference", [(x,y,0), (x+0.35,y-0.22,0.18)])
+        label(f"PEX entry: {mm(entry_offset)} mm from B (provisional)",
+              (x+0.85,y-0.27,0.20), 0.078)
     scene["IFC_SourceGlobalId"] = guid
     scene["YardOpeningShownWidthMm"] = mm(opening)
     scene["YardOpeningShownHeadMm"] = mm(head)
