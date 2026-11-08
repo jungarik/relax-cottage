@@ -55,7 +55,15 @@ def build(root):
     masonry = (0.64, 0.57, 0.48)
     orange = (0.92, 0.40, 0.13)
     surface("Rough screed - local Z0", [(0, 0, 0), (shoulder, 0, 0), (shoulder, step, 0), (width, step, 0), (width, depth, 0), (0, depth, 0)], concrete)
-    surface("Wall B - cutaway surface", [(0, depth, 0), (width, depth, 0), (width, depth, b_min), (0, depth, b_min)], masonry)
+    beam_height = survey.get("WallBRingBeamHeightMm", 0) / 1000
+    if not 0 <= beam_height < b_min:
+        raise ValueError("Ring beam height exceeds wall B height")
+    beam_bottom = b_min - beam_height
+    surface("Wall B - cutaway surface", [(0, depth, 0), (width, depth, 0), (width, depth, beam_bottom), (0, depth, beam_bottom)], masonry)
+    if beam_height:
+        surface("Wall B concrete ring beam",
+                [(0,depth,beam_bottom), (width,depth,beam_bottom), (width,depth,b_min), (0,depth,b_min)],
+                (0.36, 0.49, 0.58))
     surface("Side wall - illustrative slope", [(0, 0, 0), (0, depth, 0), (0, depth, b_min), (0, 0, a_min)], masonry)
     for wall, y, low, high in (("A", 0, a_min, a_max), ("B", depth, b_min, b_max)):
         surface(f"Wall {wall} survey range {low*1000:.0f}-{high*1000:.0f} mm",
@@ -100,6 +108,10 @@ def build(root):
 
     mm = lambda metres: round(metres * 1000)
     label(f"B: {mm(b_min)}–{mm(b_max)} mm", (1.5, depth, b_max + 0.11))
+    if beam_height:
+        label(f"Concrete ring beam: {mm(beam_height)} mm", (1.8, depth-0.04, beam_bottom+0.045), 0.078)
+        scene["WallBRingBeamPreview"] = "Band drawn at lower measured ceiling level; actual endpoint positions unknown"
+
     label(f"A: {mm(a_min)}–{mm(a_max)} mm", (1.15, 0, a_max + 0.12))
     label(f"Opening: {mm(opening)} mm / head {mm(head)} mm", (width-opening/2, 0, head + 0.14), 0.082)
     label(f"Wall run {mm(run)} mm / step {mm(step)} mm", ((shoulder+jamb)/2, -0.12, cut + 0.06), 0.08)

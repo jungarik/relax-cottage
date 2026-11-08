@@ -32,6 +32,11 @@
       "opening_head_height_from_rough_screed_mm": 2167,
       "door_frame_to_wall_B_mm": 2253,
       "wall_A_length_from_kitchen_side_rough_jamb_toward_kitchen_mm": 20
+    },
+    "wall_B_ring_beam": {
+      "material": "concrete",
+      "height_mm": 170,
+      "top_reference": "rough_ceiling"
     }
   },
   "room": {
