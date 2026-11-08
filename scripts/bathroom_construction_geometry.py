@@ -191,7 +191,7 @@ def build(root, snapshot=None):
              for k in range(49)])
     outline("Waste outlet annotation leader",
             [(outlet_x, outlet_y, marker_z), (outlet_x+0.35, outlet_y-0.5, 0.25)])
-    label("Waste Ø50: 490 mm from C / 120 mm from B",
+    label("Washer + basin Ø50: 490 mm from C / 120 mm from B",
           (outlet_x+0.83, outlet_y-0.53, 0.27), 0.08)
     toilet_radius = survey["ToiletWasteOutletDiameterMm"] / 2000
     toilet_y = depth - survey["ToiletWasteOutletAxisFromWallBMm"] / 1000
@@ -205,7 +205,7 @@ def build(root, snapshot=None):
              for k in range(49)])
     outline("Toilet waste annotation leader",
             [(toilet_x, toilet_y, marker_z), (toilet_x+0.32, toilet_y-0.33, 0.38)])
-    label("Waste Ø110: 1700 mm from D / 80 mm from B",
+    label("Toilet Ø110: 1700 mm from D / 80 mm from B",
           (toilet_x+0.76, toilet_y-0.35, 0.40), 0.08)
     kitchen_radius = survey["KitchenSideWasteOutletDiameterMm"] / 2000
     kitchen_y = depth - survey["KitchenSideWasteOutletAxisFromWallBMm"] / 1000
@@ -219,7 +219,7 @@ def build(root, snapshot=None):
              for k in range(49)])
     outline("Kitchen-side waste annotation leader",
             [(kitchen_x,kitchen_y,marker_z), (kitchen_x,kitchen_y-0.57,0.63)])
-    label("Waste Ø50: 580 mm from D / 315 mm from B",
+    label("Shower drain Ø50: 580 mm from D / 315 mm from B",
           (kitchen_x,kitchen_y-0.63,0.65), 0.08)
     for name, x, y in (
         ("Ø50 near C", outlet_x, outlet_y),
@@ -244,7 +244,7 @@ def build(root, snapshot=None):
     outline("Ø50 near A and C schematic riser", [(corner_x,corner_y,0), (corner_x,corner_y,marker_z)])
     outline("Boiler-side waste annotation leader",
             [(corner_x,corner_y,marker_z), (corner_x+0.25,corner_y+0.42,0.55)])
-    label(f"Waste Ø{mm(corner_radius*2)}: {mm(corner_y)} mm from A / {mm(corner_x-side_x)} mm from C",
+    label(f"Spare Ø{mm(corner_radius*2)}: {mm(corner_y)} mm from A / {mm(corner_x-side_x)} mm from C",
           (corner_x+0.85,corner_y+0.44,0.57), 0.08)
     if "RevealInsulationThicknessMm" in design:
         lining = design["RevealInsulationThicknessMm"] / 1000

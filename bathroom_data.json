@@ -53,27 +53,31 @@
       "axis_from_bathroom_wall_C_mm": 490,
       "wall_C_reference": "bathroom_end_wall_boiler_room_side",
       "axis_from_wall_B_mm": 120,
-      "height_mm": null
+      "height_mm": null,
+      "purpose": "washing_machine_and_washbasin"
     },
     "waste_outlet_110": {
       "diameter_mm": 110,
       "axis_from_bathroom_wall_D_mm": 1700,
       "wall_D_reference": "rough_bathroom_wall_kitchen_side",
-      "axis_from_wall_B_mm": 80
+      "axis_from_wall_B_mm": 80,
+      "purpose": "toilet"
     },
     "waste_outlet_50_kitchen_side": {
       "diameter_mm": 50,
       "axis_from_bathroom_wall_D_mm": 580,
       "wall_D_reference": "rough_bathroom_wall_kitchen_side",
       "axis_from_wall_B_mm": 315,
-      "height_mm": null
+      "height_mm": null,
+      "purpose": "shower_floor_drain"
     },
     "waste_outlet_50_near_a_boiler_side": {
       "diameter_mm": 50,
       "axis_from_wall_A_mm": 85,
       "axis_from_bathroom_wall_C_mm": 185,
       "wall_C_reference": "bathroom_end_wall_boiler_room_side",
-      "height_mm": null
+      "height_mm": null,
+      "purpose": "spare"
     },
     "well_water_entry_sleeve": {
       "diameter_mm": 110,
