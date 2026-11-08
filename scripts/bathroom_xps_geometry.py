@@ -56,6 +56,19 @@ def area(polygon):
     return abs(sum(a*d-b*c for (a,b),(c,d) in zip(polygon, polygon[1:]+polygon[:1]))) / 2
 
 
+def subtract_rectangle(polygon, bounds):
+    x0, x1, y0, y1 = bounds
+    middle = clip(clip(polygon, 1, y0, 1), 1, y1, -1)
+    intersection = clip(clip(middle, 0, x0, 1), 0, x1, -1)
+    if area(intersection) < 0.001:
+        return [polygon]
+    parts = [
+        clip(polygon, 1, y0, -1), clip(polygon, 1, y1, 1),
+        clip(middle, 0, x0, -1), clip(middle, 0, x1, 1),
+    ]
+    return [part for part in parts if area(part) >= 0.001]
+
+
 def build(root):
     import bpy
 
@@ -68,6 +81,22 @@ def build(root):
     pieces = cut_plan(floor, depth, right)
     if abs(sum(area(p[-1]) for p in pieces) - area(floor)) > 1:
         raise ValueError("Cut plan does not cover the rough floor")
+    exclusions = []
+    for name in ("Rough shower partition", "Rough shower curb"):
+        obj = scene.objects[name]
+        points = [obj.matrix_world @ vertex.co for vertex in obj.data.vertices]
+        x = [round(point.x * 1000, 3) for point in points]
+        y = [round(point.y * 1000, 3) for point in points]
+        exclusions.append((min(x), max(x), min(y), max(y)))
+    cut_pieces = []
+    for blank, (stock, column, w, length, polygon) in enumerate(pieces, 1):
+        parts = [polygon]
+        for bounds in exclusions:
+            parts = [result for part in parts for result in subtract_rectangle(part, bounds)]
+        cut_pieces.extend((blank, stock, column, w, length, part) for part in parts)
+    net_area = area(floor) - sum((x1-x0)*(y1-y0) for x0,x1,y0,y1 in exclusions)
+    if abs(sum(area(piece[-1]) for piece in cut_pieces) - net_area) > 1:
+        raise ValueError("Cut plan does not match floor minus partition and curb")
     name = "Bathroom XPS 50 mm - cut plan"
     collection = bpy.data.collections.get(name)
     if collection is None:
@@ -76,11 +105,14 @@ def build(root):
     for obj in list(collection.objects):
         bpy.data.objects.remove(obj, do_unlink=True)
 
+    collection.hide_viewport = False
+    collection.hide_render = False
+
     with (root / "exports/bathroom_xps_cut_plan.csv").open("w", newline="", encoding="utf-8-sig") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["piece", "stock_board", "strip_from_kitchen", "blank_width_mm",
+        writer.writerow(["piece", "original_blank", "stock_board", "strip_from_kitchen", "blank_width_mm",
                          "blank_length_mm", "outline_xy_mm_from_rough_scene_origin"])
-        for index, (stock, column, w, length, polygon) in enumerate(pieces, 1):
+        for index, (blank, stock, column, w, length, polygon) in enumerate(cut_pieces, 1):
             vertices = [(x/1000,y/1000,z) for z in (0,.05) for x,y in polygon]
             n = len(polygon)
             faces = [tuple(reversed(range(n))), tuple(range(n,2*n))]
@@ -94,10 +126,10 @@ def build(root):
             obj.color = ((.20,.55,.69,1) if stock % 2 else (.33,.70,.80,1))
             obj["StockBoard"] = stock
             obj["ThicknessMm"] = 50
-            writer.writerow([index,stock,column,round(w,1),round(length,1),
+            writer.writerow([index,blank,stock,column,round(w,1),round(length,1),
                              " ".join(f"{x:.1f}:{y:.1f}" for x,y in polygon)])
     scene["XPSStockBoards"] = 14
-    scene["XPSCutPieces"] = len(pieces)
-    scene["XPSNetFloorAreaM2"] = area(floor)/1e6
+    scene["XPSCutPieces"] = len(cut_pieces)
+    scene["XPSNetFloorAreaM2"] = net_area/1e6
     scene["XPSCutPlanStatus"] = "Verify 1200 mm working length, edge profile and outlet openings before cutting"
     return scene
