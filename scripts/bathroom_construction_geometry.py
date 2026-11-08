@@ -1,5 +1,6 @@
 """Build a rough-screed survey preview in the existing Blender file."""
 
+from math import cos, pi, sin
 from pathlib import Path
 
 import bpy
@@ -154,6 +155,20 @@ def build(root):
           (0.35, (door_a+door_b)/2, boiler_head+0.17), 0.08)
     label(f"A: {mm(door_a)} mm / B: {mm(depth-door_b)} mm to jambs",
           (0.55, (door_a+door_b)/2, 0.32), 0.08)
+    outlet_radius = survey["WasteOutletDiameterMm"] / 2000
+    outlet_y = depth - survey["WasteOutletAxisFromWallBMm"] / 1000
+    outlet_x = side_point(outlet_y, 0)[0] + survey["WasteOutletAxisFromBathroomWallCMm"] / 1000
+    marker_z = 0.012  # Plan marker only; actual outlet elevation is unmeasured.
+    if not (0 < outlet_y < depth and side_point(outlet_y, 0)[0] < outlet_x < width):
+        raise ValueError("Waste outlet falls outside the survey footprint")
+    outline("Waste outlet Ø50 - plan marker",
+            [(outlet_x + outlet_radius * cos(k*pi/24),
+              outlet_y + outlet_radius * sin(k*pi/24), marker_z)
+             for k in range(49)])
+    outline("Waste outlet annotation leader",
+            [(outlet_x, outlet_y, marker_z), (outlet_x+0.35, outlet_y-0.5, 0.25)])
+    label("Waste Ø50: 490 mm from C / 120 mm from B",
+          (outlet_x+0.83, outlet_y-0.53, 0.27), 0.08)
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
     for key, value in survey.items():
         if key.endswith("Mm"):

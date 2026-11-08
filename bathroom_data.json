@@ -47,6 +47,13 @@
       "rough_jamb_from_wall_B_mm": 660,
       "head_above_rough_screed_mm": 2180,
       "derived_rough_width_mm": 903
+    },
+    "waste_outlet_50": {
+      "diameter_mm": 50,
+      "axis_from_bathroom_wall_C_mm": 490,
+      "wall_C_reference": "bathroom_end_wall_boiler_room_side",
+      "axis_from_wall_B_mm": 120,
+      "height_mm": null
     }
   },
   "room": {
