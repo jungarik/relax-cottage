@@ -215,15 +215,15 @@ def build(root):
     if not (corner_radius < corner_y < depth-corner_radius
             and side_x+corner_radius < corner_x < shoulder-corner_radius):
         raise ValueError("Boiler-side waste outlet falls outside the survey footprint")
-    plan_z = 0.012  # Symbol above floor to avoid overlap; outlet height unknown.
-    outline("Waste outlet Ø50 near A and C - plan marker",
+    outline("Waste outlet Ø50 near A and C - design outlet",
             [(corner_x + corner_radius*cos(k*pi/24),
-              corner_y + corner_radius*sin(k*pi/24), plan_z)
+              corner_y + corner_radius*sin(k*pi/24), marker_z)
              for k in range(49)])
+    outline("Ø50 near A and C schematic riser", [(corner_x,corner_y,0), (corner_x,corner_y,marker_z)])
     outline("Boiler-side waste annotation leader",
-            [(corner_x,corner_y,plan_z), (corner_x+0.25,corner_y+0.42,0.24)])
+            [(corner_x,corner_y,marker_z), (corner_x+0.25,corner_y+0.42,0.55)])
     label(f"Waste Ø{mm(corner_radius*2)}: {mm(corner_y)} mm from A / {mm(corner_x-side_x)} mm from C",
-          (corner_x+0.85,corner_y+0.44,0.26), 0.08)
+          (corner_x+0.85,corner_y+0.44,0.57), 0.08)
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
     for key, value in survey.items():
         if key.endswith("Mm"):

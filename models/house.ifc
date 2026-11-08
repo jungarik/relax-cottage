@@ -726,7 +726,7 @@ DATA;
 #852=IFCPROPERTYSET('0udKfsIwL4_P_FtUBVs_MV',$,'Bathroom_WasteOutletDesign',$,(#854,#855,#856));
 #853=IFCRELDEFINESBYPROPERTIES('1Vey6VOyf60h2_vIByFolx',$,$,$,(#334),#852);
 #854=IFCPROPERTYSINGLEVALUE('OutletTopAboveRoughScreedMm',$,IFCINTEGER(400),$);
-#855=IFCPROPERTYSINGLEVALUE('AppliesTo',$,IFCLABEL('all_three_surveyed_bathroom_waste_outlets'),$);
+#855=IFCPROPERTYSINGLEVALUE('AppliesTo',$,IFCLABEL('all_four_surveyed_bathroom_waste_outlets'),$);
 #856=IFCPROPERTYSINGLEVALUE('HeightReference',$,IFCLABEL('rough_screed_top_to_outlet_top'),$);
 #857=IFCPROPERTYSINGLEVALUE('BoilerSideWallAWasteOutletDiameterMm',$,IFCINTEGER(50),$);
 #858=IFCPROPERTYSINGLEVALUE('BoilerSideWallAWasteOutletAxisFromWallAMm',$,IFCINTEGER(85),$);

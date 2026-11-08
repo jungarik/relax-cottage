@@ -239,7 +239,8 @@
     "applies_to": [
       "waste_outlet_50",
       "waste_outlet_110",
-      "waste_outlet_50_kitchen_side"
+      "waste_outlet_50_kitchen_side",
+      "waste_outlet_50_near_a_boiler_side"
     ]
   }
 }
