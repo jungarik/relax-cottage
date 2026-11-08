@@ -1,6 +1,5 @@
 """Build a rough-screed survey preview in the existing Blender file."""
 
-import json
 from pathlib import Path
 
 import bpy
@@ -13,21 +12,17 @@ def build(root):
     model = ifcopenshell.open(str(Path(root) / "models/house.ifc"))
     bathroom = next(space for space in model.by_type("IfcSpace") if space.Name == "Bathroom")
     props = get_psets(bathroom)
-    survey = json.loads((Path(root) / "bathroom_data.json").read_text(encoding="utf-8-sig"))["construction_survey"]
-    reference = props["Bathroom_Survey"]
-    width = reference["InteriorDepthMm"] / 1000
-    plan = survey["wall_A_to_wall_B_plan"]
-    depth = plan["from_projection_to_boiler_room"]["clear_distance_mm"] / 1000
-    near = plan["near_yard_door_projection"]
-    step = depth - near["clear_distance_mm"] / 1000
-    run = near["length_along_wall_A_mm"] / 1000
-    entrance = survey["wall_A_yard_entrance"]
-    opening = entrance["rough_opening_width_mm"] / 1000
-    head = entrance["opening_head_height_from_rough_screed_mm"] / 1000
-    frame_y = depth - entrance["door_frame_to_wall_B_mm"] / 1000
+    survey = props["Bathroom_ConstructionSurvey"]
+    width = 4.0  # Provisional length of both walls A and B pending survey.
+    depth = survey["WallAToBFromProjectionToBoilerRoomMm"] / 1000
+    step = depth - survey["WallAToBAtDoorProjectionMm"] / 1000
+    run = survey["WallAProjectionLengthAlongWallMm"] / 1000
+    opening = survey["WallAYardEntranceRoughOpeningWidthMm"] / 1000
+    head = survey["WallAYardEntranceHeadAboveRoughScreedMm"] / 1000
+    frame_y = depth - survey["WallAYardEntranceFrameToWallBMm"] / 1000
     a_min, a_max, b_min, b_max = (
-        survey[f"wall_{wall}_height"][f"{bound}_mm"] / 1000
-        for wall in ("A", "B") for bound in ("min", "max")
+        survey[f"Wall{wall}Height{bound}Mm"] / 1000
+        for wall in ("A", "B") for bound in ("Min", "Max")
     )
     if not (0 < opening < opening + run < width and 0 < step < depth
             and 0 < head < a_min <= a_max and 0 < b_min <= b_max):
@@ -82,15 +77,24 @@ def build(root):
     outline("Rough doorway: 966 mm wide, head 2167 mm",
             [(jamb, 0, 0), (jamb, 0, head), (width, 0, head), (width, 0, 0)])
     outline("Door frame datum: 2253 mm to wall B", [(jamb, frame_y, 0), (width, frame_y, 0)])
+    scene["WallALengthProvisionalMm"] = round(width * 1000)
+    scene["WallBLengthProvisionalMm"] = round(width * 1000)
+    scene["IFC_SourceGlobalId"] = bathroom.GlobalId
+    for key, value in survey.items():
+        if key.endswith("Mm"):
+            scene[key] = value
     scene["DoorFrameReference"] = "2253 mm from measured frame datum to B; line only, frame profile unknown"
     scene["ProjectionPlacement"] = "Schematic station beside yard opening toward boiler room"
     scene.unit_settings.system = "METRIC"
     scene.unit_settings.length_unit = "MILLIMETERS"
     scene["Datum"] = "Local rough screed Z=0; elevation relative to kitchen unknown"
-    scene["Footprint"] = "2139 mm A-B, locally 2093 mm. 4000 mm along A is the finished-model reference pending rough measurement."
+    scene["Footprint"] = "2139 mm A-B, locally 2093 mm. Walls A and B provisionally 4000 mm pending rough measurement."
     scene["Ceiling"] = "Orange strips show measured ranges. Side slope is schematic; sample positions unknown."
-    bpy.context.window.scene = scene
-    for area in bpy.context.screen.areas:
+    window = bpy.context.window
+    if window is None:
+        return scene
+    window.scene = scene
+    for area in window.screen.areas:
         if area.type == "VIEW_3D":
             space = area.spaces.active
             space.shading.type = "SOLID"
