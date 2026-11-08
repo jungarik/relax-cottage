@@ -248,6 +248,8 @@
     "boiler_side_expansion_mm": 20,
     "kitchen_side_expansion_mm": 20,
     "boiler_side_wall_run_mm": 265,
-    "remaining_kitchen_side_pier_mm": 0
+    "remaining_kitchen_side_pier_mm": 0,
+    "head_expansion_up_mm": 20,
+    "head_above_rough_screed_mm": 2187
   }
 }

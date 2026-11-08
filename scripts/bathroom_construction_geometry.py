@@ -38,6 +38,9 @@ def build(root, snapshot=None):
     jamb = kitchen_jamb - opening
     shoulder = jamb - run
     design = props.get("Bathroom_YardDoorOpeningDesign", {})
+    head = design.get("DesignHeadAboveRoughScreedMm", head * 1000) / 1000
+    if not 0 < head < a_min:
+        raise ValueError("Invalid designed yard opening head")
     jamb -= design.get("BoilerSideJambExpansionMm", 0) / 1000
     kitchen_jamb += design.get("KitchenSideJambExpansionMm", 0) / 1000
     if abs(kitchen_jamb-width) < 1e-9:
@@ -239,6 +242,7 @@ def build(root, snapshot=None):
           (corner_x+0.85,corner_y+0.44,0.57), 0.08)
     scene["IFC_SourceGlobalId"] = guid
     scene["YardOpeningShownWidthMm"] = mm(opening)
+    scene["YardOpeningShownHeadMm"] = mm(head)
     for key, value in survey.items():
         if key.endswith("Mm"):
             scene[key] = value
