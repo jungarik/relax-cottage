@@ -84,7 +84,7 @@ def build(root):
     surface("Single wall A step toward boiler room",
             [(shoulder,0,0), (shoulder,step,0), (shoulder,step,cut), (shoulder,0,cut)], orange)
     surface("Wall A kitchen-side jamb segment",
-            [(kitchen_jamb,step,0), (width,step,0), (width,step,cut), (kitchen_jamb,step,cut)], masonry)
+            [(kitchen_jamb,step,0), (width,step,0), (width,step,head), (kitchen_jamb,step,head)], orange)
     view_rotation = Vector((3, -6, 3)).to_track_quat("Z", "Y")
 
     def label(text, location, size=0.095):
@@ -106,6 +106,11 @@ def build(root):
     label(f"A–B: {mm(depth)} mm / {mm(depth-step)} mm by doorway", (1.8, 0.75, 0.12), 0.086)
     label(f"Frame–B: {mm(depth-frame_y)} mm", (width-opening/2, frame_y-0.10, 0.02), 0.08)
     label("A / B length: 4000 mm provisional", (1.4, -0.26, 0.02), 0.083)
+    pier_center = (kitchen_jamb + width) / 2
+    outline("Kitchen-side jamb dimension leader",
+            [(pier_center, step, head * 0.65), (width + 0.26, step, head * 0.65)])
+    label(f"{mm(width-kitchen_jamb)} mm toward kitchen",
+          (width + 0.53, step, head * 0.65), 0.09)
     scene["WallALengthProvisionalMm"] = round(width * 1000)
     scene["WallBLengthProvisionalMm"] = round(width * 1000)
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
