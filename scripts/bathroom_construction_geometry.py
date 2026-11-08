@@ -289,6 +289,44 @@ def build(root, snapshot=None):
                 [(sleeve_x,sleeve_y,sleeve_z), (sleeve_x-0.25,sleeve_y+0.32,0.60)])
         label(f"Well sleeve Ø{mm(2*sleeve_radius)}: {mm(sleeve_y-step)} from short A / {mm(width-sleeve_x)} from D",
               (sleeve_x-0.42,sleeve_y+0.34,0.62), 0.075)
+    shower = props.get("Bathroom_RoughShowerDesign")
+    if shower:
+        face = width - shower["ShowerFaceFromKitchenSideWallDMm"] / 1000
+        free_end = depth - shower["PartitionProjectionFromWallBMm"] / 1000
+        partition_thickness = shower["PartitionThicknessMm"] / 1000
+        curb_height = shower["CurbHeightMm"] / 1000
+        curb_depth = shower["CurbThicknessMm"] / 1000
+        if not (0 < face-partition_thickness < face < width
+                and 0 < free_end < free_end+curb_depth < depth
+                and 0 < curb_height < b_min):
+            raise ValueError("Invalid rough shower dimensions")
+
+        def solid(name, x0, x1, y0, y1, z0, z1, color):
+            vertices = [(x0,y0,0),(x1,y0,0),(x1,y1,0),(x0,y1,0),
+                        (x0,y0,z0),(x1,y0,z0),(x1,y1,z1),(x0,y1,z1)]
+            faces = [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+            mesh = bpy.data.meshes.new(name)
+            mesh.from_pydata(vertices, [], faces)
+            mesh.update()
+            obj = bpy.data.objects.new(name, mesh)
+            collection.objects.link(obj)
+            obj.color = color
+
+        solid("Rough shower partition", face-partition_thickness, face,
+              free_end, depth, side_top(free_end), b_min, (0.63,0.69,0.72,1))
+        solid("Rough shower curb", face, width, free_end, free_end+curb_depth,
+              curb_height, curb_height, (0.34,0.53,0.56,1))
+        label(f"Shower: {mm(width-face)} mm from D / {mm(depth-free_end)} mm from B",
+              ((face+width)/2,free_end+0.20,0.44), 0.075)
+        label(f"Curb: {mm(curb_height)} mm high / {mm(curb_depth)} mm thick",
+              ((face+width)/2,free_end-0.18,0.24), 0.075)
+        for key, value in shower.items():
+            if key.endswith("Mm"):
+                scene[key] = value
+        floor_xps = bpy.data.collections.get("Bathroom XPS 50 mm - cut plan")
+        if floor_xps is not None:
+            floor_xps.hide_viewport = True
+            floor_xps.hide_render = True
     scene["IFC_SourceGlobalId"] = guid
     scene["YardOpeningShownWidthMm"] = mm(opening)
     scene["YardOpeningShownHeadMm"] = mm(head)

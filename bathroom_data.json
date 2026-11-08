@@ -269,5 +269,13 @@
       "clear_width_mm": 966,
       "head_above_rough_screed_mm": 2167
     }
+  },
+  "rough_shower_design": {
+    "shower_face_from_kitchen_side_wall_D_mm": 1000,
+    "partition_projection_from_wall_B_mm": 900,
+    "partition_thickness_mm": 100,
+    "curb_height_mm": 200,
+    "curb_thickness_mm": 100,
+    "base_reference": "top_of_rough_screed"
   }
 }
