@@ -100,10 +100,13 @@ def build(root, snapshot=None):
     ):
         surface(name, [side_point(y0,bottom), side_point(y1,bottom),
                        side_point(y1,side_top(y1)), side_point(y0,side_top(y0))], masonry)
-    for wall, y, low, high in (("A", 0, a_min, a_max), ("B", depth, b_min, b_max)):
-        surface(f"Wall {wall} survey range {low*1000:.0f}-{high*1000:.0f} mm",
-                [(rear_left if wall == "B" else 0, y, low), (width, y, low),
-                 (width, y, high), (rear_left if wall == "B" else 0, y, high)], orange)
+    for wall, segments, low, high in (
+        ("A", ((0,shoulder,0), (shoulder,width,step)), a_min, a_max),
+        ("B", ((rear_left,width,depth),), b_min, b_max),
+    ):
+        for x0, x1, y in segments:
+            surface(f"Wall {wall} survey range {low*1000:.0f}-{high*1000:.0f} mm",
+                    [(x0,y,low), (x1,y,low), (x1,y,high), (x0,y,high)], orange)
     def outline(label, points):
         curve = bpy.data.curves.new(label, "CURVE")
         curve.dimensions = "3D"
@@ -121,16 +124,19 @@ def build(root, snapshot=None):
     outline("Yard rough doorway - design outline",
             [(jamb, step, 0), (jamb, step, head), (kitchen_jamb, step, head), (kitchen_jamb, step, 0)])
     outline("Door frame datum: 2253 mm to wall B", [(jamb, frame_y, 0), (kitchen_jamb, frame_y, 0)])
-    # Cut the foreground wall below eye level so the recess and floor stay visible.
-    cut = 0.42
-    surface("Wall A - cutaway", [(0,0,0), (shoulder,0,0), (shoulder,0,cut), (0,0,cut)], masonry)
+    # Use the lower surveyed ceiling level for the wall face; the upper strip shows the measured range.
+    cut = a_min
+    surface("Wall A - full height", [(0,0,0), (shoulder,0,0), (shoulder,0,cut), (0,0,cut)], masonry)
     surface("Wall A continuation face", [(shoulder,step,0), (jamb,step,0), (jamb,step,cut), (shoulder,step,cut)], orange)
+    surface("Wall A above yard doorway",
+            [(jamb,step,head), (kitchen_jamb,step,head),
+             (kitchen_jamb,step,a_min), (jamb,step,a_min)], masonry)
     surface("Single wall A step toward boiler room",
             [(shoulder,0,0), (shoulder,step,0), (shoulder,step,cut), (shoulder,0,cut)], orange)
     if kitchen_jamb < width:
         surface("Wall A kitchen-side jamb segment",
                 [(kitchen_jamb,step,0), (width,step,0), (width,step,head), (kitchen_jamb,step,head)], orange)
-    view_rotation = Vector((3, -6, 3)).to_track_quat("Z", "Y")
+    view_rotation = Vector((3, -6, 6)).to_track_quat("Z", "Y")
 
     def label(text, location, size=0.095):
         font = bpy.data.curves.new(text, "FONT")
