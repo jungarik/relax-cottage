@@ -66,7 +66,25 @@ def build(root):
         surface("Wall B concrete ring beam",
                 [(rear_left,depth,beam_bottom), (width,depth,beam_bottom), (width,depth,b_min), (rear_left,depth,b_min)],
                 (0.36, 0.49, 0.58))
-    surface("Side wall - illustrative slope", [(0, 0, 0), (rear_left, depth, 0), (rear_left, depth, b_min), (0, 0, a_min)], masonry)
+    door_a = survey["BoilerDoorRoughJambFromWallAMm"] / 1000
+    door_b = depth - survey["BoilerDoorRoughJambFromWallBMm"] / 1000
+    boiler_head = survey["BoilerDoorRoughHeadAboveScreedMm"] / 1000
+
+    def side_point(y, z):
+        return (rear_left * y / depth, y, z)
+
+    def side_top(y):
+        return a_min + (b_min - a_min) * y / depth
+
+    if not (0 < door_a < door_b < depth and 0 < boiler_head < side_top(door_b)):
+        raise ValueError("Invalid rough boiler-room opening")
+    for name, y0, y1, bottom in (
+        ("Wall D from A to boiler doorway", 0, door_a, 0),
+        ("Wall D over boiler doorway", door_a, door_b, boiler_head),
+        ("Wall D from boiler doorway to B", door_b, depth, 0),
+    ):
+        surface(name, [side_point(y0,bottom), side_point(y1,bottom),
+                       side_point(y1,side_top(y1)), side_point(y0,side_top(y0))], masonry)
     for wall, y, low, high in (("A", 0, a_min, a_max), ("B", depth, b_min, b_max)):
         surface(f"Wall {wall} survey range {low*1000:.0f}-{high*1000:.0f} mm",
                 [(rear_left if wall == "B" else 0, y, low), (width, y, low),
@@ -129,6 +147,13 @@ def build(root):
     for key in ("WallALengthProvisionalMm", "WallBLengthProvisionalMm"):
         if key in scene:
             del scene[key]
+    outline("Boiler-room rough opening",
+            [side_point(door_a,0), side_point(door_a,boiler_head),
+             side_point(door_b,boiler_head), side_point(door_b,0)])
+    label(f"Boiler door: {mm(door_b-door_a)} mm derived / head {mm(boiler_head)} mm",
+          (0.35, (door_a+door_b)/2, boiler_head+0.17), 0.08)
+    label(f"A: {mm(door_a)} mm / B: {mm(depth-door_b)} mm to jambs",
+          (0.55, (door_a+door_b)/2, 0.32), 0.08)
     scene["IFC_SourceGlobalId"] = bathroom.GlobalId
     for key, value in survey.items():
         if key.endswith("Mm"):
