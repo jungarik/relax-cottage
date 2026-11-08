@@ -250,6 +250,17 @@
     "boiler_side_wall_run_mm": 265,
     "remaining_kitchen_side_pier_mm": 0,
     "head_expansion_up_mm": 20,
-    "head_above_rough_screed_mm": 2187
+    "head_above_rough_screed_mm": 2187,
+    "reveal_insulation": {
+      "material": "XPS",
+      "thickness_mm": 20,
+      "depth_toward_yard_mm": 200,
+      "faces": [
+        "both_jambs",
+        "head"
+      ],
+      "clear_width_mm": 966,
+      "head_above_rough_screed_mm": 2167
+    }
   }
 }

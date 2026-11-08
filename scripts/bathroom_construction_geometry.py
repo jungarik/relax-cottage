@@ -240,6 +240,31 @@ def build(root, snapshot=None):
             [(corner_x,corner_y,marker_z), (corner_x+0.25,corner_y+0.42,0.55)])
     label(f"Waste Ø{mm(corner_radius*2)}: {mm(corner_y)} mm from A / {mm(corner_x-side_x)} mm from C",
           (corner_x+0.85,corner_y+0.44,0.57), 0.08)
+    if "RevealInsulationThicknessMm" in design:
+        lining = design["RevealInsulationThicknessMm"] / 1000
+        reveal_depth = design["RevealInsulationDepthMm"] / 1000
+        if not (0 < 2*lining < opening and lining < head and reveal_depth > 0):
+            raise ValueError("Invalid yard doorway insulation")
+        for label_name, x0, x1, z0, z1 in (
+            ("boiler-side jamb", jamb, jamb+lining, 0, head-lining),
+            ("kitchen-side jamb", kitchen_jamb-lining, kitchen_jamb, 0, head-lining),
+            ("head", jamb, kitchen_jamb, head-lining, head),
+        ):
+            name = f"Yard door XPS - {label_name}"
+            y0, y1 = step-reveal_depth, step
+            vertices = [(x0,y0,z0),(x1,y0,z0),(x1,y1,z0),(x0,y1,z0),
+                        (x0,y0,z1),(x1,y0,z1),(x1,y1,z1),(x0,y1,z1)]
+            faces = [(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
+            mesh = bpy.data.meshes.new(name)
+            mesh.from_pydata(vertices, [], faces)
+            mesh.update()
+            obj = bpy.data.objects.new(name, mesh)
+            collection.objects.link(obj)
+            obj.color = (0.20, 0.55, 0.69, 1)
+        label(f"XPS {mm(lining)} mm / depth {mm(reveal_depth)} mm toward yard",
+              ((jamb+kitchen_jamb)/2, step-reveal_depth, head-0.15), 0.075)
+        scene["YardInsulatedOpeningWidthMm"] = mm(opening-2*lining)
+        scene["YardInsulatedOpeningHeadMm"] = mm(head-lining)
     scene["IFC_SourceGlobalId"] = guid
     scene["YardOpeningShownWidthMm"] = mm(opening)
     scene["YardOpeningShownHeadMm"] = mm(head)
