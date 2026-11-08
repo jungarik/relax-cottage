@@ -293,5 +293,10 @@
     "route_layer": "above_xps",
     "xps_thickness_mm": 50,
     "entry_height_mm": null
+  },
+  "floor_build_up_design": {
+    "xps_thickness_mm": 50,
+    "finished_tile_top_above_xps_mm": 70,
+    "finished_tile_top_above_rough_screed_mm": 120
   }
 }
