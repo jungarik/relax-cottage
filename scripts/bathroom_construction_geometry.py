@@ -271,6 +271,24 @@ def build(root, snapshot=None):
               ((jamb+kitchen_jamb)/2, step-reveal_depth, head-0.15), 0.075)
         scene["YardInsulatedOpeningWidthMm"] = mm(opening-2*lining)
         scene["YardInsulatedOpeningHeadMm"] = mm(head-lining)
+    if "WellWaterSleeveDiameterMm" in survey:
+        sleeve_radius = survey["WellWaterSleeveDiameterMm"] / 2000
+        sleeve_x = width - survey["WellWaterSleeveAxisFromKitchenSideWallDMm"] / 1000
+        sleeve_y = step + survey["WellWaterSleeveAxisFromShortWallAFaceMm"] / 1000
+        sleeve_z = survey["WellWaterSleeveTopAboveRoughScreedMm"] / 1000
+        if not (shoulder+sleeve_radius < sleeve_x < width-sleeve_radius
+                and step+sleeve_radius < sleeve_y < depth-sleeve_radius
+                and 0 < sleeve_z < b_min):
+            raise ValueError("Well water sleeve does not fit the short wall A section")
+        outline("Well water sleeve Ø110 - opening",
+                [(sleeve_x+sleeve_radius*cos(k*pi/24),
+                  sleeve_y+sleeve_radius*sin(k*pi/24), sleeve_z)
+                 for k in range(49)])
+        outline("Well water sleeve - riser", [(sleeve_x,sleeve_y,0), (sleeve_x,sleeve_y,sleeve_z)])
+        outline("Well water sleeve - label leader",
+                [(sleeve_x,sleeve_y,sleeve_z), (sleeve_x-0.25,sleeve_y+0.32,0.60)])
+        label(f"Well sleeve Ø{mm(2*sleeve_radius)}: {mm(sleeve_y-step)} from short A / {mm(width-sleeve_x)} from D",
+              (sleeve_x-0.42,sleeve_y+0.34,0.62), 0.075)
     scene["IFC_SourceGlobalId"] = guid
     scene["YardOpeningShownWidthMm"] = mm(opening)
     scene["YardOpeningShownHeadMm"] = mm(head)

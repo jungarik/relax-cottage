@@ -74,6 +74,13 @@
       "axis_from_bathroom_wall_C_mm": 185,
       "wall_C_reference": "bathroom_end_wall_boiler_room_side",
       "height_mm": null
+    },
+    "well_water_entry_sleeve": {
+      "diameter_mm": 110,
+      "axis_from_wall_A_mm": 190,
+      "wall_A_reference": "short_2093_mm_A_to_B_section",
+      "axis_from_kitchen_side_wall_D_mm": 1160,
+      "top_above_rough_screed_mm": 400
     }
   },
   "room": {
