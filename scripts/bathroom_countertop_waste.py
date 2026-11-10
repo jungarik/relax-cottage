@@ -43,14 +43,14 @@ def add_countertop_waste(model):
         profile = model.create_entity("IfcCircleHollowProfileDef", ProfileType="AREA", Radius=27.0, WallThickness=7.0)
         solid = model.create_entity(
             "IfcExtrudedAreaSolid", SweptArea=profile,
-            ExtrudedDirection=model.create_entity("IfcDirection", (0., 0., 1.)), Depth=60.)
+            ExtrudedDirection=model.create_entity("IfcDirection", (0., 0., 1.)), Depth=34.)
         rep = model.create_entity(
             "IfcShapeRepresentation", ContextOfItems=context,
             RepresentationIdentifier="Body", RepresentationType="SweptSolid", Items=[solid])
         geometry.assign_representation(model, product=pipe, representation=rep)
         matrix = np.eye(4)
         matrix[:3, :3] = ((1, 0, 0), (0, 0, -1), (0, 1, 0))
-        matrix[:3, 3] = np.array([x + offset, y + 660, floor + height]) / 1000
+        matrix[:3, 3] = np.array([x + offset, y + 634, floor + height]) / 1000
         geometry.edit_object_placement(model, product=pipe, matrix=matrix, is_si=True)
         details = pset.add_pset(model, product=pipe, name="Bathroom_WallWasteOutletDesign")
         pset.edit_pset(model, pset=details, properties={
@@ -61,7 +61,7 @@ def add_countertop_waste(model):
         settings = ifcopenshell.geom.settings()
         settings.set("use-world-coords", True)
         points = get_vertices(ifcopenshell.geom.create_shape(settings, pipe).geometry)
-        assert np.allclose(points.min(0), matrix[:3, 3] - [.027, .060, .027], atol=.0005)
+        assert np.allclose(points.min(0), matrix[:3, 3] - [.027, .034, .027], atol=.0005)
         assert np.allclose(points.max(0), matrix[:3, 3] + [.027, 0, .027], atol=.0005)
         outlets.append((pipe, offset, height))
     log = ifcopenshell.validate.json_logger()
