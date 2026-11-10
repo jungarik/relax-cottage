@@ -136,7 +136,7 @@
       "depth": 600,
       "top_height": 870,
       "length": 1600,
-      "module_span": 1400,
+      "module_span": 1200,
       "support_panel": {
         "side": "toilet_facing_end",
         "extends_to_floor": true,
@@ -166,7 +166,7 @@
     },
     "under_counter": {
       "washer_width": 600,
-      "sink_module_width": 800,
+      "sink_module_width": 600,
       "order": [
         "washer",
         "sink"
