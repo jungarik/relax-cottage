@@ -35,7 +35,7 @@ def add_countertop_waste(model):
     pset.edit_pset(model, pset=model.by_id(fixtures["id"]),
                   properties={"UnderCounterOrder": "sink_then_washer_from_toilet"})
     outlets = []
-    for use, offset, height in (("Washbasin", 1000, 520), ("Washer", 300, 650)):
+    for use, offset, height in (("Washbasin", 1000, 720), ("Washer", 300, 650)):
         name = f"Bathroom {use.lower()} waste outlet"
         pipe = root.create_entity(model, ifc_class="IfcPipeSegment", name=name)
         spatial.assign_container(model, products=[pipe], relating_structure=room)
