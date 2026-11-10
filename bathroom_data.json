@@ -138,9 +138,9 @@
       "length": 1400,
       "module_span": 1400,
       "support_panel": {
-        "side": "washer_exposed_end",
+        "side": "toilet_facing_end",
         "extends_to_floor": true,
-        "thickness": null
+        "thickness": 38
       },
       "thickness": 38
     },
