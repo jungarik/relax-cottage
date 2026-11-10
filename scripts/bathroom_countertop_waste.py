@@ -40,17 +40,17 @@ def add_countertop_waste(model):
         pipe = root.create_entity(model, ifc_class="IfcPipeSegment", name=name)
         spatial.assign_container(model, products=[pipe], relating_structure=room)
         # The short stub marks the wall outlet. Concealed construction is pending.
-        profile = model.create_entity("IfcCircleProfileDef", ProfileType="AREA", Radius=20.0)
+        profile = model.create_entity("IfcCircleHollowProfileDef", ProfileType="AREA", Radius=27.0, WallThickness=7.0)
         solid = model.create_entity(
             "IfcExtrudedAreaSolid", SweptArea=profile,
-            ExtrudedDirection=model.create_entity("IfcDirection", (0., 0., 1.)), Depth=30.)
+            ExtrudedDirection=model.create_entity("IfcDirection", (0., 0., 1.)), Depth=60.)
         rep = model.create_entity(
             "IfcShapeRepresentation", ContextOfItems=context,
             RepresentationIdentifier="Body", RepresentationType="SweptSolid", Items=[solid])
         geometry.assign_representation(model, product=pipe, representation=rep)
         matrix = np.eye(4)
         matrix[:3, :3] = ((1, 0, 0), (0, 0, -1), (0, 1, 0))
-        matrix[:3, 3] = np.array([x + offset, y + 600, floor + height]) / 1000
+        matrix[:3, 3] = np.array([x + offset, y + 660, floor + height]) / 1000
         geometry.edit_object_placement(model, product=pipe, matrix=matrix, is_si=True)
         details = pset.add_pset(model, product=pipe, name="Bathroom_WallWasteOutletDesign")
         pset.edit_pset(model, pset=details, properties={
@@ -61,8 +61,8 @@ def add_countertop_waste(model):
         settings = ifcopenshell.geom.settings()
         settings.set("use-world-coords", True)
         points = get_vertices(ifcopenshell.geom.create_shape(settings, pipe).geometry)
-        assert np.allclose(points.min(0), matrix[:3, 3] - [.02, .03, .02], atol=.0005)
-        assert np.allclose(points.max(0), matrix[:3, 3] + [.02, 0, .02], atol=.0005)
+        assert np.allclose(points.min(0), matrix[:3, 3] - [.027, .060, .027], atol=.0005)
+        assert np.allclose(points.max(0), matrix[:3, 3] + [.027, 0, .027], atol=.0005)
         outlets.append((pipe, offset, height))
     log = ifcopenshell.validate.json_logger()
     ifcopenshell.validate.validate(model, log)
