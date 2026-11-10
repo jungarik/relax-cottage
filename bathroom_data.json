@@ -131,10 +131,11 @@
     "countertop": {
       "gap_after_toilet": null,
       "gap_reference": "derived_farthest_toilet_edge_to_panel_outer_face",
-      "end_wall": "bathroom_C",
+      "end_wall": "shared_with_boiler_room",
       "wall": "B",
       "depth": 600,
-      "top_height": 900,
+      "top_height": 870,
+      "length": 1400,
       "module_span": 1400,
       "support_panel": {
         "side": "washer_exposed_end",
