@@ -29,13 +29,13 @@ def add_countertop_waste(model):
         "FloorWasteDiameterMm": 50,
         "ProposedGravitySlopePerMille": 30,
         "FloorTieInInvertStatus": "unmeasured",
-        "ModuleOrderFromBoilerRoom": "washbasin_800_then_washer_600",
+        "ModuleOrderFromBoilerRoom": "washer_600_then_washbasin_800",
     })
     fixtures = get_psets(room)["Bathroom_FixtureRequirements"]
     pset.edit_pset(model, pset=model.by_id(fixtures["id"]),
-                  properties={"UnderCounterOrder": "washer_then_sink_from_toilet"})
+                  properties={"UnderCounterOrder": "sink_then_washer_from_toilet"})
     outlets = []
-    for use, offset, height in (("Washbasin", 400, 520), ("Washer", 1100, 650)):
+    for use, offset, height in (("Washbasin", 1000, 520), ("Washer", 300, 650)):
         name = f"Bathroom {use.lower()} waste outlet"
         pipe = root.create_entity(model, ifc_class="IfcPipeSegment", name=name)
         spatial.assign_container(model, products=[pipe], relating_structure=room)
