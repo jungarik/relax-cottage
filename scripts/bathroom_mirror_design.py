@@ -112,9 +112,10 @@ def build(project):
                  (cx+.010,wall+.002,beam),(cx+.010,wall+.002,cz)],.0015)
             obj["IFC GlobalId"]=chases[side]
             obj["Proposed chase width and depth (mm)"]="20 x 20; verify before cutting"
-        front=wall-.600
+        rear_gap=props.get("CountertopRearOffsetFromRoughWallMm",0)/1000
+        front=wall-.600-rear_gap
         obj=box(scene,"Vanity 1000 · schematic carcass",
-            (left+.600,front,floor+.100),(left+1.600,wall,floor+.832),grey,True)
+            (left+.600,front,floor+.100),(left+1.600,wall-rear_gap,floor+.832),grey,True)
         obj["IFC GlobalId"]=vanity.GlobalId
         frontmat=bpy.data.materials.get("Finish · natural oak proposal") if finish else grey
         for label,za,zb in (("bottom",.105,.388),("middle",.391,.674),("top shallow",.677,.827)):

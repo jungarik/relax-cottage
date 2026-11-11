@@ -20,7 +20,8 @@ def build(project):
         "ProposedNicheDepthMm":65,"ProposedNicheBottomAboveFinishedFloorMm":450,
         "GeometryStatus":"illustrative_candidate_envelopes",
         "NicheStructuralStatus":"requires_wall_recess_verification",
-        "NicheDimensionsStatus":"proposal_pending_actual_AquaStop_fit"})
+        "NicheDimensionsStatus":"recoordinate_for_projecting_valve_and_hose",
+        "ProposedWallFinishThicknessMm":20,"ProposedThreadFaceProjectionBeyondFinishMm":25})
     scene=bpy.data.scenes["Bathroom - rough survey"]
     collection=bpy.data.collections.new("Washer recessed water connection - candidate")
     scene.collection.children.link(collection)
@@ -56,17 +57,17 @@ def build(project):
         for point,coord in zip(spline.points,points):point.co=(*coord,1)
         obj=bpy.data.objects.new(name,data);collection.objects.link(obj);data.materials.append(mat)
         return obj
-    elbow=cylinder("REHAU RX+ 14563581001 · candidate envelope",(x,wall+.048,z),.016,.027,"Y",brass)
+    elbow=cylinder("REHAU RX+ 14563581001 · candidate envelope",(x,wall-.0315,z),.016,.027,"Y",brass)
     cylinder("REHAU inlet stem · candidate",(x,wall+.055,z-.020),.011,.041,"Z",brass)
     cylinder("RAUTITAN sleeve 16 · candidate",(x,wall+.055,z-.043),.012,.025,"Z",brass)
     line("PEX16 cold supply · local stub",[(x,wall+.055,z-.055),(x,wall+.055,z-.150)],.008,blue)
-    valve=cylinder("SCHELL 054400699 · candidate body",(x,wall+.020,z),.015,.030,"Y",chrome)
-    cylinder("SCHELL G1/2 connection · candidate",(x,wall+.0415,z),.0105,.013,"Y",chrome)
-    cylinder("SCHELL handle · candidate",(x,wall+.020,z+.019),.014,.025,"Z",chrome)
-    cylinder("SCHELL G3/4 downward outlet · candidate",(x,wall+.020,z-.027),.0132,.016,"Z",chrome)
-    cylinder("SCHELL rosette Ø54 · recessed",(x,wall+.034,z),.027,.003,"Y",chrome)
-    cylinder("Washer hose nut · clearance study",(x,wall+.020,z-.046),.019,.022,"Z",blue)
-    line("Washer inlet hose · routing stub",[(x,wall+.020,z-.057),(x,wall+.020,z-.100),(x,wall-.010,z-.125)],.008,blue)
+    valve=cylinder("SCHELL 054400699 · candidate body",(x,wall-.060,z),.015,.030,"Y",chrome)
+    cylinder("SCHELL G1/2 connection · candidate",(x,wall-.0385,z),.0105,.013,"Y",chrome)
+    cylinder("SCHELL handle · candidate",(x,wall-.060,z+.019),.014,.025,"Z",chrome)
+    cylinder("SCHELL G3/4 downward outlet · candidate",(x,wall-.060,z-.027),.0132,.016,"Z",chrome)
+    cylinder("SCHELL rosette Ø54 · recessed",(x,wall-.0215,z),.027,.003,"Y",chrome)
+    cylinder("Washer hose nut · clearance study",(x,wall-.060,z-.046),.019,.022,"Z",blue)
+    line("Washer inlet hose · routing stub",[(x,wall-.060,z-.057),(x,wall-.060,z-.100),(x,wall-.010,z-.125)],.008,blue)
     # Recess boundaries are a proposal, with no boolean cut in the structural wall.
     xa,xb=x-.080,x+.080
     za,zb=.120+.450,.120+.690
@@ -76,6 +77,7 @@ def build(project):
               (xa,wall+depth,zb),(xa,wall+depth,za)],.0015,blue)
     for xx,zz in ((xa,za),(xa,zb),(xb,za),(xb,zb)):
         line("Water niche depth edge",[(xx,wall,zz),(xx,wall+.065,zz)],.0015,blue)
+    line("Wall outlet reach - fitting selection pending",[(x,wall+.055,z),(x,wall-.018,z)],.012,brass)
     context=next(c for c in model.by_type("IfcGeometricRepresentationSubContext") if c.ContextIdentifier=="Body")
     for kind,name,meshobj,reference in (
         ("IfcPipeFitting","Washer PEX wall elbow - REHAU candidate",elbow,"14563581001"),

@@ -136,6 +136,7 @@
       "depth": 600,
       "top_height": 870,
       "length": 1638,
+      "rear_offset_from_rough_wall": 20,
       "module_span": 1600,
       "support_panel": {
         "side": "toilet_facing_end",

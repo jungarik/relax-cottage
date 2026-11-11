@@ -14,13 +14,14 @@ def build(project):
     room=next(o for o in model.by_type("IfcSpace") if o.Name=="Bathroom")
     props=get_psets(room)["Bathroom_FixtureRequirements"]
     axis=props["BasinAxisFromBoilerWallMm"]/1000
+    rear_gap=props.get("CountertopRearOffsetFromRoughWallMm",0)/1000
     group=model.by_id(props["id"])
     pset.edit_pset(model,pset=group,properties={
         "BasinShape":"rectangle_with_rounded_corners",
         "BasinWidthMm":600,"BasinDepthMm":400,"BasinHeightMm":150,
         "BasinProposedCornerRadiusMm":60,"BasinModelStatus":"illustrative_bowl_until_product_selected",
         "BasinMixerPlacement":"behind_basin_on_centreline",
-        "BasinMixerProposedWallOffsetMm":50})
+        "BasinMixerProposedWallOffsetMm":50+rear_gap*1000})
     def ring(hx,hy,r,z):
         result=[]
         for (cx,cy),start in zip(((hx-r,hy-r),(-hx+r,hy-r),(-hx+r,-hy+r),(hx-r,-hy+r)),(0,90,180,270)):
@@ -44,7 +45,7 @@ def build(project):
             geometry.remove_representation(model,representation=old)
     rep=geometry.add_mesh_representation(model,context=context,vertices=[vertices],faces=[faces])
     geometry.assign_representation(model,product=basin,representation=rep)
-    matrix=np.eye(4);matrix[:3,3]=[-4.3+axis,1.700,.890]
+    matrix=np.eye(4);matrix[:3,3]=[-4.3+axis,1.700-rear_gap,.890]
     geometry.edit_object_placement(model,product=basin,matrix=matrix,is_si=True)
     white=bpy.data.materials.get("Finish · white ceramic")
     grey=bpy.data.materials.get("Finish · brushed chrome")
@@ -54,7 +55,7 @@ def build(project):
         scene=bpy.data.scenes[scene_name]
         local=scene_name in ("Bathroom - rough survey","Bathroom - finish design","Bathroom - entrance views")
         left=-.070 if local else -4.300
-        wall=2.139 if local else 2.
+        wall=(2.139 if local else 2.)-rear_gap
         floor=.120 if local else .020
         x=left+axis
         top=floor+.870
