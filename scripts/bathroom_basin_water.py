@@ -24,15 +24,17 @@ def build(project):
     props=get_psets(room)["Bathroom_BasinWaterConnections"]
     pset.edit_pset(model,pset=model.by_id(props["id"]),properties={
         "ProposedAxisAboveFinishedFloorMm":600,
-        "ProposedHotAxisFromBoilerWallMm":950,
-        "ProposedColdAxisFromBoilerWallMm":1250,
-        "ProposedAxisSpacingMm":300,
+        "ProposedHotAxisFromBoilerWallMm":1300,
+        "ProposedColdAxisFromBoilerWallMm":1450,
+        "ProposedAxisSpacingMm":150,
         "ProposedPipeAxisBehindRoughWallMm":7,
         "ProposedPEXChaseWidthMm":35,"ProposedPEXChaseDepthMm":25,
         "ProposedFittingPocketWidthMm":60,"ProposedFittingPocketHeightMm":80,
         "ProposedFittingPocketDepthMm":30,
-        "HotPipeDrainCrossing":"local_forward_offset_in_finish_layer",
-        "HotPipeCrossingStatus":"verify_cover_and_selected_pipe_bend_radius",
+        "HotPipeDrainCrossing":None,
+        "HotPipeCrossingStatus":None,
+        "RouteArrangement":"both_straight_descents_on_drawer_end_side_of_drain",
+        "MixerHoseReachStatus":"verify_selected_hose_length_to_shifted_valves",
         "PositionStatus":"proposed_check_drawer_service_access",
         "ProductSelectionStatus":"candidate_not_confirmed"})
     brass=bpy.data.materials["Water inlet · brass"]
@@ -82,7 +84,7 @@ def build(project):
         for part in objects:
             part["IFC GlobalId"]=obj.GlobalId
         return obj
-    for service,offset,mat in (("hot",950,hot),("cold",1250,cold)):
+    for service,offset,mat in (("hot",1300,hot),("cold",1450,cold)):
         x=-.070+offset/1000
         fitting=[]
         for name in ("REHAU RX+ 14563581001 · a40 b27 c41",
@@ -105,15 +107,6 @@ def build(project):
         for i in range(121):
             zz=.668-i*(.668-.070)/120
             depth=.007
-            if service=="hot":
-                if .400<=zz<=.470:
-                    depth=-.0035
-                elif .310<zz<.400:
-                    t=(zz-.310)/.090
-                    depth=.007-.0105*(3*t*t-2*t*t*t)
-                elif .470<zz<.560:
-                    t=(.560-zz)/.090
-                    depth=.007-.0105*(3*t*t-2*t*t*t)
             pipe_points.append((x,wall+depth,zz))
         line("Basin "+service+" · PEX16 proposed descent",pipe_points,.008,mat)
         sleeve=line("Basin "+service+" · protective OD25 allowance",pipe_points,.0125,mat)
@@ -163,6 +156,13 @@ def build(project):
         # One representative end connection marks the hose direction, not a selected hose length.
         line("Basin "+service+" · mixer hose routing stub",
             [(x,wall-.056,z+.0185),(x,wall-.056,z+.070),(x,wall-.090,z+.105)],.004,mat)
+        drain_collection=bpy.data.collections["Countertop waste - concealed wall B"]
+        drain_parts=[part for part in drain_collection.objects if part.type=="CURVE" and
+            part.name.startswith(("Washer ·","Washbasin ·","Ø40","Ø50",
+                "Basin waste tailpiece","A43 horizontal outlet","Extension Ø40"))]
+        rightmost_drain=max((part.matrix_world@Vector(point.co[:3])).x+part.data.bevel_depth
+            for part in drain_parts for spline in part.data.splines for point in spline.points)
+        assert x-.0125 > rightmost_drain+.003
         # Verify protected pipe clearance from the existing drain centreline.
         drain=bpy.data.objects["Washbasin · tube Ø40.002"]
         points=drain.data.splines[0].points
@@ -177,4 +177,4 @@ def build(project):
     bpy.context.window.scene=scene
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
-    return {"hot_axis_mm":950,"cold_axis_mm":1250,"height_aff_mm":600,"chases_mm":"35 x 25"}
+    return {"hot_axis_mm":1300,"cold_axis_mm":1450,"height_aff_mm":600,"chases_mm":"35 x 25"}
