@@ -44,7 +44,7 @@ def build(project):
     for side,dx in (("left",-spacing),("right",spacing)):
         obj=entity("IfcBuildingElementProxy","Bathroom mirror "+side+" wire chase")
         obj.ObjectType="PROPOSED_CABLE_CHASE"
-        z=.020+bottom+height/2
+        z=.020+props["MirrorSideLightProposedAxisAboveFinishedFloorMm"]/1000
         matrix=np.eye(4);matrix[:3,3]=[-4.3+axis+dx-.010,2.,z]
         if obj.Representation is None:
             rep=geometry.add_wall_representation(model,context=context,length=.020,
@@ -105,7 +105,7 @@ def build(project):
         obj["IFC GlobalId"]=mirror.GlobalId
         for side,dx in (("left",-spacing),("right",spacing)):
             cx=x+dx
-            cz=floor+bottom+height/2
+            cz=floor+props["MirrorSideLightProposedAxisAboveFinishedFloorMm"]/1000
             line(scene,"Mirror "+side+" wire outlet",[(cx,wall+.010,cz),(cx,wall-.035,cz)],.003)
             obj=line(scene,"Mirror "+side+" wire chase",
                 [(cx-.010,wall+.002,cz),(cx-.010,wall+.002,beam),

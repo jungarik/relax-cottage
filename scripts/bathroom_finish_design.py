@@ -279,6 +279,8 @@ def build(project):
     pvc["build"](project)
     mirror_design=runpy.run_path(str(project/"scripts/bathroom_mirror_design.py"))
     mirror_design["build"](project)
+    basin_design=runpy.run_path(str(project/"scripts/bathroom_basin_design.py"))
+    basin_design["build"](project)
     bpy.context.window.scene=scene
     for name,filename in (("Bathroom finish overview","bathroom_finish_overview.png"),("Bathroom finish vanity detail","bathroom_finish_vanity.png")):
         scene.camera=scene.objects[name]
