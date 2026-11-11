@@ -1,106 +1,123 @@
-"""Illustrative recessed washer inlet assembly; candidate products remain unselected."""
+"""Dimensioned REHAU RX+ inlet placement relative to rough and finished wall."""
 from pathlib import Path
 import math
 import bpy
 import ifcopenshell
 import ifcopenshell.validate
 import numpy as np
-from ifcopenshell.api import root,spatial,geometry,pset
+from ifcopenshell.api import geometry,pset
 from ifcopenshell.util.element import get_psets
 
 def build(project):
     project=Path(project)
     model=ifcopenshell.open(str(project/"models/house.ifc"))
     room=next(o for o in model.by_type("IfcSpace") if o.Name=="Bathroom")
-    props=get_psets(room)["Bathroom_WasherWaterConnection"]
-    assert not bpy.data.collections.get("Washer recessed water connection - candidate")
-    pset.edit_pset(model,pset=model.by_id(props["id"]),properties={
-        "ProposedAxisFromBoilerWallMm":150,"ProposedAxisAboveFinishedFloorMm":600,
-        "ProposedNicheWidthMm":160,"ProposedNicheHeightMm":240,
-        "ProposedNicheDepthMm":65,"ProposedNicheBottomAboveFinishedFloorMm":450,
-        "GeometryStatus":"illustrative_candidate_envelopes",
-        "NicheStructuralStatus":"requires_wall_recess_verification",
-        "NicheDimensionsStatus":"recoordinate_for_projecting_valve_and_hose",
-        "ProposedWallFinishThicknessMm":20,"ProposedThreadFaceProjectionBeyondFinishMm":25})
-    scene=bpy.data.scenes["Bathroom - rough survey"]
-    collection=bpy.data.collections.new("Washer recessed water connection - candidate")
-    scene.collection.children.link(collection)
-    x=-.070+.150
+    collection=bpy.data.collections["Washer recessed water connection - candidate"]
+    for obj in list(collection.objects):
+        bpy.data.objects.remove(obj,do_unlink=True)
+    # Manufacturer dimensions for 14563581001: a=40, b=27, c=41, z=29 mm.
+    a,b,c=40.,27.,41.
+    finish=20.
+    face=-finish
+    pipe_axis=face+b
+    back=face+a
+    assert pipe_axis==7 and back==20
     wall=2.139
-    z=.120+.600
-    def material(name,colour):
-        mat=bpy.data.materials.get(name) or bpy.data.materials.new(name)
-        mat.diffuse_color=colour
-        return mat
-    brass=material("Water inlet · brass",(.55,.34,.10,1))
-    chrome=material("Water inlet · chrome",(.62,.67,.70,1))
-    blue=material("Water inlet · cold water",(.08,.35,.80,1))
-    def cylinder(name,center,radius,length,axis,mat):
-        verts=[]
+    x=.080
+    z=.720
+    brass=bpy.data.materials["Water inlet · brass"]
+    chrome=bpy.data.materials["Water inlet · chrome"]
+    blue=bpy.data.materials["Water inlet · cold water"]
+    def cylinder(name,cx,cy,cz,r,length,axis,mat):
+        vertices=[]
         for end in (-.5,.5):
-            for i in range(48):
-                angle=i*math.tau/48
+            for i in range(64):
+                angle=i*math.tau/64
                 if axis=="Y":
-                    point=(center[0]+radius*math.cos(angle),center[1]+end*length,center[2]+radius*math.sin(angle))
+                    xyz=(cx+r*math.cos(angle),cy+end*length,cz+r*math.sin(angle))
                 else:
-                    point=(center[0]+radius*math.cos(angle),center[1]+radius*math.sin(angle),center[2]+end*length)
-                verts.append(point)
-        faces=[tuple(range(47,-1,-1)),tuple(range(48,96))]
-        faces += [(i,(i+1)%48,(i+1)%48+48,i+48) for i in range(48)]
-        mesh=bpy.data.meshes.new(name);mesh.from_pydata(verts,[],faces);mesh.update()
+                    xyz=(cx+r*math.cos(angle),cy+r*math.sin(angle),cz+end*length)
+                vertices.append(xyz)
+        faces=[tuple(range(63,-1,-1)),tuple(range(64,128))]
+        faces += [(i,(i+1)%64,(i+1)%64+64,i+64) for i in range(64)]
+        mesh=bpy.data.meshes.new(name);mesh.from_pydata(vertices,[],faces);mesh.update()
         obj=bpy.data.objects.new(name,mesh);collection.objects.link(obj);mesh.materials.append(mat)
         return obj
     def line(name,points,r,mat):
-        data=bpy.data.curves.new(name,"CURVE");data.dimensions="3D"
-        data.bevel_depth=r;data.bevel_resolution=4
+        data=bpy.data.curves.new(name,"CURVE")
+        data.dimensions="3D";data.bevel_depth=r;data.bevel_resolution=4
         spline=data.splines.new("POLY");spline.points.add(len(points)-1)
         for point,coord in zip(spline.points,points):point.co=(*coord,1)
         obj=bpy.data.objects.new(name,data);collection.objects.link(obj);data.materials.append(mat)
         return obj
-    elbow=cylinder("REHAU RX+ 14563581001 · candidate envelope",(x,wall-.0315,z),.016,.027,"Y",brass)
-    cylinder("REHAU inlet stem · candidate",(x,wall+.055,z-.020),.011,.041,"Z",brass)
-    cylinder("RAUTITAN sleeve 16 · candidate",(x,wall+.055,z-.043),.012,.025,"Z",brass)
-    line("PEX16 cold supply · local stub",[(x,wall+.055,z-.055),(x,wall+.055,z-.150)],.008,blue)
-    valve=cylinder("SCHELL 054400699 · candidate body",(x,wall-.060,z),.015,.030,"Y",chrome)
-    cylinder("SCHELL G1/2 connection · candidate",(x,wall-.0385,z),.0105,.013,"Y",chrome)
-    cylinder("SCHELL handle · candidate",(x,wall-.060,z+.019),.014,.025,"Z",chrome)
-    cylinder("SCHELL G3/4 downward outlet · candidate",(x,wall-.060,z-.027),.0132,.016,"Z",chrome)
-    cylinder("SCHELL rosette Ø54 · recessed",(x,wall-.0215,z),.027,.003,"Y",chrome)
-    cylinder("Washer hose nut · clearance study",(x,wall-.060,z-.046),.019,.022,"Z",blue)
-    line("Washer inlet hose · routing stub",[(x,wall-.060,z-.057),(x,wall-.060,z-.100),(x,wall-.010,z-.125)],.008,blue)
-    # Recess boundaries are a proposal, with no boolean cut in the structural wall.
-    xa,xb=x-.080,x+.080
-    za,zb=.120+.450,.120+.690
-    for depth in (0,.065):
-        line("Water niche · 160 x 240 x 65 proposal",
-             [(xa,wall+depth,za),(xb,wall+depth,za),(xb,wall+depth,zb),
-              (xa,wall+depth,zb),(xa,wall+depth,za)],.0015,blue)
-    for xx,zz in ((xa,za),(xa,zb),(xb,za),(xb,zb)):
-        line("Water niche depth edge",[(xx,wall,zz),(xx,wall+.065,zz)],.0015,blue)
-    line("Wall outlet reach - fitting selection pending",[(x,wall+.055,z),(x,wall-.018,z)],.012,brass)
-    context=next(c for c in model.by_type("IfcGeometricRepresentationSubContext") if c.ContextIdentifier=="Body")
-    for kind,name,meshobj,reference in (
-        ("IfcPipeFitting","Washer PEX wall elbow - REHAU candidate",elbow,"14563581001"),
-        ("IfcValve","Washer inlet valve - SCHELL candidate",valve,"054400699")):
-        product=root.create_entity(model,ifc_class=kind,name=name)
-        spatial.assign_container(model,products=[product],relating_structure=room)
-        # Local survey preview to coordinated project coordinates.
-        coords=[(v.co.x-4.230,v.co.y-.139,v.co.z-.100) for v in meshobj.data.vertices]
-        faces=[tuple(poly.vertices) for poly in meshobj.data.polygons]
+    elbow=cylinder("REHAU RX+ 14563581001 · a40 b27 c41",x,wall,z,.013,a/1000,"Y",brass)
+    cylinder("REHAU 16 mm inlet · axis 7 mm into rough wall",x,wall+.007,z-c/2000,.010,c/1000,"Z",brass)
+    cylinder("RAUTITAN sleeve · illustrative",x,wall+.007,z-.041,.012,.022,"Z",brass)
+    line("PEX16 cold supply · axis 7 mm into rough wall",
+        [(x,wall+.007,z-.052),(x,wall+.007,.070)],.008,blue)
+    # Protective sleeve OD25 is a proposed routing allowance.
+    shield=line("PEX protective sleeve allowance · OD25",
+        [(x,wall+.007,z-.052),(x,wall+.007,.070)],.0125,blue)
+    shield.display_type="WIRE"
+    shield.hide_render=True
+    valve=cylinder("SCHELL 054400699 · in front of finish",x,wall-.035,z,.015,.030,"Y",chrome)
+    cylinder("SCHELL G1/2 threaded inlet",x,wall-.0135,z,.0105,.013,"Y",chrome)
+    cylinder("SCHELL handle",x,wall-.035,z+.019,.014,.025,"Z",chrome)
+    cylinder("SCHELL G3/4 downward outlet",x,wall-.035,z-.027,.0132,.016,"Z",chrome)
+    cylinder("SCHELL Ø54 rosette · finished wall face",x,wall-.0215,z,.027,.003,"Y",chrome)
+    cylinder("Washer hose nut · illustrative",x,wall-.035,z-.046,.019,.022,"Z",blue)
+    line("Washer inlet hose · local routing",
+         [(x,wall-.035,z-.057),(x,wall-.035,z-.090),(x,wall-.055,z-.120)],.008,blue)
+    # Separate narrow chase and fitting recess, measured from rough masonry.
+    def envelope(name,xa,xb,ya,yb,za,zb):
+        for y in (ya,yb):
+            line(name,[(xa,y,za),(xb,y,za),(xb,y,zb),(xa,y,zb),(xa,y,za)],.001,blue)
+        for xx,zz in ((xa,za),(xa,zb),(xb,za),(xb,zb)):
+            line(name,[(xx,ya,zz),(xx,yb,zz)],.001,blue)
+    envelope("PEX chase · proposed 35 wide x 25 deep",x-.0175,x+.0175,wall,wall+.025,.070,z-.040)
+    envelope("Wall elbow pocket · proposed 60 x 80 x 30",x-.030,x+.030,wall,wall+.030,z-.060,z+.020)
+    line("Finished face reference · 20 mm before rough wall",
+         [(x-.10,wall-.020,z+.070),(x+.10,wall-.020,z+.070)],.001,chrome)
+    group=model.by_id(get_psets(room)["Bathroom_WasherWaterConnection"]["id"])
+    pset.edit_pset(model,pset=group,properties={
+        "WallPlateCandidate":"REHAU RAUTITAN RX+ 14563581001",
+        "ManufacturerDimensionAMm":40,"ManufacturerDimensionBMm":27,
+        "ManufacturerDimensionCMm":41,"ManufacturerDimensionZMm":29,
+        "ProposedWallFinishThicknessMm":20,
+        "ProposedThreadFaceProjectionBeyondFinishMm":0,
+        "ProposedPipeAxisBehindRoughWallMm":7,
+        "ProposedPEXProtectiveSleeveODMm":25,
+        "ProposedPEXChaseWidthMm":35,"ProposedPEXChaseDepthMm":25,
+        "ProposedFittingPocketWidthMm":60,"ProposedFittingPocketHeightMm":80,
+        "ProposedFittingPocketDepthMm":30,
+        "ProposedNicheWidthMm":None,"ProposedNicheHeightMm":None,
+        "ProposedNicheDepthMm":None,"ProposedNicheBottomAboveFinishedFloorMm":None,
+        "WallElbowReachStatus":"short_elbow_face_aligned_with_20mm_finish",
+        "NicheDimensionsStatus":"separate_pipe_chase_and_local_fitting_pocket",
+        "ChaseGeometryStatus":"proposal_from_fitting_dimensions_verify_mount_and_sleeve",
+        "Source":"https://www.rehau.com/downloads/881862/rautitan-drinkwater-en-verwarmingsinstallaties.pdf"})
+    context=next(ctx for ctx in model.by_type("IfcGeometricRepresentationSubContext") if ctx.ContextIdentifier=="Body")
+    for name,obj in (("Washer PEX wall elbow - REHAU candidate",elbow),("Washer inlet valve - SCHELL candidate",valve)):
+        product=next(o for o in model.by_type("IfcProduct") if o.Name==name)
+        for old in list(product.Representation.Representations):
+            geometry.unassign_representation(model,product=product,representation=old)
+            geometry.remove_representation(model,representation=old)
+        coords=[(v.co.x-4.230,v.co.y-.139,v.co.z-.100) for v in obj.data.vertices]
+        faces=[tuple(poly.vertices) for poly in obj.data.polygons]
         rep=geometry.add_mesh_representation(model,context=context,vertices=[coords],faces=[faces])
         geometry.assign_representation(model,product=product,representation=rep)
         geometry.edit_object_placement(model,product=product,matrix=np.eye(4),is_si=True)
-        group=pset.add_pset(model,product=product,name="WasherWaterCandidate")
-        pset.edit_pset(model,pset=group,properties={"Reference":reference,
-            "Status":"candidate_not_selected","Geometry":"illustrative_envelope"})
-        meshobj["IFC GlobalId"]=product.GlobalId
-    collection["Status"]="Proposed position and recess; fit actual valve, hose/AquaStop and wall construction before cutting"
-    assert z<.952
-    assert abs(x-.080)<1e-6
-    logger=ifcopenshell.validate.json_logger()
-    ifcopenshell.validate.validate(model,logger)
+        obj["IFC GlobalId"]=product.GlobalId
+    # PEX and sleeve sit shallower than the saved 34 mm drainage axis.
+    drain=get_psets(room)["Bathroom_CountertopWasteDesign"]["WallPipeAxisBehindInsideFaceMm"]
+    assert pipe_axis < drain
+    assert pipe_axis+25/2 < 25
+    assert back < 30
+    assert abs(min(v.co.y for v in elbow.data.vertices)-(wall-.020))<1e-6
+    logger=ifcopenshell.validate.json_logger();ifcopenshell.validate.validate(model,logger)
     assert not logger.statements,logger.statements[:3]
     model.write(str(project/"models/house.ifc"))
-    bpy.context.window.scene=scene
+    bpy.context.window.scene=bpy.data.scenes["Bathroom - rough survey"]
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
+    return {"pex_axis_mm":pipe_axis,"drain_axis_mm":drain,"pipe_chase_depth_mm":25,"pocket_depth_mm":30}
