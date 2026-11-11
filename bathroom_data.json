@@ -166,8 +166,7 @@
     },
     "under_counter": {
       "washer_width": 600,
-      "sink_module_width": 600,
-      "drawer_module_width": 400,
+      "sink_module_width": 1000,
       "order": [
         "washer",
         "sink"
@@ -175,12 +174,13 @@
     },
     "mirror": {
       "wall": "B",
-      "shape": "oval",
+      "shape": "rectangle",
       "width": 800,
       "length_reference": "centered_on_basin",
       "height": 1000,
       "side_light_count": 2,
-      "bottom_height": null
+      "bottom_height": 920,
+      "bottom_gap_above_countertop": 50
     },
     "shower": {
       "type": "floor_level",
