@@ -21,7 +21,7 @@ def build(project):
         "BasinWidthMm":600,"BasinDepthMm":400,"BasinHeightMm":150,
         "BasinProposedCornerRadiusMm":60,"BasinModelStatus":"illustrative_bowl_until_product_selected",
         "BasinMixerPlacement":"behind_basin_on_centreline",
-        "BasinMixerProposedWallOffsetMm":50+rear_gap*1000})
+        "BasinMixerProposedWallOffsetMm":100+rear_gap*1000})
     def ring(hx,hy,r,z):
         result=[]
         for (cx,cy),start in zip(((hx-r,hy-r),(-hx+r,hy-r),(-hx+r,-hy+r),(hx-r,-hy+r)),(0,90,180,270)):
@@ -45,7 +45,7 @@ def build(project):
             geometry.remove_representation(model,representation=old)
     rep=geometry.add_mesh_representation(model,context=context,vertices=[vertices],faces=[faces])
     geometry.assign_representation(model,product=basin,representation=rep)
-    matrix=np.eye(4);matrix[:3,3]=[-4.3+axis,1.700-rear_gap,.890]
+    matrix=np.eye(4);matrix[:3,3]=[-4.3+axis,1.650-rear_gap,.890]
     geometry.edit_object_placement(model,product=basin,matrix=matrix,is_si=True)
     white=bpy.data.materials.get("Finish · white ceramic")
     grey=bpy.data.materials.get("Finish · brushed chrome")
@@ -64,7 +64,7 @@ def build(project):
                     "Basin mixer","PREVIEW Bathroom GROHE BauLoop","Schematic basin mixer")):
                 bpy.data.objects.remove(obj,do_unlink=True)
         mesh=bpy.data.meshes.new("Rounded rectangular vessel basin")
-        mesh.from_pydata([(x+a,wall-.300+b,top+c) for a,b,c in vertices],[],faces)
+        mesh.from_pydata([(x+a,wall-.350+b,top+c) for a,b,c in vertices],[],faces)
         mesh.update()
         obj=bpy.data.objects.new("Vessel basin 600 × 400 × 150 · fit study",mesh)
         scene.collection.objects.link(obj)
@@ -87,10 +87,10 @@ def build(project):
             scene.collection.objects.link(fixture)
             data.materials.append(grey)
             fixture["Status"]="Centreline marker; mixer dimensions illustrative"
-        tube("Schematic basin mixer · body",[(x,wall-.050,top),(x,wall-.050,top+.270)],.023)
-        tube("Schematic basin mixer · spout",[(x,wall-.050,top+.270),(x,wall-.170,top+.270),
-              (x,wall-.200,top+.250),(x,wall-.200,top+.220)],.012)
-        tube("Schematic basin mixer · lever",[(x,wall-.050,top+.275),(x,wall-.005,top+.275)],.010)
+        tube("Schematic basin mixer · body",[(x,wall-.100,top),(x,wall-.100,top+.270)],.023)
+        tube("Schematic basin mixer · spout",[(x,wall-.100,top+.270),(x,wall-.220,top+.270),
+              (x,wall-.250,top+.250),(x,wall-.250,top+.220)],.012)
+        tube("Schematic basin mixer · lever",[(x,wall-.100,top+.275),(x,wall-.055,top+.275)],.010)
         coords=[v.co for v in mesh.vertices]
         assert abs(max(v.x for v in coords)-min(v.x for v in coords)-.6)<1e-6
         assert abs(max(v.y for v in coords)-min(v.y for v in coords)-.4)<1e-6

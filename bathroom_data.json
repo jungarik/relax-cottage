@@ -217,6 +217,7 @@
     "basin": {
       "mount": "countertop_vessel",
       "shape": "rounded_rectangle",
+      "front_edge_clearance_to_countertop": 50,
       "width": 600,
       "depth": 400,
       "height": 150,
