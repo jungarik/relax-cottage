@@ -220,6 +220,17 @@ def build(project):
         return o
     scene.camera=camera("Bathroom finish overview",(4.5,-3.1,3.0),(1.85,1.40,1.05),47)
     camera("Bathroom finish vanity detail",(2.80,.25,1.85),(.65,1.95,1.04),32)
+    for name,location,target,lens in (
+        ("Bathroom entrance overview",(.15,1.85,1.75),(2.8,.05,1.20),23),
+        ("Bathroom entrance from shower side",(2.20,1.88,1.65),(3.32,.045,1.20),24)):
+        camera(name,location,target,lens)
+    for x in (2.872,3.855):
+        obj=box("Yard door frame - proposal",(x,.055,.120),(x+.026,.074,2.178),white)
+        obj.visible_camera=False
+    box("Yard door frame head - proposal",(2.872,.055,2.152),(3.881,.074,2.178),white)
+    box("Yard door lever - proposal",(3.650,.057,1.070),(3.780,.095,1.085),chrome)
+    box("Yard door threshold - proposal",(2.883,-.010,.115),(3.869,.080,.120),oak)
+
     try: scene.render.engine="CYCLES"
     except TypeError: scene.render.engine="BLENDER_EEVEE"
     scene.cycles.samples=20
@@ -253,5 +264,30 @@ def build(project):
     bpy.ops.render.render(write_still=True)
     scene.camera=scene.objects["Bathroom finish overview"]
     scene.render.filepath=str(project/"exports/bathroom_finish_overview.png")
+    bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
+    entrance=bpy.data.scenes.new("Bathroom - entrance views")
+    entrance.world=scene.world
+    cameras={}
+    for obj in scene.objects:
+        duplicate=obj.copy()
+        entrance.collection.objects.link(duplicate)
+        if obj.type=="CAMERA":
+            cameras[obj.name]=duplicate
+        if obj.name.startswith("Finish reflected ") or obj.name in ("Yard door - reflected proposal","Sloping ceiling - cutaway") or obj.name.startswith("Yard door frame -"):
+            duplicate.visible_camera=True
+    for key in ("engine","resolution_x","resolution_y","resolution_percentage"):
+        setattr(entrance.render,key,getattr(scene.render,key))
+    entrance.cycles.samples=16
+    entrance.cycles.use_denoising=True
+    entrance.render.image_settings.file_format="PNG"
+    entrance.view_settings.view_transform=scene.view_settings.view_transform
+    entrance.view_settings.look=scene.view_settings.look
+    bpy.context.window.scene=entrance
+    for camera_name,filename in (("Bathroom entrance overview","bathroom_finish_entrance_overview.png"),("Bathroom entrance from shower side","bathroom_finish_entrance_shower_side.png")):
+        entrance.camera=cameras[camera_name]
+        entrance.render.filepath=str(project/"exports"/filename)
+        bpy.ops.render.render(write_still=True)
+    entrance.camera=cameras["Bathroom entrance overview"]
+    entrance.render.filepath=str(project/"exports/bathroom_finish_entrance_overview.png")
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
     return scene
