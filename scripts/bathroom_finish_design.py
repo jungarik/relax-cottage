@@ -257,14 +257,6 @@ def build(project):
     bpy.context.window.scene=scene
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
-    bpy.ops.render.render(write_still=True)
-    scene.camera=scene.objects["Bathroom finish vanity detail"]
-    scene.render.filepath=str(project/"exports/bathroom_finish_vanity.png")
-    scene.cycles.samples=16
-    bpy.ops.render.render(write_still=True)
-    scene.camera=scene.objects["Bathroom finish overview"]
-    scene.render.filepath=str(project/"exports/bathroom_finish_overview.png")
-    bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
     entrance=bpy.data.scenes.new("Bathroom - entrance views")
     entrance.world=scene.world
     cameras={}
@@ -282,6 +274,16 @@ def build(project):
     entrance.render.image_settings.file_format="PNG"
     entrance.view_settings.view_transform=scene.view_settings.view_transform
     entrance.view_settings.look=scene.view_settings.look
+    import runpy
+    pvc=runpy.run_path(str(project/"scripts/bathroom_pvc_entrance.py"))
+    pvc["build"](project)
+    bpy.context.window.scene=scene
+    for name,filename in (("Bathroom finish overview","bathroom_finish_overview.png"),("Bathroom finish vanity detail","bathroom_finish_vanity.png")):
+        scene.camera=scene.objects[name]
+        scene.render.filepath=str(project/"exports"/filename)
+        bpy.ops.render.render(write_still=True)
+    scene.camera=scene.objects["Bathroom finish overview"]
+    scene.render.filepath=str(project/"exports/bathroom_finish_overview.png")
     bpy.context.window.scene=entrance
     for camera_name,filename in (("Bathroom entrance overview","bathroom_finish_entrance_overview.png"),("Bathroom entrance from shower side","bathroom_finish_entrance_shower_side.png")):
         entrance.camera=cameras[camera_name]
