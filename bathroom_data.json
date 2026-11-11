@@ -175,8 +175,11 @@
     },
     "mirror": {
       "wall": "B",
-      "length_reference": "full_countertop",
-      "height": null,
+      "shape": "oval",
+      "width": 800,
+      "length_reference": "centered_on_basin",
+      "height": 1000,
+      "side_light_count": 2,
       "bottom_height": null
     },
     "shower": {
