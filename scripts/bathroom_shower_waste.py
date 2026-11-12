@@ -49,7 +49,7 @@ def build(project):
     context=next(c for c in m.by_type("IfcGeometricRepresentationSubContext") if c.ContextIdentifier=="Body")
     def mesh(name,vertices,faces,mat):
         data=bpy.data.meshes.new(name);data.from_pydata(vertices,[],faces);data.update()
-        obj=bpy.data.objects.new(name,data);collection.objects.link(obj);data.materials.append(mat);obj.show_in_front=True
+        obj=bpy.data.objects.new(name,data);collection.objects.link(obj);data.materials.append(mat);obj.show_in_front=False
         obj["Geometry status"]="illustrative fittings, not manufacturer dimensional model"
         return obj
     def tube(name,points,radii,mat=pvc):
@@ -177,7 +177,7 @@ def build(project):
         "ExistingRiserSurveyPreserved":True})
     for obj in bpy.data.objects:
         if obj.name=="Ø50 near D schematic riser":
-            obj.display_type="WIRE";obj.show_in_front=True
+            obj.display_type="WIRE";obj.show_in_front=False
             obj["Status"]="existing survey 400 mm; proposed shortening shown separately"
     scene=bpy.data.scenes["Bathroom - rough survey"];bpy.context.window.scene=scene
     for obj in scene.objects:
@@ -191,7 +191,7 @@ def build(project):
             area.spaces.active.region_3d.view_location=Vector((3.37,1.95,.10))
             area.spaces.active.region_3d.view_distance=1.0
     bpy.ops.object.select_all(action="DESELECT")
-    for obj in collection.objects: obj.select_set(True)
+    # Keep the assembly unselected for a normal schematic view.
     bpy.context.view_layer.objects.active=pipe
     # Validate saved geometry, continuity, measured plan and unchanged entity identifiers.
     assert np.allclose(e[:2],target)
