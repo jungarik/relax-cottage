@@ -22,6 +22,10 @@ def build(project):
     import fitting_catalog
     importlib.reload(fitting_catalog)
     fitting_catalog.import_catalog(m,project)
+    import reducer_geometry
+    importlib.reload(reducer_geometry)
+    reducer_geometry.import_types(m,project)
+    reducer_table=get_psets(reducer_geometry.get_type(m))["UserReducerTable"]
     original_ids={o.GlobalId for o in m.by_type("IfcProduct")}
     room=next(o for o in m.by_type("IfcSpace") if o.Name=="Bathroom")
     terminal=next(o for o in m.by_type("IfcWasteTerminal") if o.Name=="Bathroom shower linear drain - FALA Olimp 900")
@@ -76,7 +80,7 @@ def build(project):
     bend_start=L-(23.2+profile40["SocketAxialLengthMm"])/1000*math.cos(alpha)
     # Short reducer: 63 overall, 45 socket, 46 spigot below shoulder.
     reducer_mouth=e[2]+.045
-    reducer_tip=reducer_mouth-.063
+    reducer_tip=reducer_mouth-reducer_table["h_mm"]/1000
     coupling_top=reducer_tip+.046
     coupling_bottom=coupling_top-.106
     proposed_cut=coupling_top-.054
@@ -263,17 +267,18 @@ def build(project):
     pset.edit_pset(m,pset=m.by_id(down_data["id"]),properties={
         "SocketProfileSource":"same_generator_as_pipe_and45_elbow",
         **{k:v for k,v in down_info.items() if not isinstance(v,list)}})
-    reducer=profile("Ostendorf 172715 - DN50 spigot DN40 socket",
-        [*target,reducer_mouth],[0,0,-1],[
-            (0,.022,.0201),(.003,.02675,.0201),(.013,.02675,.0201),
-            (.015,.02675,.0201),(.0155,.02975,.0201),
-            (.017,.02975,.0201),(.0175,.025,.0201),
-            (.044,.025,.0201),(.045,.025,.0201),
-            (.046,.025,.023),(.061,.025,.023),(.063,.024,.023)])
+    rv,rf=reducer_geometry.reducer_mesh([*target,reducer_mouth],[0,0,-1],reducer_table)
+    reducer=mesh("User HTR112715 - DN40 socket to DN50 spigot in floor",rv,rf,pvc)
     adapter=product("IfcPipeFitting","Bathroom shower 40 to 50 transition - proposed",[reducer],"TRANSITION")
-    catalogue(adapter,"172715",{"OverallLengthMm":63,"SocketDepthApproxMm":45,
-        "SpigotBelowShoulderMm":46,"ShoulderODMm":59.5,
-        "EndConfiguration":"DN40 female sealed socket / DN50 male spigot"})
+    from ifcopenshell.api import type as ifc_type
+    ifc_type.assign_type(m,related_objects=[adapter],relating_type=reducer_geometry.get_type(m),should_map_representations=False)
+    old=get_psets(adapter).get("Ostendorf_HTsafe_Candidate")
+    if old: pset.edit_pset(m,pset=m.by_id(old["id"]),properties={"SelectionStatus":"superseded_by_user112715_drawing"})
+    ad=get_psets(adapter)["ShowerWasteConnectionProposal"]
+    pset.edit_pset(m,pset=m.by_id(ad["id"]),properties={
+        "SelectedDrawingArticle":"112715","d1Mm":50,"d2Mm":41.2,"d3Mm":59.5,"hMm":61.5,
+        "Location":"floor_build_up_above_surveyed_DN50",
+        "DetailsStatus":"axial_seal_and_wall_contour_schematic"})
     sleeve50=double_socket("Ostendorf 172510 - double socket DN50",
         [*target,coupling_top],[0,0,-1],.050,.106,.052,.03205)
     coupling=product("IfcPipeFitting","Bathroom shower DN50 double socket - candidate",[sleeve50],"CONNECTOR")
@@ -389,7 +394,7 @@ def build(project):
         "It is explicitly a modified schematic fitting, not exact unmodified171140 CAD.\n\n"
         f"Redundant upstream pipe removed. FALA spigot directly enters45 socket; trial engagement {engagement:.1f} mm. "
         "Actual nozzle diameter/length and required seal engagement remain unconfirmed. "
-        "The downstream40/50 transition and DN50 double socket retain their own existing dimensions.\n\n"
+        "The downstream40/50 transition now uses latest user112715 drawing d1=50,d2=41.2,d3=59.5,h61.5, in floor build-up. DN50 double socket retains its own catalogue dimensions.\n\n"
         f"Candidate lower pipe cut {proposed_cut*1000:.1f} mm; lowest coupling {coupling_bottom*1000:.1f} mm "
         "relative to rough screed. Underground existing geometry remains unset. No installation approval. "
         "All XPS remains visible and unchanged. Existing product GlobalIds retained.\n",

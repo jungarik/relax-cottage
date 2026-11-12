@@ -1,0 +1,3 @@
+﻿article,dn_large,dn_small,d1_mm,d2_mm,d3_mm,h_mm,Units,Source,EndConfiguration,InsertionDepthStatus,WallThicknessStatus,d2Interpretation
+112715,50,40,50,41.2,59.5,61.5,mm,user_reducer_50_40_110_90.webp,small_female_socket_large_male_spigot,unset,unset,socket_bore_in_preview_verify_section
+115705,110,90,110,90.8,118,76,mm,user_reducer_50_40_110_90.webp,small_female_socket_large_male_spigot,unset,unset,socket_bore_in_preview_verify_section
