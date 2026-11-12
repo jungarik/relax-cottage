@@ -20,12 +20,12 @@ def update(project):
         "UnderfloorHeatingControlRequired":True,
         "RequestedBathroomWall":"D","SharedWallKitchenIdentifier":"C",
         "RequestedSideUserWording":"з боку кухні",
-        "WallFaceStatus":"clarification_pending_kitchen_face_or_bathroom_face_of_shared_wall",
-        "RequiredWallFace":None,"ExactDoorOffsetMm":None,
+        "WallFaceStatus":"confirmed_by_user_bathroom_inside_face",
+        "RequiredWallFace":"bathroom_inside_face","ExactDoorOffsetMm":None,
         "BackboxDiameterMm":None,"BackboxDepthMm":None,"BackboxPitchMm":None,
         "DeviceSeriesStatus":"unselected",
-        "MountingStatus":"previous900mm_height_retained; new_wallD_face_and_offset_pending",
-        "PreviewWallStatus":"earlier_preview_not_relocated_until_face_clarified",
+        "MountingStatus":"previous900mm_height_retained; wallD_inside_face_confirmed; exact_offset_and_devices_pending",
+        "PreviewWallStatus":"wall_and_inside_face_confirmed; existing_preview_offsets_illustrative",
         "ThermostatSensorModeStatus":"pending; outside_bathroom_requires_appropriate_remote_sensor",
         "ElectricalDesignStatus":"normative_positioning_basis_only; circuit_and_structural_recess_design_pending"})
     data=get_psets(room).get("Bathroom_EntranceControlsNormativeBasis")
@@ -53,7 +53,7 @@ def update(project):
         "ManufacturerInstructionsClause":"13.24",
         "ThreeGangCompatibilityStatus":"verify_selected_thermostat_frame_and_box_requirements",
         "BoxPitchNormStatus":"manufacturer_series_dimension_not_a_claimed_DBN_value",
-        "FinalPlacementApprovalStatus":"pending_wall_face_sensor_mode_device_and_route_checks"})
+        "FinalPlacementApprovalStatus":"pending_wet_zone_exact_offset_sensor_mode_device_and_route_checks"})
     log=ifcopenshell.validate.json_logger();ifcopenshell.validate.validate(model,log);assert not log.statements,log.statements[:3]
     assert ids=={o.GlobalId for o in model.by_type("IfcProduct")}
     model.write(str(project/"models/house.ifc"))
@@ -61,7 +61,7 @@ def update(project):
       "# Три підрозетники біля входу — нормативна основа\n\n"
       "Дата перевірки:12.11.2026. Припущення щодо юрисдикції:Україна. "
       "Запит:3 підрозетники для світла, вентилятора й терморегулятора; стінаD санвузла, спільна з кухнеюC. "
-      "Фраза «з боку кухні» потребує уточнення грані. Точних координат і геометрії не створено.\n\n"
+      "Уточнено:внутрішня грань санвузла на спільній з кухнею стіні. Точних координат і геометрії не створено.\n\n"
       f"[Чинна картка ДБН В.2.5-23:2025]({REG23}), [офіційний текст]({DBN23}). "
       "П.7.72 рекомендує вимикач світла з боку ручки, висота0,8–1,7м. "
       "П.14.12 радить переносити керування з несприятливого середовища до суміжного кращого. "
@@ -75,8 +75,8 @@ def update(project):
       "Власний датчик повітря терморегулятора на кухні не вимірює повітря санвузла.\n\n"
       "Попередньо підтверджені900мм до центру, від чистої підлоги санвузла, збережені в IFC. "
       "Спільний рівень900мм можливий за умов відповідного призначення будівлі та сумісності приладу. "
-      "Бік стіни, відлік від підлоги на новій грані, відступ від лиштви, модель терморегулятора, "
+      "Відступ від лиштви, положення відносно зон душу, модель терморегулятора, "
       "датчики й сумісність тримісної рамки залишаються відкритими. Цей звіт не є повним електропроєктом.\n",
       encoding="utf-8")
     return {"backboxes":3,"bathroom_wall":"D","height_retained_mm":props.get("MountingCenterHeightMm"),
-            "face":"clarification_pending","validation_errors":len(log.statements)}
+            "face":"bathroom_inside_face_confirmed","validation_errors":len(log.statements)}
