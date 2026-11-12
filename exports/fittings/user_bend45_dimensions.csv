@@ -1,0 +1,9 @@
+﻿kind,article_grey,article_white,white_availability,dn_main,dn_branch,angle_deg,z1_mm,z2_mm,z3_mm,l1_mm,L_mm,source,review_note
+bend,110120,559320,listed,32,,45,9,12,,42,,user_bend45.webp,
+bend,111120,,X_in_source,40,,45,10,14,,44,,user_bend45.webp,
+bend,112120,559420,listed,50,,45,12,16,,46,,user_bend45.webp,
+bend,113120,,X_in_source,75,,45,16,12,,51,,user_bend45.webp,DN75 z2=12 transcribed as printed; verify before fabrication
+bend,114120,,X_in_source,90,,45,20,25,,54,,user_bend45.webp,
+bend,115120,,X_in_source,110,,45,17,24,,58,,user_bend45.webp,
+bend,116120,,X_in_source,125,,45,28,34,,64,,user_bend45.webp,
+bend,117120,,X_in_source,160,,45,36,46,,73,,user_bend45.webp,

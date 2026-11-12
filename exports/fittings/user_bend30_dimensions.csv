@@ -1,0 +1,9 @@
+﻿kind,article_grey,article_white,white_availability,dn_main,dn_branch,angle_deg,z1_mm,z2_mm,z3_mm,l1_mm,L_mm,source,review_note
+bend,110110,559310,listed,32,,30,6,10,,42,,user_bend30.webp,
+bend,111110,,X_in_source,40,,30,7,11,,44,,user_bend30.webp,
+bend,112110,559410,listed,50,,30,9,13,,46,,user_bend30.webp,
+bend,113110,,X_in_source,75,,30,12,16,,51,,user_bend30.webp,
+bend,114110,,X_in_source,90,,30,13,18,,54,,user_bend30.webp,
+bend,115110,,X_in_source,110,,30,17,24,,58,,user_bend30.webp,
+bend,116110,,X_in_source,125,,30,19,25,,64,,user_bend30.webp,
+bend,117110,,X_in_source,160,,30,24,32,,73,,user_bend30.webp,

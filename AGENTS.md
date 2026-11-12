@@ -86,3 +86,11 @@ Preserve existing user files. Validate measurements before generating geometry.
 - Keep models/house.ifc as the only working IFC; do not create house_before_* or other IFC backup copies.
 - Keep models/house_preview.blend as the only working Blender scene.
 - Use Git history for rollback and Git branches for separate concepts. After each completed change, validate the affected files and create a descriptive Git commit including the relevant IFC, Blender scene, scripts and documentation. Do not commit unrelated changes or create automatic file backups.
+
+
+## Drain outlet and user fitting tables
+- Shower drain longitudinal axis is X; its outlet is confirmed perpendicular to its length, towards negative Y. Use separate fittings for the plan turn; do not rotate the FALA outlet diagonally towards the sewer riser.
+- User-supplied 30-degree bends, 45-degree bends and 45-degree branches are retained as 33 IfcPipeFittingType definitions in models/house.ifc with UserFittingTable properties. Use those saved IFC parameters for subsequent revisions; scripts/fitting_catalog.py is the import/export helper.
+- Tables and source images are under exports/fittings/user_*; CSV/JSON exports are derived from IFC. Retain source symbols z1, z2, z3, l1 and L. Do not interpret them as insertion or cut lengths without the matching drawing conventions. Unknown radii, socket and seal details stay unset; any separate preview assumptions must be labeled.
+- The source 45-degree DN75 bend lists z2=12 mm. It is transcribed unchanged and flagged for verification, not silently corrected.
+- The current shower route has a perpendicular outlet and a separate DN40 45-degree plan fitting (article 111120). Socket envelopes clash on the short inlet; treat it as an unresolved route concept, not an approved assembly. Preserve XPS visibility and avoid In Front drawing.
