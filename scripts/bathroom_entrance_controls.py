@@ -135,16 +135,16 @@ def build(project):
       f"XPS edgeY={edge*1000:.1f}mm; first circle edgeY={start*1000:.1f}; "
       f"illustrative centresY={', '.join(f'{v*1000:.1f}' for v in centres)}mm.\n\n"
       "68mm circles and71mm pitch are illustrative, not selected product dimensions. "
-      "Only the Blender cutaway aid has illustrative recesses: boxes68x45mm, one chase25x25mm. Source walls and insulation remain unchanged. IFC contains3junction-box identities with explicitly provisional "
-      "centres and no invented final body/depth. One25x25mm proposed vertical chase rises from the central box to the existing sloping ceiling; boxes are hollow68x45mm envelopes, matching the countertop study. No additional vertical tails or floor descent are displayed.\n",
+      "Only the Blender cutaway aid has illustrative recesses: boxes68x45mm, upper and lower chases25x25mm. Source walls and insulation remain unchanged. IFC contains3junction-box identities with explicitly provisional "
+      "centres and no invented final body/depth. One25x25mm proposed vertical chase rises from the central box to the existing sloping ceiling; boxes are hollow68x45mm envelopes, matching the countertop study. One separate25x25mm floor-heating descent runs from the thermostat box bottom to finished floor120mm above rough screed; descent length866mm. Heating cable and sensor positions beyond the wall remain unselected.\n",
       encoding="utf-8")
     # Face the wall from the bathroom in schematic solid view.
     for area in bpy.context.screen.areas:
         if area.type=="VIEW_3D":
             area.spaces.active.shading.type="SOLID";area.spaces.active.shading.color_type="MATERIAL"
             area.spaces.active.shading.show_xray=False
-            r=area.spaces.active.region_3d;r.view_location=Vector((wall,.20,1.75))
-            r.view_distance=2.3;r.view_rotation=Vector((-1,0,.03)).to_track_quat('Z','Y');r.view_perspective='ORTHO'
+            r=area.spaces.active.region_3d;r.view_location=Vector((wall,.20,1.35))
+            r.view_distance=3.3;r.view_rotation=Vector((-1,0,.03)).to_track_quat('Z','Y');r.view_perspective='ORTHO'
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
@@ -198,6 +198,23 @@ def add_chase_marks(m,room,col,wall,centres,z,finished,line,text,orange,ink,grey
     for d in (0,depth):
         o=line("Entrance single central chase outline",[(wall+d-.001,y-width/2,bottom),(wall+d-.001,y-width/2,top),(wall+d-.001,y+width/2,top),(wall+d-.001,y+width/2,bottom),(wall+d-.001,y-width/2,bottom)],orange,.0015)
         o["IFC GlobalId"]=e.GlobalId
+    # Separate floor-heating descent, terminating at the saved finished-floor plane.
+    lower_y=centres[2];lower_top=z-.034;lower_h=lower_top-finished
+    lower_name="Bathroom entrance floor heating downward chase - proposed recess"
+    lower=next((o for o in m.by_type("IfcBuildingElementProxy") if o.Name==lower_name),None)
+    if lower is None:
+        lower=root.create_entity(m,ifc_class="IfcBuildingElementProxy",name=lower_name)
+        spatial.assign_container(m,products=[lower],relating_structure=room)
+    lower.ObjectType="PROPOSED_CABLE_CHASE"
+    lower_vertices=[(xx,yy,zz) for xx in (0,depth) for yy in (-width/2,width/2) for zz in (0,lower_h)]
+    body(lower,lower_vertices,faces)
+    matrix=np.eye(4);matrix[:3,3]=np.array([wall,lower_y,finished])-[4.230,.139,.100]
+    geometry.edit_object_placement(m,product=lower,matrix=matrix,is_si=True)
+    for d in (0,depth):
+        o=line("Entrance floor heating downward chase outline",[(wall+d-.001,lower_y-width/2,finished),(wall+d-.001,lower_y-width/2,lower_top),(wall+d-.001,lower_y+width/2,lower_top),(wall+d-.001,lower_y+width/2,finished),(wall+d-.001,lower_y-width/2,finished)],orange,.0015)
+        o["IFC GlobalId"]=lower.GlobalId
+    text("Floor heating descent label","ТЕПЛА ПІДЛОГА · ДО ЧИСТОВОЇ ПІДЛОГИ",.22,finished-.035,.008)
+    assert abs(finished-.120)<1e-9 and abs(lower_h-.866)<1e-9
     text("Chase size note","ОДНА ШТРОБА 25×25* ДО СТЕЛІ",.22,top+.035,.011)
     text("Box depth note","ПІДРОЗЕТНИКИ Ø68 × 45* мм",.22,z-.10,.010)
     text("Provisional chase warning","* ПОПЕРЕДНІ РОЗМІРИ, ЯК НАД СТІЛЬНИЦЕЮ",.22,z-.14,.007)
@@ -211,7 +228,11 @@ def add_chase_marks(m,room,col,wall,centres,z,finished,line,text,orange,ink,grey
       "ChaseTopAboveRoughScreedMm":round(top*1000,3),"ChaseBottomAboveRoughScreedMm":round(bottom*1000,3),
       "ChaseTopReference":"existing_lower_surveyed_sloping_ceiling_plane; endpoint_projection_not_new_measurement",
       "UpperRouteStatus":"one_vertical_chase_from_centre_box_to_ceiling_confirmed_by_user",
-      "LowerRoutePurpose":"previous_sensor_descent_removed_from_this_single_chase_view; final_sensor_route_pending",
+      "LowerRoutePurpose":"floor_heating_from_thermostat_box_to_finished_floor_confirmed_by_user",
+      "LowerChaseCount":1,"LowerBackboxIndex":3,
+      "LowerChaseBottomAboveRoughScreedMm":round(finished*1000,3),
+      "LowerChaseTopAboveRoughScreedMm":round(lower_top*1000,3),
+      "LowerChaseEndReference":"bathroom_finished_floor; not_rough_screed",
       "FinalChaseWidthMm":None,"FinalChaseDepthMm":None,
       "StructuralRecessStatus":"proposed_envelope_only; source_walls_and_insulation_uncut"})
     assert top>bottom and len([o for o in col.objects if o.name.startswith("Entrance single central chase outline")])==2
