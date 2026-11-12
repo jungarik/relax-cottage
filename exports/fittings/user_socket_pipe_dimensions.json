@@ -1,0 +1,57 @@
+{
+  "source": "Screenshot-at-Jul-25-21-10-00.png",
+  "units": "mm",
+  "t_meaning": "axial_socket_section_not_verified_insertion_depth",
+  "rows": [
+    {
+      "DN": 32,
+      "s_mm": 1.8,
+      "D_mm": 44,
+      "t_mm": 40
+    },
+    {
+      "DN": 40,
+      "s_mm": 1.8,
+      "D_mm": 53,
+      "t_mm": 55
+    },
+    {
+      "DN": 50,
+      "s_mm": 1.8,
+      "D_mm": 63,
+      "t_mm": 56
+    },
+    {
+      "DN": 75,
+      "s_mm": 1.9,
+      "D_mm": 88,
+      "t_mm": 61
+    },
+    {
+      "DN": 90,
+      "s_mm": 2.2,
+      "D_mm": 105,
+      "t_mm": 58
+    },
+    {
+      "DN": 110,
+      "s_mm": 2.7,
+      "D_mm": 125,
+      "t_mm": 76
+    },
+    {
+      "DN": 125,
+      "s_mm": 3.1,
+      "D_mm": 143,
+      "t_mm": 82
+    },
+    {
+      "DN": 160,
+      "s_mm": 3.9,
+      "D_mm": 181,
+      "t_mm": 90
+    }
+  ],
+  "seal_profile": "not_dimensioned; preview_only",
+  "source_of_truth_after_import": "models/house.ifc / Waste pipe socket profiles - user drawing"
+}
