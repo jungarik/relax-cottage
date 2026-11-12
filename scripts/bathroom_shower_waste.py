@@ -47,43 +47,33 @@ def build(project):
     target=np.array([3.879-survey["KitchenSideWasteOutletAxisFromWallDMm"]/1000,
                      2.139-survey["KitchenSideWasteOutletAxisFromWallBMm"]/1000])
     origin=np.array([3.409,2.064])
-    # FALA longitudinal axis is X. Its outlet is exactly perpendicular, along -Y.
-    slope=math.tan(math.radians(2.5)); axis=.075;pipe_start=.085
-    def nozzle_pos(distance):
-        return [origin[0],origin[1]-distance,axis-slope*max(0,distance-pipe_start)]
+    # Exactly perpendicular FALA outlet; true spatial45-degree bend, falling2.5 degrees downstream.
+    slope=math.tan(math.radians(2.5));alpha=math.radians(2.5);axis=.075;pipe_start=.085
+    def nozzle_pos(distance):return [origin[0],origin[1]-distance,axis]
     a=nozzle_pos(.045);b=nozzle_pos(.085)
     plan_angle=math.radians(45)
-    # Radius and socket-envelope shape remain illustrative: not present in supplied table.
-    plan_radius=.020
-    exit_x=origin[0]-plan_radius*(1-math.cos(plan_angle))
-    exit_y=target[1]+exit_x-target[0]
-    corner_start_y=exit_y+plan_radius*math.sin(plan_angle)
-    corner_start_distance=origin[1]-corner_start_y
-    corner_start=nozzle_pos(corner_start_distance)
-    plan_curve=[]
-    for i in range(25):
-        angle=plan_angle*i/24
-        plan_curve.append([origin[0]-plan_radius*(1-math.cos(angle)),
-            corner_start_y-plan_radius*math.sin(angle),
-            corner_start[2]-slope*plan_radius*angle])
-    corner_end=plan_curve[-1]
-    route_origin=np.array(corner_end[:2])
-    delta=target-route_origin;L=float(np.linalg.norm(delta));d=delta/L
-    assert abs(np.dot(d,[0,-1])-math.cos(plan_angle))<1e-8
-    def pos(distance):
-        return [*(route_origin+d*distance),corner_end[2]-slope*distance]
-    bend_start=L-.0692
-    mouth=pos(bend_start);pipe_end=pos(bend_start+.045)
-    arc_radius=.021
-    alpha=math.radians(2.5)
-    arc_start=L-arc_radius*(1-math.sin(alpha))
-    c=pos(arc_start)
-    bend=[pos(bend_start+.046)]
-    for i in range(25):
-        t=alpha+(math.pi*.5-alpha)*i/24
-        xy=np.array(c[:2])+d*arc_radius*(math.sin(t)-math.sin(alpha))
-        bend.append([*xy,c[2]+arc_radius*(math.cos(t)-math.cos(alpha))])
-    e=[*target,bend[-1][2]-.046];bend.append(e)
+    incoming=np.array([0.,-1.,0.])
+    dy=-math.cos(plan_angle)/math.cos(alpha)
+    d=np.array([-math.sqrt(1-dy*dy),dy])
+    L=(origin[0]-target[0])/(-d[0])
+    route_origin=np.array([origin[0],target[1]-d[1]*L])
+    P45=np.array([*route_origin,axis])
+    outgoing=np.array([d[0]*math.cos(alpha),d[1]*math.cos(alpha),-math.sin(alpha)])
+    def pos(distance):return [*(route_origin+d*distance),axis-slope*distance]
+    table45=get_psets(fitting_catalog.get_type(m,"111120"))["UserFittingTable"]
+    plan_v,plan_f,plan_info=socket_geometry.elbow_mesh(P45,incoming,outgoing,40,
+        table45["z1_mm"],table45["z2_mm"],table45["l1_mm"],profile40)
+    corner_start=np.array(plan_info["SocketThroat"])
+    corner_start_distance=origin[1]-corner_start[1]
+    corner_end=np.array(plan_info["PlainTip"])
+    Pdown=np.array(pos(L))
+    # Prior87.5-degree body anchors retained; socket now uses the same55 mm pipe profile.
+    down_v,down_f,down_info=socket_geometry.elbow_mesh(Pdown,outgoing,[0,0,-1],40,21,23.2,46,profile40)
+    mouth=np.array(down_info["SocketMouth"])
+    pipe_end=(mouth+outgoing*.045).tolist() # insertion is a proposed engagement, not source t.
+    e=down_info["PlainTip"]
+    c=Pdown
+    bend_start=L-(23.2+profile40["SocketAxialLengthMm"])/1000*math.cos(alpha)
     # Short reducer: 63 overall, 45 socket, 46 spigot below shoulder.
     reducer_mouth=e[2]+.045
     reducer_tip=reducer_mouth-.063
@@ -230,58 +220,49 @@ def build(project):
     for relationship in list(sleeve_entity.HasAssignments):
         if relationship.is_a("IfcRelAssignsToGroup") and relationship.RelatingGroup.is_a("IfcSystem"):
             system.unassign_system(m,products=[sleeve_entity],system=relationship.RelatingGroup)
-    pipe_mouth=nozzle_pos(.045)
-    vertices,faces=socket_geometry.socket_pipe_mesh(pipe_mouth,corner_start,40,profile40)
-    pipe=mesh("Shower DN40 pipe - integral socket D53 t55 s1.8",vertices,faces,pvc)
-    pipe["Geometry status"]="DN40 s1.8 D53 t55 from attached drawing; seal profile and clearance illustrative"
-    line=product("IfcPipeSegment","Bathroom shower OD40 connection - proposed",[pipe],"RIGIDSEGMENT")
-    from ifcopenshell.api import group
-    group.assign_group(m,products=[line],group=profile_group)
-    pipe_pset=get_psets(line).get("UserDrawing_SocketPipe")
-    pipe_pset=m.by_id(pipe_pset["id"]) if pipe_pset else pset.add_pset(m,product=line,name="UserDrawing_SocketPipe")
-    pset.edit_pset(m,pset=pipe_pset,properties={
-        "NominalOutsideDiameterMm":40,"WallThicknessMm":profile40["WallThicknessMm"],
-        "SocketMaxODMm":profile40["SocketMaxODMm"],"SocketAxialLengthMm":profile40["SocketAxialLengthMm"],
-        "PipeBodyInsideDiameterMm":40-2*profile40["WallThicknessMm"],
-        "EndConfiguration":"one_female_socket_at_drain_one_plain_spigot_into_bend",
-        "Source":"Screenshot-at-Jul-25-21-10-00.png",
-        "Brand":"unidentified_user_drawing",
-        "SocketLengthIsInsertionDepth":False,
-        "SocketBorePreviewDiametralClearanceMm":.2,
-        "SealGrooveAndCollarAxialProfileStatus":"illustrative_not_dimensioned",
-        "NozzleEngagementStatus":"proposed_40mm_verify_FALA_nozzle",
-        "OverallPipeAxisLengthMm":round(float(np.linalg.norm(np.array(corner_start)-pipe_mouth))*1000,1)})
-    # An explicit typed 45-degree fitting performs the plan turn after the perpendicular outlet.
-    plan_body=tube("User 111120 DN40 45 degree plan bend - curve illustrative",plan_curve,.020)
-    type45=fitting_catalog.get_type(m,"111120")
-    table45=get_psets(type45)["UserFittingTable"]
-    incoming=np.array([0,-1,-slope]);incoming/=np.linalg.norm(incoming)
-    plan_socket_start=np.array(corner_start)-incoming*table45["l1_mm"]/1000
-    plan_socket=profile("User 111120 inlet socket - envelope not fully dimensioned",
-        plan_socket_start,incoming,[(0,.022,.0201),(.003,.0265,.0201),
-            (.013,.0265,.0201),(.016,.022,.0201),(.044,.022,.0201)])
-    plan_spigot=tube("User 111120 outlet spigot - l1 44 preview",
-        [corner_end,pos(.044)],.020)
-    plan_fitting=product("IfcPipeFitting","Bathroom shower DN40 45 degree plan bend - user table",
-        [plan_body,plan_socket,plan_spigot],"BEND")
+    # The female45 fitting connects directly to the drain male spigot.
+    # Retain the superseded product GlobalId, removing only its obsolete geometry and links.
+    line=product("IfcPipeSegment","Bathroom shower OD40 connection - proposed",[],"RIGIDSEGMENT")
+    line_data=get_psets(line)["ShowerWasteConnectionProposal"]
+    pset.edit_pset(m,pset=m.by_id(line_data["id"]),properties={
+        "Status":"superseded_removed_from_active_assembly",
+        "Replacement":"FALA_spigot_direct_into_45_fitting_female_socket"})
+    for relationship in line.IsNestedBy:
+        for old_port in relationship.RelatedObjects:
+            if old_port.is_a("IfcDistributionPort"):system.disconnect_port(m,port=old_port)
+    for relationship in list(line.HasAssignments):
+        if relationship.is_a("IfcRelAssignsToGroup") and relationship.RelatingGroup.is_a("IfcSystem"):
+            system.unassign_system(m,products=[line],system=relationship.RelatingGroup)
+    plan_body=mesh("DN40 45 elbow - shared pipe socket D53 t55",plan_v,plan_f,pvc)
+    plan_fitting=product("IfcPipeFitting","Bathroom shower DN40 45 degree plan bend - user table",[plan_body],"BEND")
     from ifcopenshell.api import type as ifc_type
-    ifc_type.assign_type(m,related_objects=[plan_fitting],relating_type=type45,should_map_representations=False)
+    ifc_type.assign_type(m,related_objects=[plan_fitting],relating_type=fitting_catalog.get_type(m,"111120"),should_map_representations=False)
+    engagement=(plan_info["SocketMouth"][1]-b[1])*1000
     fit_data=get_psets(plan_fitting)["ShowerWasteConnectionProposal"]
     pset.edit_pset(m,pset=m.by_id(fit_data["id"]),properties={
-        "GeometryStatus":"angle45_exact_in_plan; radius20mm_and_socket_profile_illustrative",
-        "TableParameters":"z1_10_z2_14_l1_44_mm_retained_as_drawing_symbols",
-        "SocketFitStatus":"incoming_socket_envelope_overlaps_integral_pipe_socket; assembly_not_validated",
-        "InstallationStatus":"route_concept_requires_spigot_and_socket_clearance_resolution"})
-    v2,f2=socket_geometry.socket_pipe_mesh(pos(.005),pipe_end,40,profile40)
-    diagonal_mesh=mesh("Shower DN40 diagonal link - integral D53 t55 socket",v2,f2,pvc)
+        "GeometryStatus":"dimensioned_legs_and_shared_pipe_socket; circular_interpolation",
+        "SocketProfileSource":"UserSocketProfile_DN40; same generator as straight pipe",
+        "WallThicknessMm":1.8,"SocketMaxODMm":53,"SocketAxialLengthMm":55,
+        **{k:v for k,v in plan_info.items() if not isinstance(v,list)},
+        "ProposedFALASpigotEngagementMm":round(engagement,1),
+        "SocketFitStatus":"redundant_inlet_pipe_removed; verify_actual_FALA_spigot_and_engagement",
+        "InstallationStatus":"pending_selected_product_fit"})
+    v2,f2=socket_geometry.socket_pipe_mesh(pos(.020),pipe_end,40,profile40)
+    diagonal_mesh=mesh("Shower DN40 diagonal link - shared pipe socket D53 t55",v2,f2,pvc)
+    pipe=diagonal_mesh
     diagonal_line=product("IfcPipeSegment","Bathroom shower diagonal OD40 link - proposed",[diagonal_mesh],"RIGIDSEGMENT")
-    elbow=tube("Ostendorf 171140 - DN40 87.5 degree body",bend,.020)
-    socket=profile("Ostendorf 171140 - inlet socket and sealing collar",mouth,direction,[
-        (0,.022,.0201),(.003,.02705,.0201),(.013,.02705,.0201),
-        (.016,.0222,.0201),(.046,.0222,.0201)])
-    fitting=product("IfcPipeFitting","Bathroom shower OD40 downward bend - proposed",[elbow,socket],"BEND")
-    catalogue(fitting,"171140",{"AngleDegrees":87.5,"SocketDepthMm":46,"SpigotStraightLengthMm":46,
-        "InletAxisTakeoffMm":69.2,"OutletAxisTakeoffMm":67,"OverallHeightApproxMm":97,"BeadODMm":54.1})
+    from ifcopenshell.api import group
+    group.assign_group(m,products=[diagonal_line],group=profile_group)
+    elbow=mesh("DN40 87.5 elbow - shared pipe socket D53 t55",down_v,down_f,pvc)
+    fitting=product("IfcPipeFitting","Bathroom shower OD40 downward bend - proposed",[elbow],"BEND")
+    catalogue(fitting,"171140",{"AngleDegrees":87.5,"SocketDepthMm":None,
+        "SocketAxialLengthMm":55,"SocketMaxODMm":53,"SpigotStraightLengthMm":46,
+        "InletAxisTakeoffMm":78.2,"OutletAxisTakeoffMm":67,"BeadODMm":53,
+        "GeometryStatus":"user_requested_shared_socket_override; not_unmodified_171140_CAD"})
+    down_data=get_psets(fitting)["ShowerWasteConnectionProposal"]
+    pset.edit_pset(m,pset=m.by_id(down_data["id"]),properties={
+        "SocketProfileSource":"same_generator_as_pipe_and45_elbow",
+        **{k:v for k,v in down_info.items() if not isinstance(v,list)}})
     reducer=profile("Ostendorf 172715 - DN50 spigot DN40 socket",
         [*target,reducer_mouth],[0,0,-1],[
             (0,.022,.0201),(.003,.02675,.0201),(.013,.02675,.0201),
@@ -326,11 +307,11 @@ def build(project):
     rep=geometry.add_mesh_representation(m,context=context,vertices=[vv],faces=[ff])
     geometry.assign_representation(m,product=terminal,representation=rep)
     # Schematic system and explicit port connectivity, without asserting real installation.
-    members=[terminal,housing,line,plan_fitting,diagonal_line,fitting,adapter,coupling,lower]
+    members=[terminal,housing,plan_fitting,diagonal_line,fitting,adapter,coupling,lower]
     network=next((o for o in m.by_type("IfcDistributionSystem") if o.Name=="Bathroom shower waste - proposed"),None)
     if network is None: network=system.add_system(m,ifc_class="IfcDistributionSystem");network.Name="Bathroom shower waste - proposed";network.PredefinedType="DRAINAGE"
     system.assign_system(m,products=members,system=network)
-    joints=[nozzle_pos(.0),b,corner_start,pos(.044),pipe_end,e,[*target,reducer_tip],[*target,proposed_cut]]
+    joints=[nozzle_pos(.0),b,corner_end,pipe_end,e,[*target,reducer_tip],[*target,proposed_cut]]
     def port(entity,label,point,flow):
         name=entity.Name+" / "+label
         p=next((p for p in m.by_type("IfcDistributionPort") if p.Name==name),None)
@@ -348,12 +329,12 @@ def build(project):
         "ConnectionStatus":"perpendicular_FALA_outlet_then_111120_plan_bend_and_diagonal_link; socket_fit_unresolved",
         "ProposedOutletAxisAboveRoughScreedMm":75,
         "OutletDiameterStatus":"40_mm_route_assumption; manufacturer_lists_50_40; verify_actual_nozzle",
-        "ProposedPipePlanLengthMm":round((corner_start_distance-.045)*1000,1),
+        "ProposedPipePlanLengthMm":round(float(np.linalg.norm(np.array(pipe_end)-pos(.020)))*1000,1),
         "OutletAngleToDrainLengthDegrees":90,
         "OutletProjectDirection":"negative_Y",
         "OutletRotationStatus":"confirmed_perpendicular_to_length_by_user",
         "PlanTurnFittingArticle":"111120",
-        "SocketFitStatus":"incoming_45_bend_socket_conflicts_with_short_integral_pipe; not_installable_as_drawn",
+        "SocketFitStatus":"inlet_pipe_removed; direct45_socket_on_FALA; engagement_and_seal_fit_pending",
         "ProposedRiserCutAboveRoughScreedMm":None,
         "PreviousCutLevelStatus":"15_7mm_above_screed_withdrawn",
         "CatalogueStudyCutAboveRoughScreedMm":round(proposed_cut*1000,1),
@@ -381,7 +362,7 @@ def build(project):
     # Validate outlet orthogonality and reference geometry; socket fit is explicitly NOT approved.
     assert abs((np.array(b)-a)[0])<1e-12
     assert b[1]<a[1]
-    assert abs(math.degrees(math.acos(np.dot(d,[0,-1])))-45)<1e-7
+    assert abs(math.degrees(math.acos(np.dot(incoming,outgoing)))-45)<1e-7
     # Validate saved geometry, continuity, measured plan and unchanged entity identifiers.
     assert np.allclose(e[:2],target)
     assert c[2]<b[2] and e[2]<c[2]
@@ -395,33 +376,23 @@ def build(project):
     m.write(str(project/"models/house.ifc"))
     report=project/"exports/fala_olimp_connection.md"
     report.write_text(
-        "# Shower waste — catalogue socket assembly candidate\n\n"
-        "Outlet corrected: drain length along X, nozzle along negative Y, exactly perpendicular. "
-        "A separate DN40 45-degree plan bend111120 then a diagonal socket pipe reaches the downward bend. "
-        "Type111120 inherits parsed z1=10,z2=14,l1=44 mm from the supplied drawing. "
-        "Curve radius20 mm and socket collar profile are illustrative; the table does not fully constrain them. "
-        "The short incoming pipe and45-degree fitting socket envelopes overlap: this routing concept is NOT "
-        "an approved assembly and requires more space or a different selected connector/outlet length.\n\n"
-        "33 fitting types from source tables are stored in IFC and exported to CSV/JSON. "
-        "No unused branches are inserted into the bathroom. DN75 bend45 z2=12 retained as printed with a review flag.\n\n"
-        "Pipe DN40 now has an integral socket from user drawing: s1.8 mm, D53 mm, t55 mm. "
-        "t is socket section length, NOT verified insertion depth. Pipe bore36.4 mm. "
-        "The separate171510 DN40 coupling is superseded and removed from active geometry/system.\n"
-        "171140 DN40 bend87.5: socket46, straight spigot46, takeoffs69.2/67 mm, bead OD54.1.\n"
-        "172715 short reducer: DN40 female socket to DN50 male spigot; L63, socket approximately45, "
-        "spigot below shoulder46 mm, shoulder OD59.5. It is not a double socket.\n"
-        "172510 DN50 double socket: L106, socket52 each end, bead OD64.1 mm. "
-        "This joins reducer male50 to existing smooth pipe50.\n\n"
-        "Drawing sources and STEP files are under exports/fittings. Geometry uses simplified profiles from "
-        "official drawings; seal grooves and sealing rings are not exact CAD replicas. All items are candidates.\n\n"
-        f"Trial approach slope2.5 degrees ({slope*1000:.2f} per mille) matches87.5 bend to vertical outlet. "
-        f"Proposed existing pipe cut level {proposed_cut*1000:.1f} mm and lowest coupling "
-        f"{coupling_bottom*1000:.1f} mm relative to rough screed. Negative values are below screed. "
-        "The assembly does NOT fit wholly above rough screed. No below-floor excavation, pipe depth, "
-        "socket availability or installation clearance is approved. Existing pipe top survey400 mm retained.\n\n"
-        "All 8 profile rows are stored in IFC. DN50 s1.8 D63 t56; underground extent remains unknown. Collar and seal details are illustrative. All XPS insulation is restored in schematic view; no board geometry cut. Its overlap with catalogue "
-        "fittings remains visible coordination work. The underground existing pipe has no invented geometry. "
-        "FALA nozzle OD/length/axis remain assumptions pending supplied product drawing.\n",
+        "# Corrected shared sockets and elbow dimension anchors\n\n"
+        "DN40 pipe,45 elbow and87.5 elbow share ONE socket generator: wall1.8, maxOD53, socket axial55 mm. "
+        "Unspecified seal-groove and collar axial positions remain schematic. t55 is not an insertion instruction.\n\n"
+        "45 elbow111120: z1=10,z2=14,l1=44 mm. Interpret z1 as axis intersection to plain-leg start, "
+        "z2 as axis intersection to socket throat; l1 is the plain leg length. "
+        "Thus socket mouth axis setback=14+55=69 mm and plain tip takeoff=10+44=54 mm. "
+        "Circular interpolation fits the dimension anchors; its derived radius24.142 mm is not selected mould tooling. "
+        "The bend spatial angle is exactly45 degrees; its roll allows a2.5-degree falling downstream pipe.\n\n"
+        "87.5 elbow retains earlier body anchors z1=21,z2=23.2,l1=46 mm, but adopts the user-requested "
+        "shared socket55/maxOD53. Its inlet takeoff changes to78.2 mm; outlet takeoff remains67 mm. "
+        "It is explicitly a modified schematic fitting, not exact unmodified171140 CAD.\n\n"
+        f"Redundant upstream pipe removed. FALA spigot directly enters45 socket; trial engagement {engagement:.1f} mm. "
+        "Actual nozzle diameter/length and required seal engagement remain unconfirmed. "
+        "The downstream40/50 transition and DN50 double socket retain their own existing dimensions.\n\n"
+        f"Candidate lower pipe cut {proposed_cut*1000:.1f} mm; lowest coupling {coupling_bottom*1000:.1f} mm "
+        "relative to rough screed. Underground existing geometry remains unset. No installation approval. "
+        "All XPS remains visible and unchanged. Existing product GlobalIds retained.\n",
         encoding="utf-8")
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))

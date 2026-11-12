@@ -1,16 +1,11 @@
-# Shower waste — catalogue socket assembly candidate
+# Corrected shared sockets and elbow dimension anchors
 
-Outlet corrected: drain length along X, nozzle along negative Y, exactly perpendicular. A separate DN40 45-degree plan bend111120 then a diagonal socket pipe reaches the downward bend. Type111120 inherits parsed z1=10,z2=14,l1=44 mm from the supplied drawing. Curve radius20 mm and socket collar profile are illustrative; the table does not fully constrain them. The short incoming pipe and45-degree fitting socket envelopes overlap: this routing concept is NOT an approved assembly and requires more space or a different selected connector/outlet length.
+DN40 pipe,45 elbow and87.5 elbow share ONE socket generator: wall1.8, maxOD53, socket axial55 mm. Unspecified seal-groove and collar axial positions remain schematic. t55 is not an insertion instruction.
 
-33 fitting types from source tables are stored in IFC and exported to CSV/JSON. No unused branches are inserted into the bathroom. DN75 bend45 z2=12 retained as printed with a review flag.
+45 elbow111120: z1=10,z2=14,l1=44 mm. Interpret z1 as axis intersection to plain-leg start, z2 as axis intersection to socket throat; l1 is the plain leg length. Thus socket mouth axis setback=14+55=69 mm and plain tip takeoff=10+44=54 mm. Circular interpolation fits the dimension anchors; its derived radius24.142 mm is not selected mould tooling. The bend spatial angle is exactly45 degrees; its roll allows a2.5-degree falling downstream pipe.
 
-Pipe DN40 now has an integral socket from user drawing: s1.8 mm, D53 mm, t55 mm. t is socket section length, NOT verified insertion depth. Pipe bore36.4 mm. The separate171510 DN40 coupling is superseded and removed from active geometry/system.
-171140 DN40 bend87.5: socket46, straight spigot46, takeoffs69.2/67 mm, bead OD54.1.
-172715 short reducer: DN40 female socket to DN50 male spigot; L63, socket approximately45, spigot below shoulder46 mm, shoulder OD59.5. It is not a double socket.
-172510 DN50 double socket: L106, socket52 each end, bead OD64.1 mm. This joins reducer male50 to existing smooth pipe50.
+87.5 elbow retains earlier body anchors z1=21,z2=23.2,l1=46 mm, but adopts the user-requested shared socket55/maxOD53. Its inlet takeoff changes to78.2 mm; outlet takeoff remains67 mm. It is explicitly a modified schematic fitting, not exact unmodified171140 CAD.
 
-Drawing sources and STEP files are under exports/fittings. Geometry uses simplified profiles from official drawings; seal grooves and sealing rings are not exact CAD replicas. All items are candidates.
+Redundant upstream pipe removed. FALA spigot directly enters45 socket; trial engagement 24.2 mm. Actual nozzle diameter/length and required seal engagement remain unconfirmed. The downstream40/50 transition and DN50 double socket retain their own existing dimensions.
 
-Trial approach slope2.5 degrees (43.66 per mille) matches87.5 bend to vertical outlet. Proposed existing pipe cut level -25.8 mm and lowest coupling -77.8 mm relative to rough screed. Negative values are below screed. The assembly does NOT fit wholly above rough screed. No below-floor excavation, pipe depth, socket availability or installation clearance is approved. Existing pipe top survey400 mm retained.
-
-All 8 profile rows are stored in IFC. DN50 s1.8 D63 t56; underground extent remains unknown. Collar and seal details are illustrative. All XPS insulation is restored in schematic view; no board geometry cut. Its overlap with catalogue fittings remains visible coordination work. The underground existing pipe has no invented geometry. FALA nozzle OD/length/axis remain assumptions pending supplied product drawing.
+Candidate lower pipe cut -24.8 mm; lowest coupling -76.8 mm relative to rough screed. Underground existing geometry remains unset. No installation approval. All XPS remains visible and unchanged. Existing product GlobalIds retained.
