@@ -1,5 +1,5 @@
 """FALA Olimp 900: source dimensions, IFC terminal and coordinated Blender preview.
-Run build(project) in the working Blender. Dimensions in metres only at bpy/API boundary.
+Run build(project) in the working Blender. Then run bathroom_shower_waste.build(project) to restore the coordinated outlet and connection proposal. Dimensions in metres only at bpy/API boundary.
 """
 from pathlib import Path
 import bpy
@@ -153,7 +153,7 @@ def build(project):
         "Siphon body, legs, outlet direction, connecting pipe, hydraulic slope and floor grading remain unresolved. "
         "Grille slot pattern is illustrative. No surveyed openings or existing risers changed.\n",
         encoding="utf-8")
-    scene=bpy.data.scenes["Bathroom - finish design"]
+    scene=bpy.data.scenes["Bathroom - rough survey"]
     bpy.context.window.scene=scene
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
