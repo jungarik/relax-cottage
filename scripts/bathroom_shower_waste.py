@@ -63,12 +63,12 @@ def build(project):
     Pdown=Pplan+outgoing*along
     plan_v,plan_f,plan_info=socket_geometry.elbow_mesh(Pplan,incoming,outgoing,50,25.5,28.3,49,profile50)
     down_v,down_f,down_info=socket_geometry.elbow_mesh(Pdown,outgoing,down,50,25.5,28.3,49,profile50)
-    reducer_mouth=np.array(b)-incoming*.030
+    reducer_mouth=np.array(b)-incoming*.0395
     reducer_tip=reducer_mouth+incoming*(reducer_table["h_mm"]/1000)
-    pipe_mouth=reducer_tip-incoming*.040
-    pipe_end=np.array(plan_info["SocketMouth"])+incoming*.045
+    pipe_mouth=reducer_tip-incoming*.0444
+    pipe_end=np.array(plan_info["SocketMouth"])+incoming*.0462
     e=np.array(down_info["PlainTip"])
-    floor_socket_mouth=e-down*.040
+    floor_socket_mouth=e-down*.0477
     floor_socket_bottom=np.array([*target,-.040])
     collar_low=floor_socket_mouth[2]-.26*.056
     assert collar_low>0
@@ -249,7 +249,7 @@ def build(project):
         "NominalODMm":50,"SelectedDrawingArticle":"112715",
         "d1Mm":50,"d2Mm":41.2,"d3Mm":59.5,"hMm":61.5,
         "Location":"directly_on_FALA_outlet_before_any_bend",
-        "Orientation":"horizontal_negative_Y","ProposedFALASpigotEngagementMm":30,
+        "Orientation":"horizontal_negative_Y","ProposedFALASpigotEngagementMm":39.5,
         "EngagementStatus":"verify_actual_nozzle_and_seal; not_a_selected_installation_spec"})
     vv,ff=socket_geometry.socket_pipe_mesh(pipe_mouth,pipe_end,50,profile50)
     pipe=mesh("Shower DN50 inlet socket pipe D63 t56",vv,ff,pvc)
@@ -356,6 +356,8 @@ def build(project):
         "CatalogueStudyCutAboveRoughScreedMm":None,
         "CatalogueStudyLowestFittingAboveRoughScreedMm":float(floor_socket_bottom[2])*1000,
         "FloorSealRule":"no_rubber_seal_below_rough_screed",
+        "EngagementAudit":"Socket engagement audit - shower",
+        "AssemblyAllowanceStatus":"modeled_stop_and_plain_leg_limit; verify_selected_products",
         "FloorSocketSealCollarMinAboveRoughScreedMm":round(float(collar_low)*1000,1),
         "ExistingRiserSurveyTopAboveRoughScreedMm":400,
         "ExistingRiserSurveyPreserved":True})
@@ -377,6 +379,15 @@ def build(project):
     bpy.ops.object.select_all(action="DESELECT")
     # Keep the assembly unselected for a normal schematic view.
     bpy.context.view_layer.objects.active=pipe
+    import socket_engagement_audit as audit
+    importlib.reload(audit)
+    audit_rows=audit.record(m,project,"shower",[
+      ("FALA40 to reducer",30,b,reducer_mouth,incoming,45.51,40),
+      ("Reducer50 to inlet pipe",40,reducer_tip,pipe_mouth,incoming,48.16,44.895),
+      ("Inlet pipe to plan bend",45,pipe_end,plan_info["SocketMouth"],incoming,48.16,None),
+      ("Plan bend to downbend",48.6,plan_info["PlainTip"],down_info["SocketMouth"],outgoing,48.16,49),
+      ("Downbend to floor socket",40,e,floor_socket_mouth,down,48.16,49)])
+    # The already-deep direct bend joint uses its tip chamfer within the modeled taper.
     # Validate outlet orthogonality and reference geometry; socket fit is explicitly NOT approved.
     assert abs((np.array(b)-a)[0])<1e-12
     assert b[1]<a[1]
@@ -399,7 +410,7 @@ def build(project):
     report.write_text(
       "# Shower — immediate40/50 transition and above-floor seals\n\n"
       "FALA outlet remains perpendicular toX, directed-Y. Reducer112715 is mounted directly on its40 spigot "
-      "in horizontal position; candidate engagement30 mm remains subject to actual product verification. "
+      "in horizontal position; candidate engagement39.5 mm remains subject to actual product verification. "
       "All subsequent pipe and both87.5 bends areDN50. Shared socket D63/t56/s1.8; body anchors from172140 "
       "z1=25.5,z2=28.3,l1=49, with the explicit shared-socket override. "
       f"The two bends engage directly by {plan_into_down*1000:.1f} mm, within the49 mm plain leg.\n\n"
@@ -408,7 +419,7 @@ def build(project):
       "barrel/expansion continues belowZ0. Exact seal seat is unknown, so the whole enlarged collar is kept aboveZ0. "
       "Riser head condition is not surveyed: verify/provide the single-socket head before installation; "
       "no underground rubber joint is invented. Previous cut-level proposals withdrawn.\n\n"
-      "All XPS remains visible; no wall/floor construction cuts made. Pipe seal grooves and interpolation "
+      "Engagement measurements are saved in exports/socket_engagement_shower.csv and IFC. All XPS remains visible; no wall/floor construction cuts made. Pipe seal grooves and interpolation "
       "remain schematic. IFC connectivity expresses a proposal, not a verified installation.\n",encoding="utf-8")
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))

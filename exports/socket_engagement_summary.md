@@ -1,0 +1,3 @@
+# Engagement revision — model geometry, not installation instructions
+
+21 joints measured and stored in IFC and CSV/JSON. Main changes: basin outlet22→45.5mm; washer26→45.5; wye-to-collector24→43.5; floor bend40→47.7; FALA-to-reducer30→39.5. Some former47mm insertions on46mm legs are corrected to45.5 to avoid shoulder overlap. Ordinary pipe tips keep an illustrative2mm gap to the modeled cylinder end. Exact thermal/insertion allowances require actual products. The direct50-bend joint stays48.6mm; modeled bevel clears the receiver taper. All floor sealing collars stay above rough screed (main38.7mm/shower28.8mm). Wall outlet axes andXPS unchanged.

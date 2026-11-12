@@ -112,4 +112,11 @@ Preserve existing user files. Validate measurements before generating geometry.
 - Basin/washer: horizontal112715 40/50 transition beforeDN50 downbend. Shower:112715 transition immediately on the perpendicularFALA40 nozzle, thenDN50 throughout.
 - Use a single upward-facingDN50 floor socket in each proposed riser head. The previous106mm double sockets are superseded. Their lower seals must not be buried below rough screed.
 - Existing riser head/socket condition is unknown: verify it or design the replacement head before claiming an installed connection. A displayed lower barrel is proposed geometry, not a surveyed underground joint. Old riser cut estimates are withdrawn.
-- Current conservative collar clearances above rough screed: basin/washer31.0mm and shower21.1mm. Recompute from generated geometry after any layout change; do not hardcode these as future measurement constraints.
+- Current conservative collar clearances above rough screed: basin/washer38.7mm and shower28.8mm. Recompute from generated geometry after any layout change; do not hardcode these as future measurement constraints.
+
+## Socket engagement audit
+- Audit insertion depth as the axial distance from socket mouth to male tip, and compare it with the actual available plain leg. Do not make every connection the same depth or equate drawing t with manufacturer insertion depth.
+- scripts/socket_engagement_audit.py records21 active drainage joints in IFC groups Socket engagement audit - countertop/shower and exports/socket_engagement_*.csv/json. PreviousNominalMm is the baseline before the engagement revision; current distances come from generated component coordinates.
+- Use the end of the modeled cylindrical socket section as the geometry reference (currently0.86*t). It is a schematic profile parameter, not a supplied manufacturer's stop dimension. The pipe-end2mm allowance and fitting shoulder clearance are display proposals pending the selected products' mounting/thermal instructions.
+- Current DN40 fitting engagement is43.5–45.5mm, ordinary pipe-to-socket engagement45.3mm; DN50 floor bends47.7mm. The FALA illustrative40mm spigot enters its reducer39.5mm. The directDN50 bend pair already engages48.6mm; its end chamfer enters the start of the modeled cone without radial interference. Never force insertion past the available smooth shaft or put a seal below rough screed.
+- Receiving socket positions and connecting pipe lengths may change to improve engagement, while preserving confirmed wall outlet axes, modeled slopes, and existing product GlobalIds.

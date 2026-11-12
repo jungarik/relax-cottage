@@ -1,0 +1,57 @@
+[
+  {
+    "Joint": "FALA40 to reducer",
+    "PreviousNominalMm": 30,
+    "EngagementMm": 39.5,
+    "ModeledCylinderStopMm": 45.51,
+    "GapToModeledCylinderMm": 6.01,
+    "AvailablePlainLegMm": 40,
+    "AxisMismatchMm": 0.0,
+    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
+    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
+  },
+  {
+    "Joint": "Reducer50 to inlet pipe",
+    "PreviousNominalMm": 40,
+    "EngagementMm": 44.4,
+    "ModeledCylinderStopMm": 48.16,
+    "GapToModeledCylinderMm": 3.76,
+    "AvailablePlainLegMm": 44.895,
+    "AxisMismatchMm": 0.0,
+    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
+    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
+  },
+  {
+    "Joint": "Inlet pipe to plan bend",
+    "PreviousNominalMm": 45,
+    "EngagementMm": 46.2,
+    "ModeledCylinderStopMm": 48.16,
+    "GapToModeledCylinderMm": 1.96,
+    "AvailablePlainLegMm": null,
+    "AxisMismatchMm": 0.0,
+    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
+    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
+  },
+  {
+    "Joint": "Plan bend to downbend",
+    "PreviousNominalMm": 48.6,
+    "EngagementMm": 48.59,
+    "ModeledCylinderStopMm": 48.16,
+    "GapToModeledCylinderMm": -0.43,
+    "AvailablePlainLegMm": 49,
+    "AxisMismatchMm": 0.0,
+    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
+    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
+  },
+  {
+    "Joint": "Downbend to floor socket",
+    "PreviousNominalMm": 40,
+    "EngagementMm": 47.7,
+    "ModeledCylinderStopMm": 48.16,
+    "GapToModeledCylinderMm": 0.46,
+    "AvailablePlainLegMm": 49,
+    "AxisMismatchMm": 0.0,
+    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
+    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
+  }
+]
