@@ -1,3 +1,4 @@
-﻿article,dn_large,dn_small,d1_mm,d2_mm,d3_mm,h_mm,Units,Source,EndConfiguration,InsertionDepthStatus,WallThicknessStatus,d2Interpretation
-112715,50,40,50,41.2,59.5,61.5,mm,user_reducer_50_40_110_90.webp,small_female_socket_large_male_spigot,unset,unset,socket_bore_in_preview_verify_section
-115705,110,90,110,90.8,118,76,mm,user_reducer_50_40_110_90.webp,small_female_socket_large_male_spigot,unset,unset,socket_bore_in_preview_verify_section
+﻿article,dn_large,dn_small,d1_mm,d2_mm,d3_mm,h_mm,Units,Source,EndConfiguration,InsertionDepthStatus,WallThicknessStatus,d2Interpretation,ReducerKind,DefaultForDN50_40,DefaultRoll,SocketAxialLengthMm,LargePlainLegMm,SocketCollarODMm,SocketCollarUpperToleranceMm,LateralOverallEnvelopeApproxMm,LargeFlangeODMm,AxisOffsetMm,OffsetSource,NominalODStatus
+112715,50,40,50,41.2,59.5,61.5,mm,user_reducer_50_40_110_90.webp,small_female_socket_large_male_spigot,unset,unset,socket_bore_in_preview_verify_section,concentric,False,not_default,,,,,,,,,
+115705,110,90,110,90.8,118,76,mm,user_reducer_50_40_110_90.webp,small_female_socket_large_male_spigot,unset,unset,socket_bore_in_preview_verify_section,concentric,False,not_default,,,,,,,,,
+172710,50,40,50,41.1,,104.5,mm,user_eccentric_172710.jpg,small_female_socket_large_male_spigot,unset,unset,socket_bore_from_CAD,eccentric,True,DN50_axis_below_DN40_when_horizontal,46,46,53.9,2,59,54,5.1,manufacturer172710.stp cylinders35/43 axisX0/5.1 mm,drawing50mm; CAD50.2mm tolerance variant

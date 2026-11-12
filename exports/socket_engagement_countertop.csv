@@ -11,7 +11,6 @@ Basin bend to wye link,34,43.5,47.3,3.8,44,0.0,generated_geometry; profile_stop_
 Basin link to wye,40,45.3,47.3,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Wye to collector,24,43.5,47.3,3.8,44,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Collector to foot bend,45,45.3,47.3,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Foot bend to floor pipe,47,45.5,47.3,1.8,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Floor pipe to reducer,40,43.5,45.51,2.01,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Reducer to50 bend,45,44.4,48.16,3.76,44.895,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Foot bend to eccentric40 socket,,45.5,46,0.5,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Reducer to50 bend,44.4,45.5,48.16,2.66,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Floor50 bend to socket,40,47.7,48.16,0.46,49,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products

@@ -26,6 +26,7 @@ def build(project):
     importlib.reload(reducer_geometry)
     reducer_geometry.import_types(m,project)
     reducer_table=get_psets(reducer_geometry.get_type(m))["UserReducerTable"]
+    assert reducer_table["article"]=="172710", "Re-evaluate this route before choosing the retained concentric alternative"
     original_ids={o.GlobalId for o in m.by_type("IfcProduct")}
     room=next(o for o in m.by_type("IfcSpace") if o.Name=="Bathroom")
     terminal=next(o for o in m.by_type("IfcWasteTerminal") if o.Name=="Bathroom shower linear drain - FALA Olimp 900")
@@ -51,7 +52,10 @@ def build(project):
     # Preview coordinates derived from the accepted survey, same transform as drain.
     target=np.array([3.879-survey["KitchenSideWasteOutletAxisFromWallDMm"]/1000,
                      2.139-survey["KitchenSideWasteOutletAxisFromWallBMm"]/1000])
-    origin=np.array([3.409,2.064])
+    import drain_relocation_preview
+    importlib.reload(drain_relocation_preview)
+    drain_relocation_preview.ensure_axis(m,2.079)
+    origin=np.array([3.409,2.079])
     # Direct40/50 reducer on the perpendicular FALA nozzle; all following drainage isDN50.
     slope=math.tan(math.radians(2.5));alpha=math.radians(2.5);axis=.075;pipe_start=.085
     def nozzle_pos(distance):return [origin[0],origin[1]-distance,axis]
@@ -59,14 +63,15 @@ def build(project):
     incoming=np.array([0.,-1.,0.]);down=np.array([0.,0.,-1.])
     outgoing=np.array([-math.sqrt(1-2*math.sin(alpha)**2),-math.sin(alpha),-math.sin(alpha)])
     along=(origin[0]-target[0])/(-outgoing[0])
-    Pplan=np.array([origin[0],target[1]-outgoing[1]*along,axis])
+    Pplan=np.array([origin[0],target[1]-outgoing[1]*along,axis-reducer_table["AxisOffsetMm"]/1000])
     Pdown=Pplan+outgoing*along
     plan_v,plan_f,plan_info=socket_geometry.elbow_mesh(Pplan,incoming,outgoing,50,25.5,28.3,49,profile50)
     down_v,down_f,down_info=socket_geometry.elbow_mesh(Pdown,outgoing,down,50,25.5,28.3,49,profile50)
     reducer_mouth=np.array(b)-incoming*.0395
-    reducer_tip=reducer_mouth+incoming*(reducer_table["h_mm"]/1000)
-    pipe_mouth=reducer_tip-incoming*.0444
+    reducer_tip=reducer_geometry.outlet_point(reducer_mouth,incoming,reducer_table)
+    pipe_mouth=reducer_tip-incoming*.0455
     pipe_end=np.array(plan_info["SocketMouth"])+incoming*.0462
+    assert np.linalg.norm(pipe_end-pipe_mouth)*1000-56>46.2+.5, "Socket collars overlap on short inlet pipe"
     e=np.array(down_info["PlainTip"])
     floor_socket_mouth=e-down*.0477
     floor_socket_bottom=np.array([*target,-.040])
@@ -240,14 +245,16 @@ def build(project):
             system.unassign_system(m,products=[line],system=relationship.RelatingGroup)
     # The old upstream40 segment is retired above. Reuse former component GUIDs for the new50 route.
     rv,rf=reducer_geometry.reducer_mesh(reducer_mouth,incoming,reducer_table)
-    reducer=mesh("FALA direct HTR112715 40 to50 horizontal",rv,rf,pvc)
+    reducer=mesh("FALA direct eccentric172710 40 to50 horizontal",rv,rf,pvc)
     adapter=product("IfcPipeFitting","Bathroom shower 40 to 50 transition - proposed",[reducer],"TRANSITION")
     from ifcopenshell.api import type as ifc_type
     ifc_type.assign_type(m,related_objects=[adapter],relating_type=reducer_geometry.get_type(m),should_map_representations=False)
     ad=get_psets(adapter)["ShowerWasteConnectionProposal"]
     pset.edit_pset(m,pset=m.by_id(ad["id"]),properties={
-        "NominalODMm":50,"SelectedDrawingArticle":"112715",
-        "d1Mm":50,"d2Mm":41.2,"d3Mm":59.5,"hMm":61.5,
+        "NominalODMm":50,"SelectedDrawingArticle":"172710",
+        "d1Mm":50,"d2Mm":41.1,"d3Mm":None,"hMm":104.5,
+        "AxisOffsetMm":5.1,"OffsetDirection":"DN50_down_relative_DN40",
+        "SocketCollarODMm":53.9,"SocketAxialLengthMm":46,"LargePlainLegMm":46,
         "Location":"directly_on_FALA_outlet_before_any_bend",
         "Orientation":"horizontal_negative_Y","ProposedFALASpigotEngagementMm":39.5,
         "EngagementStatus":"verify_actual_nozzle_and_seal; not_a_selected_installation_spec"})
@@ -342,7 +349,7 @@ def build(project):
     info=get_psets(terminal)["FALA_Olimp_ProductAndPlacement"]
     pset.edit_pset(m,pset=m.by_id(info["id"]),properties={
         "SiphonGeometryStatus":"illustrative_housing_and_OD40_nozzle_not_selected_dimensions",
-        "ConnectionStatus":"FALA40_to_horizontal112715_immediately; DN50_pipe_and_two87_5_bends; single_floor_socket",
+        "ConnectionStatus":"FALA40_to_eccentric172710_immediately; DN50_axis5_1mm_lower; two87_5_bends; single_floor_socket",
         "ProposedOutletAxisAboveRoughScreedMm":75,
         "OutletDiameterStatus":"40_mm_route_assumption; manufacturer_lists_50_40; verify_actual_nozzle",
         "ProposedPipePlanLengthMm":round(float(np.linalg.norm(pipe_end-pipe_mouth))*1000,1),
@@ -382,9 +389,9 @@ def build(project):
     import socket_engagement_audit as audit
     importlib.reload(audit)
     audit_rows=audit.record(m,project,"shower",[
-      ("FALA40 to reducer",30,b,reducer_mouth,incoming,45.51,40),
-      ("Reducer50 to inlet pipe",40,reducer_tip,pipe_mouth,incoming,48.16,44.895),
-      ("Inlet pipe to plan bend",45,pipe_end,plan_info["SocketMouth"],incoming,48.16,None),
+      ("FALA40 to reducer",39.5,b,reducer_mouth,incoming,46,40),
+      ("Reducer50 to inlet pipe",44.4,reducer_tip,pipe_mouth,incoming,48.16,46),
+      ("Inlet pipe to plan bend",46.2,pipe_end,plan_info["SocketMouth"],incoming,48.16,float(np.linalg.norm(pipe_end-pipe_mouth))*1000-56),
       ("Plan bend to downbend",48.6,plan_info["PlainTip"],down_info["SocketMouth"],outgoing,48.16,49),
       ("Downbend to floor socket",40,e,floor_socket_mouth,down,48.16,49)])
     # The already-deep direct bend joint uses its tip chamfer within the modeled taper.
@@ -408,19 +415,20 @@ def build(project):
     m.write(str(project/"models/house.ifc"))
     report=project/"exports/fala_olimp_connection.md"
     report.write_text(
-      "# Shower — immediate40/50 transition and above-floor seals\n\n"
-      "FALA outlet remains perpendicular toX, directed-Y. Reducer112715 is mounted directly on its40 spigot "
-      "in horizontal position; candidate engagement39.5 mm remains subject to actual product verification. "
-      "All subsequent pipe and both87.5 bends areDN50. Shared socket D63/t56/s1.8; body anchors from172140 "
-      "z1=25.5,z2=28.3,l1=49, with the explicit shared-socket override. "
-      f"The two bends engage directly by {plan_into_down*1000:.1f} mm, within the49 mm plain leg.\n\n"
-      "The old double socket is replaced by one verticalDN50 floor socket. "
-      f"Entire collar lower bound {collar_low*1000:.1f} mm ABOVE rough screed. Only the lower smooth "
-      "barrel/expansion continues belowZ0. Exact seal seat is unknown, so the whole enlarged collar is kept aboveZ0. "
-      "Riser head condition is not surveyed: verify/provide the single-socket head before installation; "
-      "no underground rubber joint is invented. Previous cut-level proposals withdrawn.\n\n"
-      "Engagement measurements are saved in exports/socket_engagement_shower.csv and IFC. All XPS remains visible; no wall/floor construction cuts made. Pipe seal grooves and interpolation "
-      "remain schematic. IFC connectivity expresses a proposal, not a verified installation.\n",encoding="utf-8")
+      "# Shower — default eccentric172710\n\n"
+      "Concentric112715 is preserved as an alternative IFC type. Active direct reducer on FALA is "
+      "eccentric172710 h104.5, socket46, large plain leg46, collar53.9 mm. "
+      "The5.1 mm axis offset is read from manufacturerSTEP cylinder axes, rolled down soDN50 lies belowDN40. "
+      "Seal grooves and blend contour are simplified, not exact mould tooling.\n\n"
+      "Because the new adapter is43 mm longer, the illustrative drain axis is moved15 mm towardB "
+      "(now60 mm from roughB). Channel rear is5 mm from proposed finishedB; "
+      "rear flange underlaps the proposed wall finish15 mm. Waterproofing/installation detail remains pending. "
+      "The inlet pipe has sufficient plain length for46.2 mm entry into the next bend without socket collision. "
+      "FALA engagement39.5 mm and reducer50 engagement45.5 mm remain within modeled40/46 mm legs.\n\n"
+      f"Full floor collar minimum {collar_low*1000:.1f} mm above rough screed. "
+      "Existing riser head still requires verification. No wall/XPS cuts. "
+      "Derived finish opening repaired after the15 mm relocation. Measurements in socket_engagement_shower.csv.\n",
+      encoding="utf-8")
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
     return {"validation_errors":len(logger.statements),

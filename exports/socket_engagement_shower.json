@@ -1,10 +1,10 @@
 [
   {
     "Joint": "FALA40 to reducer",
-    "PreviousNominalMm": 30,
+    "PreviousNominalMm": 39.5,
     "EngagementMm": 39.5,
-    "ModeledCylinderStopMm": 45.51,
-    "GapToModeledCylinderMm": 6.01,
+    "ModeledCylinderStopMm": 46,
+    "GapToModeledCylinderMm": 6.5,
     "AvailablePlainLegMm": 40,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
@@ -12,22 +12,22 @@
   },
   {
     "Joint": "Reducer50 to inlet pipe",
-    "PreviousNominalMm": 40,
-    "EngagementMm": 44.4,
+    "PreviousNominalMm": 44.4,
+    "EngagementMm": 45.5,
     "ModeledCylinderStopMm": 48.16,
-    "GapToModeledCylinderMm": 3.76,
-    "AvailablePlainLegMm": 44.895,
+    "GapToModeledCylinderMm": 2.66,
+    "AvailablePlainLegMm": 46,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
     "Joint": "Inlet pipe to plan bend",
-    "PreviousNominalMm": 45,
+    "PreviousNominalMm": 46.2,
     "EngagementMm": 46.2,
     "ModeledCylinderStopMm": 48.16,
     "GapToModeledCylinderMm": 1.96,
-    "AvailablePlainLegMm": null,
+    "AvailablePlainLegMm": 51.592712080887054,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"

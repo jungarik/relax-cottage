@@ -37,7 +37,7 @@ def build(project):
         "AttachedDrawing":"174566459.webp",
         "ManufacturerSource":"https://toya24.pl/pl-PL/products/odplyw-liniowy-olimp-90-cm-wet-dry-10011552",
         "PlacementWall":"B","Orientation":"parallel_to_B","PlacementStatus":"proposed_centered_in_rough_shower",
-        "PreviewAxisFromRoughWallBMm":75,"PreviewTopAboveRoughScreedMm":120,
+        "PreviewAxisFromRoughWallBMm":60,"PreviewTopAboveRoughScreedMm":120,
         "PreviewFinishAllowanceMm":20,"RoughShowerWidthMm":width,
         "FlangeEndClearanceToRoughWallsMm":0,
         "FitStatus":"zero_flange_end_tolerance; finish_and_waterproofing_detail_unresolved",
@@ -76,7 +76,7 @@ def build(project):
         if record: parts.append(obj)
         return obj
     # Derived from the accepted rough shower: X 2939..3879, B Y2139.
-    x0=2.939; x1=3.879; cy=2.064; top=.120
+    x0=2.939; x1=3.879; cy=2.079; top=.120
     # Flange is below tile; ring leaves channel open.
     for label,lo,hi in [
         ("flange front",(x0,cy-.055,.094),(x1,cy-.035,.095)),

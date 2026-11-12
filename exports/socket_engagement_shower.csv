@@ -1,6 +1,6 @@
 ﻿Joint,PreviousNominalMm,EngagementMm,ModeledCylinderStopMm,GapToModeledCylinderMm,AvailablePlainLegMm,AxisMismatchMm,Basis,GapStatus
-FALA40 to reducer,30,39.5,45.51,6.01,40,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Reducer50 to inlet pipe,40,44.4,48.16,3.76,44.895,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Inlet pipe to plan bend,45,46.2,48.16,1.96,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+FALA40 to reducer,39.5,39.5,46,6.5,40,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Reducer50 to inlet pipe,44.4,45.5,48.16,2.66,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Inlet pipe to plan bend,46.2,46.2,48.16,1.96,51.592712080887054,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Plan bend to downbend,48.6,48.59,48.16,-0.43,49,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Downbend to floor socket,40,47.7,48.16,0.46,49,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products

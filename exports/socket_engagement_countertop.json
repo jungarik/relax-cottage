@@ -132,34 +132,23 @@
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
-    "Joint": "Foot bend to floor pipe",
-    "PreviousNominalMm": 47,
+    "Joint": "Foot bend to eccentric40 socket",
+    "PreviousNominalMm": null,
     "EngagementMm": 45.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 1.8,
+    "ModeledCylinderStopMm": 46,
+    "GapToModeledCylinderMm": 0.5,
     "AvailablePlainLegMm": 46,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
-    "Joint": "Floor pipe to reducer",
-    "PreviousNominalMm": 40,
-    "EngagementMm": 43.5,
-    "ModeledCylinderStopMm": 45.51,
-    "GapToModeledCylinderMm": 2.01,
-    "AvailablePlainLegMm": null,
-    "AxisMismatchMm": 0.0,
-    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
-    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
-  },
-  {
     "Joint": "Reducer to50 bend",
-    "PreviousNominalMm": 45,
-    "EngagementMm": 44.4,
+    "PreviousNominalMm": 44.4,
+    "EngagementMm": 45.5,
     "ModeledCylinderStopMm": 48.16,
-    "GapToModeledCylinderMm": 3.76,
-    "AvailablePlainLegMm": 44.895,
+    "GapToModeledCylinderMm": 2.66,
+    "AvailablePlainLegMm": 46,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"

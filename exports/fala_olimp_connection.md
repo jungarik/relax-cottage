@@ -1,7 +1,7 @@
-# Shower — immediate40/50 transition and above-floor seals
+# Shower — default eccentric172710
 
-FALA outlet remains perpendicular toX, directed-Y. Reducer112715 is mounted directly on its40 spigot in horizontal position; candidate engagement39.5 mm remains subject to actual product verification. All subsequent pipe and both87.5 bends areDN50. Shared socket D63/t56/s1.8; body anchors from172140 z1=25.5,z2=28.3,l1=49, with the explicit shared-socket override. The two bends engage directly by 48.6 mm, within the49 mm plain leg.
+Concentric112715 is preserved as an alternative IFC type. Active direct reducer on FALA is eccentric172710 h104.5, socket46, large plain leg46, collar53.9 mm. The5.1 mm axis offset is read from manufacturerSTEP cylinder axes, rolled down soDN50 lies belowDN40. Seal grooves and blend contour are simplified, not exact mould tooling.
 
-The old double socket is replaced by one verticalDN50 floor socket. Entire collar lower bound 28.8 mm ABOVE rough screed. Only the lower smooth barrel/expansion continues belowZ0. Exact seal seat is unknown, so the whole enlarged collar is kept aboveZ0. Riser head condition is not surveyed: verify/provide the single-socket head before installation; no underground rubber joint is invented. Previous cut-level proposals withdrawn.
+Because the new adapter is43 mm longer, the illustrative drain axis is moved15 mm towardB (now60 mm from roughB). Channel rear is5 mm from proposed finishedB; rear flange underlaps the proposed wall finish15 mm. Waterproofing/installation detail remains pending. The inlet pipe has sufficient plain length for46.2 mm entry into the next bend without socket collision. FALA engagement39.5 mm and reducer50 engagement45.5 mm remain within modeled40/46 mm legs.
 
-Engagement measurements are saved in exports/socket_engagement_shower.csv and IFC. All XPS remains visible; no wall/floor construction cuts made. Pipe seal grooves and interpolation remain schematic. IFC connectivity expresses a proposal, not a verified installation.
+Full floor collar minimum 23.7 mm above rough screed. Existing riser head still requires verification. No wall/XPS cuts. Derived finish opening repaired after the15 mm relocation. Measurements in socket_engagement_shower.csv.

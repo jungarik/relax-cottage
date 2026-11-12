@@ -1,7 +1,7 @@
-# Basin/washer floor connection — revised sealing limit
+# Basin/washer — default eccentric172710
 
-Washer650 and basin720 mm AFF axes retained. Shared DN40 socket53/55/1.8. Reducer112715 is now horizontal with the3percent floor fall, BEFORE theDN50 downbend. The downbend usesDN50 shared socket63/56/1.8 and body anchors from172140, with its angle modified for the3percent run.
+Previous concentric112715 is retained as an IFC library type but is no longer the active default. Eccentric172710:104.5 mm overall,40 socket46 mm,50 plain leg46 mm, socket collar53.9 mm, approximate combined lateral envelope59 mm. Axis offset5.1 mm is extracted from manufacturerSTEP cylinders. DN50 is rolled downward.
 
-A singleDN50 female floor socket replaces the previous double socket. The full sealing collar lower bound is 38.7 mm above rough screed. Only its lower smooth barrel/expansion enters below Z0. Actual seal seat is undimensioned; the entire enlarged collar is conservatively kept above Z0. Engagement depths are measured in exports/socket_engagement_countertop.csv and saved in IFC. Existing riser head/socket condition is unknown: the illustrated head must be verified or provided; no existing underfloor joint is asserted. Former riser cut estimate withdrawn.
+Wall stack axis now 44.57 mm behind roughB; outlet sockets project 13.63 mm beyond the proposed20 mm wall finish. This is a fit proposal, not a survey. ConfirmedX/height axes retained. The short floor socket pipe is retired; foot bend enters the eccentric40 socket directly by45.5 mm, and its50 spigot enters the50 bend by45.5 mm.
 
-No wall orXPS cuts performed.105 mm wall chase remains unapproved; combined capacity, actual nozzle/pipe engagement and fitting tolerances remain unresolved.
+Single floor socket full collar remains 34.6 mm above rough screed. Existing riser head condition, wall chase structural approval and actual nozzle/seal fit remain pending. No wall/XPS cuts made. All measured joints are in socket_engagement_countertop.csv.

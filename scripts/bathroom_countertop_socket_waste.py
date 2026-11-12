@@ -22,6 +22,7 @@ def build(project):
     profile=get_psets(library)["UserSocketProfile_DN40"]
     profile50=get_psets(library)["UserSocketProfile_DN50"]
     reducer_type=rg.get_type(m);reducer_props=get_psets(reducer_type)["UserReducerTable"]
+    assert reducer_props["article"]=="172710", "Re-evaluate this route before choosing the retained concentric alternative"
     context=next(o for o in m.by_type("IfcGeometricRepresentationSubContext") if o.ContextIdentifier=="Body")
     old=bpy.data.collections["Countertop waste - concealed wall B"]
     for o in old.objects:
@@ -41,7 +42,8 @@ def build(project):
         obj.show_in_front=False;return obj
     def product(name,obj,kind="IfcPipeFitting",predefined="BEND",article=None,properties=None):
         aliases={"Countertop waste DN50 floor bend":"Countertop waste DN40 floor bend",
-                 "Countertop waste DN50 single floor socket":"Countertop waste DN50 double socket172510"}
+                 "Countertop waste DN50 single floor socket":"Countertop waste DN50 double socket172510",
+                 "Countertop waste HTR172710 eccentric50_40":"Countertop waste HTR112715 50_40"}
         e=next((x for x in m.by_type("IfcProduct") if x.Name==name),None)
         if e is None and name in aliases:e=next((x for x in m.by_type("IfcProduct") if x.Name==aliases[name]),None)
         if e:e.Name=name
@@ -50,10 +52,11 @@ def build(project):
         if e.Representation:
             for r in list(e.Representation.Representations):
                 geometry.unassign_representation(m,product=e,representation=r);geometry.remove_representation(m,representation=r)
-        v=[tuple(np.array(x.co)-[4.230,.139,.100]) for x in obj.data.vertices]
-        f=[tuple(x.vertices) for x in obj.data.polygons]
-        rep=geometry.add_mesh_representation(m,context=context,vertices=[v],faces=[f])
-        geometry.assign_representation(m,product=e,representation=rep)
+        if obj is not None:
+            v=[tuple(np.array(x.co)-[4.230,.139,.100]) for x in obj.data.vertices]
+            f=[tuple(x.vertices) for x in obj.data.polygons]
+            rep=geometry.add_mesh_representation(m,context=context,vertices=[v],faces=[f])
+            geometry.assign_representation(m,product=e,representation=rep)
         geometry.edit_object_placement(m,product=e,matrix=np.eye(4),is_si=True)
         data=get_psets(e).get("CountertopSocketWaste")
         p=m.by_id(data["id"]) if data else pset.add_pset(m,product=e,name="CountertopSocketWaste")
@@ -65,9 +68,10 @@ def build(project):
             **(properties or {})})
         if article:
             from ifcopenshell.api import type as typ
-            t=rg.get_type(m,article) if article in ("112715","115705") else fc.get_type(m,article)
+            t=rg.get_type(m,article) if article in ("112715","115705","172710") else fc.get_type(m,article)
             typ.assign_type(m,related_objects=[e],relating_type=t,should_map_representations=False)
-        obj["IFC GlobalId"]=e.GlobalId;products.append(e);return e
+        if obj is not None:obj["IFC GlobalId"]=e.GlobalId;products.append(e)
+        return e
     def unit(v):v=np.array(v,float);return v/np.linalg.norm(v)
     def elbow(name,P,u,v,z1=21,z2=23.2,l1=46,article=None,extra=None,dn=40):
         u=unit(u);v=unit(v)
@@ -82,8 +86,14 @@ def build(project):
         vv,ff=sg.socket_pipe_mesh(mouth,tip,40,profile);obj=mesh(name,vv,ff)
         return product(name,obj,"IfcPipeSegment","RIGIDSEGMENT",
             properties={"AxisLengthMm":round(float(np.linalg.norm(np.array(tip)-mouth))*1000,1)})
-    Y=2.2172;down=np.array([0,0,-1.]);diag=np.array([1,0,-1.])/math.sqrt(2)
-    floor=.120;wall=2.139
+    down=np.array([0,0,-1.]);diag=np.array([1,0,-1.])/math.sqrt(2)
+    # Solve the wall-stack setback for a direct foot-spigot/reducer connection.
+    floor_flow=unit([0,-1,-.03]);cosine=-floor_flow[1]
+    offset=reducer_props["AxisOffsetMm"]/1000
+    required_axis=(67-45.5+84.3-45.5+reducer_props["h_mm"])/1000
+    Y=2.019+cosine*(required_axis-offset*.03)
+    rough_wall=2.139;floor=.120;wall=Y-.0782
+    wall_projection=(rough_wall-wall)*1000
     Pwasher=np.array([.23,Y,.770]);Pbasin=np.array([1.03,Y,.840])
     ew,iw=elbow("Bathroom washer waste outlet",Pwasher,[0,1,0],down,
         extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":650,"AxisFromBoilerWallMm":300,
@@ -132,21 +142,32 @@ def build(project):
         extra={"AngleSelection":"modified88.28degree_geometry; selected_fitting_pending"})
     collector=pipe("Countertop waste DN40 collector socket pipe",teeP+up*(-.0105),
         np.array(fi["SocketMouth"])+down*.0453)
-    floorP=np.array([.42,2.019,.086-.03*(Y-2.019)])
+    floorP=np.array([.42,2.019,.086-.03*(Y-2.019)-offset/(-toward[1])])
     bend,fl=elbow("Countertop waste DN50 floor bend",floorP,toward,down,25.5,28.3,49,
         extra={"AngleSelection":"modified88.28degrees_for3percent_run; body_anchors172140_shared_socket56",
                "ReferenceArticle":"172140_shared_socket_variant"},dn=50)
     # Horizontal reducer50 male enters the50 bend;40 pipe enters its40 female socket.
-    tip=np.array(fl["SocketMouth"])+toward*.0444
-    reducer_mouth=tip-toward*.0615
-    floorpipe=pipe("Countertop waste DN40 floor socket run",footP+toward*.0215,reducer_mouth+toward*.0435)
-    vv,ff=rg.reducer_mesh(reducer_mouth,toward,reducer_props);obj=mesh("Countertop waste HTR112715 50_40",vv,ff)
-    reducer=product("Countertop waste HTR112715 50_40",obj,predefined="TRANSITION",article="112715",
-        properties={"NominalODMm":50,"d1Mm":50,"d2Mm":41.2,"d3Mm":59.5,"hMm":61.5,
+    tip=np.array(fl["SocketMouth"])+toward*.0455
+    reducer_mouth=rg.mouth_from_tip(tip,toward,reducer_props)
+    # The longer eccentric reducer mates directly with the foot bend; no short socket pipe.
+    floorpipe=product("Countertop waste DN40 floor socket run",None,"IfcPipeSegment","RIGIDSEGMENT",
+        properties={"Status":"superseded_by_long_eccentric_reducer_direct_connection"})
+    for rel in floorpipe.IsNestedBy:
+        for port0 in rel.RelatedObjects:
+            if port0.is_a("IfcDistributionPort"):system.disconnect_port(m,port=port0)
+    for rel in list(floorpipe.HasAssignments):
+        if rel.is_a("IfcRelAssignsToGroup") and rel.RelatingGroup.is_a("IfcSystem"):
+            system.unassign_system(m,products=[floorpipe],system=rel.RelatingGroup)
+    vv,ff=rg.reducer_mesh(reducer_mouth,toward,reducer_props);obj=mesh("Countertop waste HTR172710 eccentric50_40",vv,ff)
+    reducer=product("Countertop waste HTR172710 eccentric50_40",obj,predefined="TRANSITION",article="172710",
+        properties={"NominalODMm":50,"d1Mm":50,"d2Mm":41.1,"d3Mm":None,"hMm":104.5,
+          "AxisOffsetMm":5.1,"OffsetDirection":"DN50_down_relative_DN40",
+          "OffsetSource":"manufacturer_STEP_axes",
+          "SocketAxialLengthMm":46,"LargePlainLegMm":46,
           "Orientation":"horizontal_run_with3percent_fall","Location":"floor_build_up_before_DN50_downbend",
           "LocationRequirementStatus":"confirmed_by_user",
-          "ReducerWallAndSeal":"illustrative; undimensioned","Engagement40Mm":43.5,"Engagement50Mm":44.4,
-          "SocketMaxODMm":None,"SocketAxialLengthMm":None,"SocketProfile":"user112715_reducer",
+          "ReducerWallAndSeal":"illustrative; undimensioned","Engagement40Mm":45.5,"Engagement50Mm":45.5,
+          "SocketMaxODMm":53.9,"SocketProfile":"user172710_eccentric_reducer",
           "TopAboveRoughScreedMm":round(max(v.co.z for v in obj.data.vertices)*1000,1),
           "BottomAboveRoughScreedMm":round(min(v.co.z for v in obj.data.vertices)*1000,1)})
     end=np.array(fl["PlainTip"])
@@ -184,7 +205,7 @@ def build(project):
       (eb,bp1,ib["PlainTip"]),(bp1,eb2,np.array(bi2["SocketMouth"])+down*.0453),
       (eb2,bp2,bi2["PlainTip"]),(bp2,eb3,b3-run*.0237),(eb3,bp3,bi3["PlainTip"]),
       (bp3,tee,teeP+branch*.0597),(tee,collector,bottom),(collector,foot,np.array(fi["SocketMouth"])+down*.0453),
-      (foot,floorpipe,fi["PlainTip"]),(floorpipe,reducer,reducer_mouth+toward*.0435),
+      (foot,reducer,fi["PlainTip"]),
       (reducer,bend,tip),(bend,coupling,end)]
     counts={}
     for first,second,point in edges:
@@ -197,9 +218,13 @@ def build(project):
     data=get_psets(room)["Bathroom_CountertopWasteDesign"]
     pset.edit_pset(m,pset=m.by_id(data["id"]),properties={
         "Status":"shared_DN40_socket_assembly_proposal",
-        "WallPipeAxisBehindInsideFaceMm":78.2,"ProposedChaseDepthMm":105,
+        "WallPipeAxisBehindInsideFaceMm":round((Y-rough_wall)*1000,2),
+        "ProposedChaseDepthMm":math.ceil((Y-rough_wall)*1000+26.5),
+        "WallOutletFace":"proposed_projecting_from_wall_for_long_eccentric_reducer_fit",
+        "WallSocketProjectionFromRoughFaceMm":round(wall_projection,2),
+        "WallSocketProjectionFromProposedFinishMm":round(wall_projection-20,2),
         "ChaseStructuralApprovalStatus":"not_approved; increased_socket_envelope_requires_verification",
-        "RiserFittingReference":"HTR112715 50/40; d1_50 d2_41.2 d3_59.5 h61.5",
+        "RiserFittingReference":"HTsafeR172710 eccentric50/40 h104.5 offset5.1_down",
         "ReducerPlacement":"horizontal_floor_run_before_DN50_downbend",
         "ReducerPlacementStatus":"confirmed_by_user",
         "ProposedRiserCutAboveRoughScreedMm":None,
@@ -228,9 +253,8 @@ def build(project):
       ("Basin link to wye",40,teeP+branch*.0597,branchmouth,-branch,47.3,None),
       ("Wye to collector",24,bottom,teeP+up*(-.0105),down,47.3,44),
       ("Collector to foot bend",45,np.array(fi["SocketMouth"])+down*.0453,fi["SocketMouth"],down,47.3,None),
-      ("Foot bend to floor pipe",47,fi["PlainTip"],footP+toward*.0215,toward,47.3,46),
-      ("Floor pipe to reducer",40,reducer_mouth+toward*.0435,reducer_mouth,toward,45.51,None),
-      ("Reducer to50 bend",45,tip,fl["SocketMouth"],toward,48.16,44.895),
+      ("Foot bend to eccentric40 socket",None,fi["PlainTip"],reducer_mouth,toward,46,46),
+      ("Reducer to50 bend",44.4,tip,fl["SocketMouth"],toward,48.16,46),
       ("Floor50 bend to socket",40,end,socket_mouth,down,48.16,49)])
     # Receiving parts are placed deeper; axes of the two wall outlets remain unchanged.
     # Retained old riser reference remains a survey; proposed cut is separately recorded.
@@ -241,19 +265,18 @@ def build(project):
         assert ifcopenshell.geom.create_shape(settings,e).geometry.verts
     m.write(str(project/"models/house.ifc"))
     (project/"exports/countertop_socket_waste.md").write_text(
-      "# Basin/washer floor connection — revised sealing limit\n\n"
-      "Washer650 and basin720 mm AFF axes retained. Shared DN40 socket53/55/1.8. "
-      "Reducer112715 is now horizontal with the3percent floor fall, BEFORE theDN50 downbend. "
-      "The downbend usesDN50 shared socket63/56/1.8 and body anchors from172140, "
-      "with its angle modified for the3percent run.\n\n"
-      "A singleDN50 female floor socket replaces the previous double socket. "
-      f"The full sealing collar lower bound is {collar_low*1000:.1f} mm above rough screed. "
-      "Only its lower smooth barrel/expansion enters below Z0. Actual seal seat is undimensioned; "
-      "the entire enlarged collar is conservatively kept above Z0. "
-      "Engagement depths are measured in exports/socket_engagement_countertop.csv and saved in IFC. Existing riser head/socket condition is unknown: the illustrated head must be verified or provided; "
-      "no existing underfloor joint is asserted. Former riser cut estimate withdrawn.\n\n"
-      "No wall orXPS cuts performed.105 mm wall chase remains unapproved; "
-      "combined capacity, actual nozzle/pipe engagement and fitting tolerances remain unresolved.\n",
+      "# Basin/washer — default eccentric172710\n\n"
+      "Previous concentric112715 is retained as an IFC library type but is no longer the active default. "
+      "Eccentric172710:104.5 mm overall,40 socket46 mm,50 plain leg46 mm, "
+      "socket collar53.9 mm, approximate combined lateral envelope59 mm. "
+      "Axis offset5.1 mm is extracted from manufacturerSTEP cylinders. DN50 is rolled downward.\n\n"
+      f"Wall stack axis now {(Y-rough_wall)*1000:.2f} mm behind roughB; outlet sockets project "
+      f"{wall_projection-20:.2f} mm beyond the proposed20 mm wall finish. This is a fit proposal, not a survey. "
+      "ConfirmedX/height axes retained. The short floor socket pipe is retired; "
+      "foot bend enters the eccentric40 socket directly by45.5 mm, and its50 spigot enters the50 bend by45.5 mm.\n\n"
+      f"Single floor socket full collar remains {collar_low*1000:.1f} mm above rough screed. "
+      "Existing riser head condition, wall chase structural approval and actual nozzle/seal fit remain pending. "
+      "No wall/XPS cuts made. All measured joints are in socket_engagement_countertop.csv.\n",
       encoding="utf-8")
     bpy.context.window.scene=bpy.data.scenes["Bathroom - rough survey"]
     for area in bpy.context.screen.areas:

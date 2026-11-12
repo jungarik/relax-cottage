@@ -10,6 +10,9 @@ from ifcopenshell.util.element import get_psets
 def record(model,project,network,rows):
     group=next((o for o in model.by_type("IfcGroup") if o.Name=="Socket engagement audit - "+network),None)
     if group is None:group=root.create_entity(model,ifc_class="IfcGroup",name="Socket engagement audit - "+network)
+    active={row[0] for row in rows}
+    for name,data in get_psets(group).items():
+        if name not in active:pset.remove_pset(model,product=group,pset=model.by_id(data["id"]))
     result=[]
     for label,before,tip,mouth,direction,stop,leg in rows:
         tip=np.array(tip,float);mouth=np.array(mouth,float);u=np.array(direction,float);u/=np.linalg.norm(u)
@@ -28,10 +31,10 @@ def record(model,project,network,rows):
              "GapStatus":"schematic_thermal_or_assembly_allowance; verify_actual_products"}
         data=get_psets(group).get(label)
         p=model.by_id(data["id"]) if data else pset.add_pset(model,product=group,name=label)
-        pset.edit_pset(model,pset=p,properties=row)
+        pset.edit_pset(model,pset=p,properties=dict(row))
         result.append(row)
     out=Path(project)/"exports"
     with (out/("socket_engagement_"+network+".csv")).open("w",encoding="utf-8-sig",newline="") as f:
-        writer=csv.DictWriter(f,fieldnames=list(result[0]));writer.writeheader();writer.writerows(result)
+        writer=csv.DictWriter(f,fieldnames=list(dict.fromkeys(k for r in result for k in r)));writer.writeheader();writer.writerows(result)
     (out/("socket_engagement_"+network+".json")).write_text(json.dumps(result,indent=2),encoding="utf-8")
     return result

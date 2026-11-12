@@ -1,5 +1,6 @@
 {
   "units": "mm",
+  "default_50_40": "172710",
   "rows": [
     {
       "article": "112715",
@@ -14,7 +15,10 @@
       "EndConfiguration": "small_female_socket_large_male_spigot",
       "InsertionDepthStatus": "unset",
       "WallThicknessStatus": "unset",
-      "d2Interpretation": "socket_bore_in_preview_verify_section"
+      "d2Interpretation": "socket_bore_in_preview_verify_section",
+      "ReducerKind": "concentric",
+      "DefaultForDN50_40": false,
+      "DefaultRoll": "not_default"
     },
     {
       "article": "115705",
@@ -29,7 +33,36 @@
       "EndConfiguration": "small_female_socket_large_male_spigot",
       "InsertionDepthStatus": "unset",
       "WallThicknessStatus": "unset",
-      "d2Interpretation": "socket_bore_in_preview_verify_section"
+      "d2Interpretation": "socket_bore_in_preview_verify_section",
+      "ReducerKind": "concentric",
+      "DefaultForDN50_40": false,
+      "DefaultRoll": "not_default"
+    },
+    {
+      "article": "172710",
+      "dn_large": 50,
+      "dn_small": 40,
+      "d1_mm": 50,
+      "d2_mm": 41.1,
+      "h_mm": 104.5,
+      "ReducerKind": "eccentric",
+      "SocketAxialLengthMm": 46,
+      "LargePlainLegMm": 46,
+      "SocketCollarODMm": 53.9,
+      "SocketCollarUpperToleranceMm": 2,
+      "LateralOverallEnvelopeApproxMm": 59,
+      "LargeFlangeODMm": 54,
+      "AxisOffsetMm": 5.1,
+      "OffsetSource": "manufacturer172710.stp cylinders35/43 axisX0/5.1 mm",
+      "Source": "user_eccentric_172710.jpg",
+      "NominalODStatus": "drawing50mm; CAD50.2mm tolerance variant",
+      "Units": "mm",
+      "EndConfiguration": "small_female_socket_large_male_spigot",
+      "InsertionDepthStatus": "unset",
+      "WallThicknessStatus": "unset",
+      "d2Interpretation": "socket_bore_from_CAD",
+      "DefaultForDN50_40": true,
+      "DefaultRoll": "DN50_axis_below_DN40_when_horizontal"
     }
   ],
   "source_of_truth": "models/house.ifc"

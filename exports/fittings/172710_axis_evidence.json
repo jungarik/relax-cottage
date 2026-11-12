@@ -1,0 +1,34 @@
+{
+  "small_axis": {
+    "surface_entity": 35,
+    "point_mm": [
+      -5.18454938649068e-17,
+      0.254717832928182,
+      0.0
+    ],
+    "direction": [
+      2.03540887847945e-16,
+      -1.0,
+      0.0
+    ]
+  },
+  "large_axis": {
+    "surface_entity": 43,
+    "point_mm": [
+      5.10000000000002,
+      -31.1204283310244,
+      0.0
+    ],
+    "direction": [
+      2.11639776314527e-16,
+      -1.0,
+      0.0
+    ]
+  },
+  "axis_offset_mm": 5.1,
+  "height_mm": 104.5,
+  "source": "manufacturer172710.stp",
+  "offset_status": "extracted_from_cylinder_axes_not_estimated_from_pixels",
+  "drawing_source": "user_eccentric_172710.jpg",
+  "body_outer_diameter": "50 nominal; CAD50.2 variant"
+}
