@@ -124,6 +124,7 @@ def build(project):
         "PreviewFirstCentreYMm":round(centres[0]*1000,1),
         "ExactDoorOffsetMm":None,
         "ThermostatSensorModeStatus":"inside_bathroom; selected_controller_and_sensor_mode_pending"})
+    add_chase_marks(m,room,col,wall,centres,z,finished,line,text,orange,ink,grey)
     assert all(original_id in {o.GlobalId for o in m.by_type("IfcProduct")} for original_id in original)
     log=ifcopenshell.validate.json_logger();ifcopenshell.validate.validate(m,log);assert not log.statements,log.statements[:3]
     m.write(str(project/"models/house.ifc"))
@@ -134,18 +135,79 @@ def build(project):
       f"XPS edgeY={edge*1000:.1f}mm; first circle edgeY={start*1000:.1f}; "
       f"illustrative centresY={', '.join(f'{v*1000:.1f}' for v in centres)}mm.\n\n"
       "68mm circles and71mm pitch are illustrative, not selected product dimensions. "
-      "No wall or insulation holes cut. IFC contains3junction-box identities with explicitly provisional "
-      "centres and no invented final body/depth. The small wall reference face is only a cutaway display aid.\n",
+      "Only the Blender cutaway aid has illustrative recesses: boxes68x50mm, chases20x20mm. Source walls and insulation remain unchanged. IFC contains3junction-box identities with explicitly provisional "
+      "centres and no invented final body/depth. Upper340mm tails are local continuation marks, not complete supply routes; lower thermostat chase is a proposed sensor-conduit path to floor, sensor position unknown.\n",
       encoding="utf-8")
     # Face the wall from the bathroom in schematic solid view.
     for area in bpy.context.screen.areas:
         if area.type=="VIEW_3D":
             area.spaces.active.shading.type="SOLID";area.spaces.active.shading.color_type="MATERIAL"
             area.spaces.active.shading.show_xray=False
-            r=area.spaces.active.region_3d;r.view_location=Vector((wall,.18,.80))
+            r=area.spaces.active.region_3d;r.view_location=Vector((wall,.20,.85))
             r.view_distance=1.5;r.view_rotation=Vector((-1,0,.03)).to_track_quat('Z','Y');r.view_perspective='ORTHO'
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
     return {"gap_mm":50,"height_aff_mm":900,"preview_centres_y_mm":[round(v*1000,1) for v in centres],
             "validation_errors":len(log.statements)}
+
+
+def add_chase_marks(m,room,col,wall,centres,z,finished,line,text,orange,ink,grey):
+    """Illustrative local chase envelopes, not approved structural recesses."""
+    width=.020; depth=.020; box_depth=.050; top=z+.34
+    # Replace only the cutaway aid by a shallow patch with three recess previews.
+    old=bpy.data.objects.get("WallD local marking reference - cutaway aid")
+    if old:bpy.data.objects.remove(old,do_unlink=True)
+    def cube(name,location,size,mat):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=location)
+        o=bpy.context.object;o.name=name;o.dimensions=size
+        bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
+        for c in list(o.users_collection):c.objects.unlink(o)
+        col.objects.link(o);o.data.materials.append(mat);o.show_in_front=False
+        o["Status"]="ILLUSTRATIVE cutaway aid; not structural wall or approved cut"
+        return o
+    patch=cube("WallD local marking reference - cutaway aid",(wall+.03,.223,(finished+top+.08)/2),
+               (.060,.354,top+.08-finished),grey)
+    patch.hide_render=True
+    def subtract(cutter):
+        mod=patch.modifiers.new("Schematic recess","BOOLEAN");mod.operation="DIFFERENCE";mod.object=cutter
+        bpy.context.view_layer.objects.active=patch
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+        bpy.data.objects.remove(cutter,do_unlink=True)
+    for i,y in enumerate(centres,1):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64,radius=.034,depth=box_depth+.002,
+            location=(wall+box_depth/2-.001,y,z),rotation=(0,math.pi/2,0))
+        cutter=bpy.context.object;subtract(cutter)
+        # Surface outlines denote groove width; recess visible in cutaway patch.
+        low=z+.030
+        cutter=cube("Temporary chase cutter",(wall+depth/2-.001,y,(low+top)/2),
+                    (depth+.002,width,top-low),grey);subtract(cutter)
+        for yy in (y-width/2,y+width/2):
+            line("Cable chase "+str(i)+" edge",[(wall-.002,yy,low),(wall-.002,yy,top)],orange,.0008)
+        line("Cable chase "+str(i)+" continuation",[(wall-.002,y-.014,top-.01),(wall-.002,y,top+.012),(wall-.002,y+.014,top-.01)],orange,.0008)
+    # Separate sensor conduit: endpoint at floor is schematic, sensor position remains unknown.
+    y=centres[2];end=z-.030
+    cutter=cube("Temporary sensor chase cutter",(wall+depth/2-.001,y,(finished+end)/2),
+                (depth+.002,width,end-finished),grey);subtract(cutter)
+    for yy in (y-width/2,y+width/2):
+        line("Floor sensor chase edge",[(wall-.002,yy,finished),(wall-.002,yy,end)],orange,.0008)
+    text("Chase size note","ШТРОБИ 20×20* / ПРОДОВЖЕННЯ ↑",.22,top+.035,.009)
+    text("Box depth note","ПІДРОЗЕТНИКИ Ø68 × 50* мм",.22,z-.10,.010)
+    text("Sensor chase note","ДАТЧИК ПІДЛОГИ ↓",.23,finished+.06,.009)
+    text("Provisional chase warning","* ПОПЕРЕДНЬО · НЕ РОЗМІРИ ДЛЯ МОНТАЖУ",.22,finished-.035,.007)
+    data=get_psets(room).get("EntranceControlChaseProposal")
+    group=m.by_id(data["id"]) if data else pset.add_pset(m,product=room,name="EntranceControlChaseProposal")
+    pset.edit_pset(m,pset=group,properties={
+      "Status":"schematic_local_marks_only; not_approved_cutting_dimensions",
+      "PreviewChaseWidthMm":20,"PreviewChaseDepthMm":20,"PreviewBackboxDepthMm":50,
+      "PreviewBackboxDiameterMm":68,"PreviewUpperTailLengthMm":340,
+      "UpperRouteStatus":"local_continuation_arrows; power_source_and_full_route_unknown",
+      "LowerRoutePurpose":"floor_thermostat_sensor_conduit; sensor_position_unknown",
+      "FinalChaseWidthMm":None,"FinalChaseDepthMm":None,
+      "StructuralRecessStatus":"not_cut_into_source_IFC_wall; approval_and_wall_structure_pending"})
+    for e in m.by_type("IfcJunctionBox"):
+        if (e.Name or "").startswith("Bathroom entrance backbox "):
+            data=get_psets(e).get("EntranceControlMark")
+            if data:pset.edit_pset(m,pset=m.by_id(data["id"]),properties={
+              "GeometryStatus":"Blender_schematic_recess_preview; IFC_final_body_unset",
+              "PreviewBackboxDepthMm":50})
