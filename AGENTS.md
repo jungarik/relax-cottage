@@ -128,3 +128,9 @@ Preserve existing user files. Validate measurements before generating geometry.
 - Read preferred50/40 article from IFC group Drainage component defaults / DefaultReducerSelection; scripts/reducer_geometry.py implements this library preference.
 - Current shower fit proposal moves the drain15mm towardB: axis60mm from roughB, channel rear5mm from proposed finishedB, flange underlap15mm into the20mm wall finish. This is a proposed placement/waterproofing detail, not a confirmed mounting dimension. Preserve the perpendicular outlet,940mm flange length and original product GlobalIds.
 - Current basin/washer fit uses the longer eccentric directly on the wall-foot bend; the old short floor socket pipe is retired. ConfirmedX and outlet heights remain unchanged. Verify the proposed14mm finished-wall projection before installation.
+
+## PEX water supply sizing requirements
+- User confirmed16mm outer diameter for terminal PEX supplies to the shower, washbasin, kitchen sink and washing machine.
+- Main PEX trunk:25mm outer diameter is preferred;20mm remains an alternative. Keep the final selected trunk diameter unset until hydraulic verification using route lengths, available dynamic pressure and simultaneous demand. Do not record25mm as a final approved selection.
+- These are outer pipe diameters, not thread sizes. Manufacturer, PEX subtype and wall thickness are not selected. Existing16x2.2 candidate preview geometry remains illustrative as to wall thickness and fittings.
+- Record in IFC group Water supply sizing requirements / WaterSupply_PEXDiameterRequirements. scripts/update_water_supply_requirements.py is the current requirement migration; models/house.ifc remains authoritative. Do not invent trunk routes or service-point coordinates from the diameter preference.
