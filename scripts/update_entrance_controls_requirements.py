@@ -24,9 +24,9 @@ def update(project):
         "RequiredWallFace":"bathroom_inside_face","ExactDoorOffsetMm":None,
         "BackboxDiameterMm":None,"BackboxDepthMm":None,"BackboxPitchMm":None,
         "DeviceSeriesStatus":"unselected",
-        "MountingStatus":"previous900mm_height_retained; wallD_inside_face_confirmed; exact_offset_and_devices_pending",
-        "PreviewWallStatus":"wall_and_inside_face_confirmed; existing_preview_offsets_illustrative",
-        "ThermostatSensorModeStatus":"pending; outside_bathroom_requires_appropriate_remote_sensor",
+        "MountingStatus":props.get("MountingStatus", "wallD_inside_face_confirmed; devices_pending"),
+        "PreviewWallStatus":props.get("PreviewWallStatus", "wall_and_inside_face_confirmed"),
+        "ThermostatSensorModeStatus":props.get("ThermostatSensorModeStatus", "inside_bathroom; selected_sensor_mode_pending"),
         "ElectricalDesignStatus":"normative_positioning_basis_only; circuit_and_structural_recess_design_pending"})
     data=get_psets(room).get("Bathroom_EntranceControlsNormativeBasis")
     group=model.by_id(data["id"]) if data else pset.add_pset(model,product=room,name="Bathroom_EntranceControlsNormativeBasis")
@@ -61,7 +61,7 @@ def update(project):
       "# Три підрозетники біля входу — нормативна основа\n\n"
       "Дата перевірки:12.11.2026. Припущення щодо юрисдикції:Україна. "
       "Запит:3 підрозетники для світла, вентилятора й терморегулятора; стінаD санвузла, спільна з кухнеюC. "
-      "Уточнено:внутрішня грань санвузла на спільній з кухнею стіні. Точних координат і геометрії не створено.\n\n"
+      "Уточнено:внутрішня грань санвузла на спільній з кухнею стіні. Поточні схематичні позначки описані в entrance_control_marks.md; остаточні розміри виробів не обрані.\n\n"
       f"[Чинна картка ДБН В.2.5-23:2025]({REG23}), [офіційний текст]({DBN23}). "
       "П.7.72 рекомендує вимикач світла з боку ручки, висота0,8–1,7м. "
       "П.14.12 радить переносити керування з несприятливого середовища до суміжного кращого. "
