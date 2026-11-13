@@ -1,10 +1,7 @@
 # Kitchen design
 
-## Bathroom wall A storage footprint study
-- User requests 400 mm deep tall storage from the 46 mm wall A step to the boiler-room shared wall. Requirements and a labeled study envelope are recorded in IFC; generator: scripts/bathroom_wall_a_storage.py.
-- Survey-derived rear run is 2608 mm; the boiler-side wall taper makes the front envelope 2621.1 mm. User confirmed nominal 600 mm door divisions and two 1000 mm tiers, total 2000 mm above finished floor. Four 600 mm divisions start at the step; the derived 221.1 mm residual is at the boiler wall. Final fillers, cut sizes, plinth, rear gap and finishes remain unset. The 2 mm front seams and 20 mm front thickness are display assumptions within the 400 mm envelope.
-- Rough-wall study occupies 1.046 m2, leaves 1119 mm to the countertop and 1088.4 mm to the current Duravit bowl envelope. It ends 176 mm before the rough boiler-door jamb along the side wall. These are closed-front geometric gaps, without cabinet/door opening checks or extra rear/finish allowances.
-- Spare DN50 outlet near wall A falls under this footprint; preserve service access and coordinate a plinth/service compartment before cabinet detailing. See exports/wall_a_storage_study.json.
+## Bathroom wall A storage deferred
+- User withdrew the wall A tall-storage study. Storage geometry and requirements were removed from the current IFC and Blender scene; no wall A storage is currently selected. Prior concept remains in Git history only.
 
 ## Shared shower supply chases
 - User requested each hot/cold pair to converge into one chase. The regular-shower chase stays on the shower face but shifts toward wallA beyond the hygiene hot pipe. Both mixer outlet positions, heights and hot-right viewing conventions remain unchanged.
