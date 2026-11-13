@@ -1,0 +1,11 @@
+{
+  "schema_validation_errors": 0,
+  "active_components": 16,
+  "active_diameter_before_transition_mm": 32,
+  "all_original_product_and_port_ids_retained": true,
+  "shower_products_unchanged": 41,
+  "audited_joints": 15,
+  "wall_axis_behind_rough_B_mm": 24.32,
+  "floor_seal_collar_above_rough_screed_mm": 33.1,
+  "hydraulic_and_appliance_compatibility": "pending; geometry_not_installation_approval"
+}

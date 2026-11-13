@@ -1,16 +1,16 @@
 ﻿Joint,PreviousNominalMm,EngagementMm,ModeledCylinderStopMm,GapToModeledCylinderMm,AvailablePlainLegMm,AxisMismatchMm,Basis,GapStatus
-Washer outlet to45,26,45.5,47.3,1.8,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Washer45 to pipe,34,43.5,47.3,3.8,44,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Washer pipe to45,45,45.3,47.3,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Washer45 to wye,29,43.5,47.3,3.8,44,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Basin outlet to pipe,22,45.5,47.3,1.8,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Basin vertical pipe to bend,45,45.3,47.3,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Basin bend to common pipe,47,45.5,47.3,1.8,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Basin common pipe to bend,45,45.3,47.3,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Basin bend to wye link,34,43.5,47.3,3.8,44,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Basin link to wye,40,45.3,47.3,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Wye to collector,24,43.5,47.3,3.8,44,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Collector to foot bend,45,45.3,47.3,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Foot bend to eccentric40 socket,,45.5,46,0.5,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Washer outlet to45,26,33.9,34.4,0.5,45,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Washer45 to pipe,34,33.9,34.4,0.5,42,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Washer pipe to45,45,32.4,34.4,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Washer45 to wye,29,33.9,34.4,0.5,42,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Basin outlet to pipe,22,33.9,34.4,0.5,45,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Basin vertical pipe to bend,45,32.4,34.4,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Basin bend to common pipe,47,33.9,34.4,0.5,45,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Basin common pipe to bend,45,32.4,34.4,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Basin bend to wye link,34,33.9,34.4,0.5,42,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Basin link to wye,40,32.4,34.4,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Wye to collector,24,33.9,34.4,0.5,46.0,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Collector to foot bend,45,32.4,34.4,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Foot bend to eccentric32 socket,,33.9,39.5,5.6,45,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Reducer to50 bend,44.4,45.5,48.16,2.66,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Floor50 bend to socket,40,47.7,48.16,0.46,49,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products

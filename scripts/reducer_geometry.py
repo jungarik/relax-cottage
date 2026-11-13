@@ -17,7 +17,14 @@ ROWS=[
   "SocketCollarODMm":53.9,"SocketCollarUpperToleranceMm":2,
   "LateralOverallEnvelopeApproxMm":59,"LargeFlangeODMm":54,
   "AxisOffsetMm":5.1,"OffsetSource":"manufacturer172710.stp cylinders35/43 axisX0/5.1 mm",
-  "Source":"user_eccentric_172710.jpg","NominalODStatus":"drawing50mm; CAD50.2mm tolerance variant"}]
+  "Source":"user_eccentric_172710.jpg","NominalODStatus":"drawing50mm; CAD50.2mm tolerance variant"},
+ {"article":"172720","dn_large":50,"dn_small":32,"d1_mm":50,"d2_mm":33.0,"d3_mm":None,"h_mm":75.2,
+  "ReducerKind":"eccentric","SocketAxialLengthMm":39.5,"LargePlainLegMm":46,
+  "SocketCollarODMm":42,"SocketCollarUpperToleranceMm":2,
+  "LateralOverallEnvelopeApproxMm":55.3,"AxisOffsetMm":7.2,
+  "OffsetSource":"manufacturer172720z.stp cylinder axes X=-7.2 and0",
+  "Source":"manufacturer172720z.pdf_and_STEP","GeometrySource":"exports/fittings/172720_mesh.json",
+  "NominalODStatus":"drawing50mm; nativeCAD50.2 variant"}]
 SOURCE="user_reducer_50_40_110_90.webp"
 def preferred_article(model):
     group=next((g for g in model.by_type("IfcGroup") if g.Name=="Drainage component defaults"),None)
@@ -37,7 +44,7 @@ def import_types(model,project):
             pset.edit_pset(model,pset=group,properties={**row,"Units":"mm","Source":row.get("Source",SOURCE),
                 "EndConfiguration":"small_female_socket_large_male_spigot",
                 "InsertionDepthStatus":"unset","WallThicknessStatus":"unset",
-                "d2Interpretation":"socket_bore_from_CAD" if row["article"]=="172710" else "socket_bore_in_preview_verify_section"})
+                "d2Interpretation":"socket_bore_from_CAD" if row["article"] in ("172710","172720") else "socket_bore_in_preview_verify_section"})
         data=get_psets(obj)["UserReducerTable"]
         pset.edit_pset(model,pset=model.by_id(data["id"]),properties={
             "ReducerKind":row["ReducerKind"],
@@ -71,6 +78,12 @@ def reducer_mesh(mouth,direction,properties,segments=64):
     a=np.array(mouth,float);u=np.array(direction,float);u/=np.linalg.norm(u)
     h=properties["h_mm"]/1000;r=properties["d1_mm"]/2000
     bore=properties["d2_mm"]/2000
+    if properties['article']=='172720':
+        data=json.loads((Path(__file__).resolve().parent.parent/'exports/fittings/172720_mesh.json').read_text())
+        v=axis_shift(u,properties);v/=np.linalg.norm(v)
+        w=np.cross(u,v)
+        vertices=[tuple(a+u*(75.2-p[1])/1000+v*(p[0]+7.2)/1000+w*p[2]/1000) for p in data['vertices']]
+        return vertices,data['faces']
     if properties.get("ReducerKind")=="eccentric":
         shift=axis_shift(u,properties)
         # Axial anchors:40 socket46; eccentric transition12.5;50 plain leg46.

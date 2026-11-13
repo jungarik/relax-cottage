@@ -63,6 +63,32 @@
       "d2Interpretation": "socket_bore_from_CAD",
       "DefaultForDN50_40": true,
       "DefaultRoll": "DN50_axis_below_DN40_when_horizontal"
+    },
+    {
+      "article": "172720",
+      "dn_large": 50,
+      "dn_small": 32,
+      "d1_mm": 50,
+      "d2_mm": 33.0,
+      "h_mm": 75.2,
+      "ReducerKind": "eccentric",
+      "SocketAxialLengthMm": 39.5,
+      "LargePlainLegMm": 46,
+      "SocketCollarODMm": 42,
+      "SocketCollarUpperToleranceMm": 2,
+      "LateralOverallEnvelopeApproxMm": 55.3,
+      "AxisOffsetMm": 7.2,
+      "OffsetSource": "manufacturer172720z.stp cylinder axes X=-7.2 and0",
+      "Source": "manufacturer172720z.pdf_and_STEP",
+      "GeometrySource": "exports/fittings/172720_mesh.json",
+      "NominalODStatus": "drawing50mm; nativeCAD50.2 variant",
+      "Units": "mm",
+      "EndConfiguration": "small_female_socket_large_male_spigot",
+      "InsertionDepthStatus": "unset",
+      "WallThicknessStatus": "unset",
+      "d2Interpretation": "socket_bore_from_CAD",
+      "DefaultForDN50_40": false,
+      "DefaultRoll": "not_default"
     }
   ],
   "source_of_truth": "models/house.ifc"

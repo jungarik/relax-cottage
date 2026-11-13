@@ -2,10 +2,10 @@
   {
     "Joint": "Washer outlet to45",
     "PreviousNominalMm": 26,
-    "EngagementMm": 45.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 1.8,
-    "AvailablePlainLegMm": 46,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 34.4,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 45,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -13,10 +13,10 @@
   {
     "Joint": "Washer45 to pipe",
     "PreviousNominalMm": 34,
-    "EngagementMm": 43.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 3.8,
-    "AvailablePlainLegMm": 44,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 34.4,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 42,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -24,8 +24,8 @@
   {
     "Joint": "Washer pipe to45",
     "PreviousNominalMm": 45,
-    "EngagementMm": 45.3,
-    "ModeledCylinderStopMm": 47.3,
+    "EngagementMm": 32.4,
+    "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 2.0,
     "AvailablePlainLegMm": null,
     "AxisMismatchMm": 0.0,
@@ -35,10 +35,10 @@
   {
     "Joint": "Washer45 to wye",
     "PreviousNominalMm": 29,
-    "EngagementMm": 43.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 3.8,
-    "AvailablePlainLegMm": 44,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 34.4,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 42,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -46,10 +46,10 @@
   {
     "Joint": "Basin outlet to pipe",
     "PreviousNominalMm": 22,
-    "EngagementMm": 45.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 1.8,
-    "AvailablePlainLegMm": 46,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 34.4,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 45,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -57,8 +57,8 @@
   {
     "Joint": "Basin vertical pipe to bend",
     "PreviousNominalMm": 45,
-    "EngagementMm": 45.3,
-    "ModeledCylinderStopMm": 47.3,
+    "EngagementMm": 32.4,
+    "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 2.0,
     "AvailablePlainLegMm": null,
     "AxisMismatchMm": 0.0,
@@ -68,10 +68,10 @@
   {
     "Joint": "Basin bend to common pipe",
     "PreviousNominalMm": 47,
-    "EngagementMm": 45.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 1.8,
-    "AvailablePlainLegMm": 46,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 34.4,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 45,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -79,8 +79,8 @@
   {
     "Joint": "Basin common pipe to bend",
     "PreviousNominalMm": 45,
-    "EngagementMm": 45.3,
-    "ModeledCylinderStopMm": 47.3,
+    "EngagementMm": 32.4,
+    "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 2.0,
     "AvailablePlainLegMm": null,
     "AxisMismatchMm": 0.0,
@@ -90,10 +90,10 @@
   {
     "Joint": "Basin bend to wye link",
     "PreviousNominalMm": 34,
-    "EngagementMm": 43.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 3.8,
-    "AvailablePlainLegMm": 44,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 34.4,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 42,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -101,8 +101,8 @@
   {
     "Joint": "Basin link to wye",
     "PreviousNominalMm": 40,
-    "EngagementMm": 45.3,
-    "ModeledCylinderStopMm": 47.3,
+    "EngagementMm": 32.4,
+    "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 2.0,
     "AvailablePlainLegMm": null,
     "AxisMismatchMm": 0.0,
@@ -112,10 +112,10 @@
   {
     "Joint": "Wye to collector",
     "PreviousNominalMm": 24,
-    "EngagementMm": 43.5,
-    "ModeledCylinderStopMm": 47.3,
-    "GapToModeledCylinderMm": 3.8,
-    "AvailablePlainLegMm": 44,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 34.4,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 46.0,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -123,8 +123,8 @@
   {
     "Joint": "Collector to foot bend",
     "PreviousNominalMm": 45,
-    "EngagementMm": 45.3,
-    "ModeledCylinderStopMm": 47.3,
+    "EngagementMm": 32.4,
+    "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 2.0,
     "AvailablePlainLegMm": null,
     "AxisMismatchMm": 0.0,
@@ -132,12 +132,12 @@
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
-    "Joint": "Foot bend to eccentric40 socket",
+    "Joint": "Foot bend to eccentric32 socket",
     "PreviousNominalMm": null,
-    "EngagementMm": 45.5,
-    "ModeledCylinderStopMm": 46,
-    "GapToModeledCylinderMm": 0.5,
-    "AvailablePlainLegMm": 46,
+    "EngagementMm": 33.9,
+    "ModeledCylinderStopMm": 39.5,
+    "GapToModeledCylinderMm": 5.6,
+    "AvailablePlainLegMm": 45,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
