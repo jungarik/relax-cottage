@@ -6,17 +6,17 @@ from ifcopenshell.api import root, geometry, pset
 from ifcopenshell.util.element import get_psets
 
 
-def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context):
-    collection=bpy.data.collections.get('Hygiene supply recess cutters - proposed')
+def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context, prefix='Hygiene', inward=1):
+    collection=bpy.data.collections.get(prefix+' supply recess cutters - proposed')
     if collection is None:
-        collection=bpy.data.collections.new('Hygiene supply recess cutters - proposed')
+        collection=bpy.data.collections.new(prefix+' supply recess cutters - proposed')
         scene.collection.children.link(collection)
     # Retain uncut base meshes. Replace only our modifiers and cutters on refresh.
     targets=[scene.objects['Rough shower partition']]
     targets += [o for o in scene.objects if o.name.startswith('AAC P')]
     for obj in targets:
         for mod in list(obj.modifiers):
-            if mod.name.startswith('Hygiene recess ·'):
+            if mod.name.startswith(prefix+' recess ·'):
                 obj.modifiers.remove(mod)
     for obj in list(collection.objects):
         bpy.data.objects.remove(obj,do_unlink=True)
@@ -26,11 +26,11 @@ def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context)
         for kind,width,depth,za,zb in (
             ('pipe chase',.035,.025,bottom_z,top_z-.040),
             ('outlet pocket',.060,.030,top_z-.060,top_z+.020)):
-            xa,xb=x-.002,x+depth
+            xa,xb=(x-.002,x+depth) if inward==1 else (x-depth,x+.002)
             ya,yb=yy-width/2,yy+width/2
             vertices=[(xa,ya,za),(xb,ya,za),(xb,yb,za),(xa,yb,za),
                       (xa,ya,zb),(xb,ya,zb),(xb,yb,zb),(xa,yb,zb)]
-            name='Hygiene '+service+' '+kind+' - proposed recess'
+            name=prefix+' '+service+' '+kind+' - proposed recess'
             opening=next((o for o in model.by_type('IfcOpeningElement') if o.Name==name),None)
             if opening is None:
                 opening=root.create_entity(model,ifc_class='IfcOpeningElement',name=name)
@@ -45,8 +45,8 @@ def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context)
             rep=geometry.add_mesh_representation(model,context=context,vertices=[coords],faces=[faces])
             geometry.assign_representation(model,product=opening,representation=rep)
             geometry.edit_object_placement(model,product=opening,matrix=np.eye(4),is_si=True)
-            old=get_psets(opening).get('HygieneRecessProposal')
-            props=model.by_id(old['id']) if old else pset.add_pset(model,product=opening,name='HygieneRecessProposal')
+            old=get_psets(opening).get(prefix+'RecessProposal')
+            props=model.by_id(old['id']) if old else pset.add_pset(model,product=opening,name=prefix+'RecessProposal')
             pset.edit_pset(model,pset=props,properties={
                 'Service':service,'Kind':kind,'WidthMm':round(width*1000),
                 'DepthFromRoughFaceMm':round(depth*1000),
@@ -64,7 +64,7 @@ def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context)
                 bb=[obj.matrix_world@Vector(v) for v in obj.bound_box]
                 if all(max(v[i] for v in bb)>min(v[i] for v in map(Vector,vertices))+1e-7 and
                        min(v[i] for v in bb)<max(v[i] for v in map(Vector,vertices))-1e-7 for i in range(3)):
-                    mod=obj.modifiers.new('Hygiene recess · '+service+' '+kind,'BOOLEAN')
+                    mod=obj.modifiers.new(prefix+' recess · '+service+' '+kind,'BOOLEAN')
                     mod.operation='DIFFERENCE';mod.solver='EXACT';mod.object=cutter
                     affected.append(obj.name)
             reports.append({'service':service,'kind':kind,'width_mm':round(width*1000),
@@ -74,7 +74,7 @@ def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context)
     depsgraph=bpy.context.evaluated_depsgraph_get()
     # IFC parent wall carries its four recesses; export cut geometry for decomposed blocks too.
     for obj in targets[1:]:
-        if not any(m.name.startswith('Hygiene recess ·') for m in obj.modifiers):
+        if not any(m.name.startswith(prefix+' recess ·') for m in obj.modifiers):
             continue
         item=model.by_guid(obj['IFC GlobalId'])
         evaluated=obj.evaluated_get(depsgraph); mesh=evaluated.to_mesh()

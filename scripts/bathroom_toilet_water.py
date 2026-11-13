@@ -190,6 +190,9 @@ def build(project):
     assert min(p[2] for p in points)-.008 > ff
     assert min(p[0] for p in points) > x+.008
     assert len(points)==2 and points[0][1:]==points[1][1:]
+    if get_psets(room).get('ToiletWaterChaseProposal'):
+        from toilet_water_chase_geometry import build as build_chase
+        build_chase(model,scene)
     assert original_ids <= {o.GlobalId for o in model.by_type('IfcProduct')}
     log=ifcopenshell.validate.json_logger(); ifcopenshell.validate.validate(model,log)
     assert not log.statements,log.statements[:3]

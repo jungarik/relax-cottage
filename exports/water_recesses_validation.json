@@ -1,0 +1,36 @@
+{
+  "validation_errors": 0,
+  "toilet_recesses": [
+    {
+      "name": "Toilet cold horizontal pipe chase",
+      "depth_mm": 25,
+      "width_mm": 549.0,
+      "height_mm": 35.0,
+      "global_id": "01Ts6Na3H6cx7SQ9CsLrjj"
+    },
+    {
+      "name": "Toilet cold tee pocket",
+      "depth_mm": 30,
+      "width_mm": 60.0,
+      "height_mm": 80.0,
+      "global_id": "0fKnXuxubAMvz3XRtvpsUJ"
+    },
+    {
+      "name": "Toilet cold wall outlet pocket",
+      "depth_mm": 30,
+      "width_mm": 80.0,
+      "height_mm": 60.0,
+      "global_id": "2ltU4UstX9p8MS8EEvHhmO"
+    }
+  ],
+  "shower_height_aff_mm": 1150,
+  "shower_pipe_bottom_above_rough_screed_mm": 50,
+  "opposing_recess_min_remaining_mm": 45.0,
+  "original_product_ids_preserved": true,
+  "XPS_cut": false,
+  "structural_approval": "not_claimed; candidate_recess_dimensions",
+  "partition_removed_volume_litres": 3.848519,
+  "toilet_recess_volume_litres": 0.689626,
+  "existing_drain_products_unchanged": 58,
+  "shower_hot_viewer_right_verified": true
+}
