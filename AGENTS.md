@@ -1,5 +1,11 @@
 # Kitchen design
 
+## Hygiene shower water outlets
+- User requested hot and cold wall outlets centered on the toilet-facing side of the shower partition, with hot on the viewer's right when facing the hygiene shower. In project/rough-preview axes the viewer faces +X, so right is -Y toward the partition free end. Keep these sides explicit.
+- scripts/bathroom_hygiene_water.py derives placement from the saved IFC partition and coordinated rough preview. Pair axis is halfway along its 900 mm projection (450 mm from B); proposed height 700 mm AFF, proposed centres 150 mm based on the existing GROHE preview. Height is an ergonomic project proposal, not a quoted mandatory standard. IFC Bathroom_HygieneWaterOutlets stores requirements and proposals.
+- Standard GROHE thermostat hot-left supply conflicts with user-requested hot-right. Preserve hot-right but leave final mixer/reverse-supply solution unselected and explicitly pending compatibility verification. Do not silently swap supplies or claim the standard cartridge compatible.
+- Only outlets and 100 mm local PEX16 tails are modeled; full supply routes remain unset. Fitting and 20 mm finish envelopes are illustrative candidates. No partition/XPS cuts or opposite-face plumbing design are implied. See exports/hygiene_water_outlets.md.
+
 ## Toilet cold-water branch
 - User requested a bottom-inlet cistern supplied through a tee from the washbasin cold-water pipe. Record in IFC Bathroom_ToiletWaterConnection. This is an explicit exception to individual home-run lines.
 - scripts/bathroom_toilet_water.py runs after bathroom_basin_water.py. User requested tee at the same level as the outlet with a straight horizontal branch, without a pipe bend. Current level 300 mm AFF and outlet 250 mm toward basin from toilet axis remain proposals; final toilet model, mounting coordinates and hose remain unset.

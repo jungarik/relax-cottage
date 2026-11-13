@@ -1,0 +1,29 @@
+{
+  "height_aff_mm": 700,
+  "inlet_centres_mm": 150,
+  "pair_from_wall_B_mm": 450,
+  "hot_viewer_side": "right",
+  "cold_viewer_side": "left",
+  "coordinates": {
+    "cold": {
+      "scene_mm": [
+        2819.0,
+        1764.0,
+        820.0
+      ],
+      "global_id": "2716DH7yfDBuSK$HN0$GgW"
+    },
+    "hot": {
+      "scene_mm": [
+        2819.0,
+        1614.0,
+        820.0
+      ],
+      "global_id": "39aAmK22TEq8Zn2jOAOF5T"
+    }
+  },
+  "validation_errors": 0,
+  "original_product_ids_preserved": true,
+  "full_supply_routes_created": false,
+  "standard_mixer_compatibility": "reverse_supply_solution_pending"
+}
