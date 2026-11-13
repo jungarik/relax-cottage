@@ -30,16 +30,13 @@
   "recesses": [
     {
       "service": "cold",
-      "kind": "pipe chase",
+      "kind": "convergence arm",
       "width_mm": 35,
       "depth_mm": 25,
-      "height_mm": 730.0,
+      "height_mm": 134.765,
       "opening_global_id": "2HtCD8cILEVQiSXwjjjJ7G",
       "affected_preview_objects": [
         "Rough shower partition",
-        "AAC P01-1",
-        "AAC P02-2",
-        "AAC P03-1",
         "AAC P04-2"
       ]
     },
@@ -58,16 +55,13 @@
     },
     {
       "service": "hot",
-      "kind": "pipe chase",
+      "kind": "convergence arm",
       "width_mm": 35,
       "depth_mm": 25,
-      "height_mm": 730.0,
+      "height_mm": 134.765,
       "opening_global_id": "0YDPP5BcL2bvbJZIm438ho",
       "affected_preview_objects": [
         "Rough shower partition",
-        "AAC P01-1",
-        "AAC P02-2",
-        "AAC P03-1",
         "AAC P04-2"
       ]
     },
@@ -83,13 +77,27 @@
         "AAC P04-2",
         "AAC P05-1"
       ]
+    },
+    {
+      "service": "hot_and_cold",
+      "kind": "shared pipe chase",
+      "width_mm": 65,
+      "depth_mm": 25,
+      "height_mm": 588.235,
+      "opening_global_id": "2ulPm0X_D4_vegX1ibDxRL",
+      "affected_preview_objects": [
+        "Rough shower partition",
+        "AAC P01-1",
+        "AAC P02-2",
+        "AAC P03-1",
+        "AAC P04-2"
+      ]
     }
   ],
-  "standard_mixer_compatibility": "reverse_supply_solution_pending",
-  "geometry_checks": {
-    "removed_wall_volume_litres": 1.5305,
-    "expected_litres": 1.5305,
-    "minimum_remaining_wall_mm": 70,
-    "pipe_endpoints_mm": 50
-  }
+  "common_chase_axis_from_B_mm": 450,
+  "shared_chase_width_mm": 65,
+  "shared_chase_depth_mm": 25,
+  "proposed_bend_radius_mm": 48,
+  "minimum_pipe_axis_separation_mm": 30.0,
+  "standard_mixer_compatibility": "reverse_supply_solution_pending"
 }

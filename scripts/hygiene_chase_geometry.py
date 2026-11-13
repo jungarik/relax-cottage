@@ -6,7 +6,7 @@ from ifcopenshell.api import root, geometry, pset
 from ifcopenshell.util.element import get_psets
 
 
-def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context, prefix='Hygiene', inward=1):
+def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context, prefix='Hygiene', inward=1, route_plan=None):
     collection=bpy.data.collections.get(prefix+' supply recess cutters - proposed')
     if collection is None:
         collection=bpy.data.collections.new(prefix+' supply recess cutters - proposed')
@@ -14,23 +14,36 @@ def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context,
     # Retain uncut base meshes. Replace only our modifiers and cutters on refresh.
     targets=[scene.objects['Rough shower partition']]
     targets += [o for o in scene.objects if o.name.startswith('AAC P')]
+    previous_targets=set()
     for obj in targets:
         for mod in list(obj.modifiers):
             if mod.name.startswith(prefix+' recess ·'):
+                previous_targets.add(obj.name)
                 obj.modifiers.remove(mod)
     for obj in list(collection.objects):
         bpy.data.objects.remove(obj,do_unlink=True)
-    faces=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
-    reports=[]
+    from pex_convergence_geometry import buffer_polygon
+    def rectangle(ya,yb,za,zb):return [(yb,zb),(yb,za),(ya,za),(ya,zb)]
+    entries=[]
     for service,yy in centers.items():
-        for kind,width,depth,za,zb in (
-            ('pipe chase',.035,.025,bottom_z,top_z-.040),
-            ('outlet pocket',.060,.030,top_z-.060,top_z+.020)):
+        polygon=buffer_polygon(route_plan['routes'][service]['arm']) if route_plan else rectangle(yy-.0175,yy+.0175,bottom_z,top_z-.040)
+        entries.append((prefix+' '+service+' pipe chase - proposed recess',service,
+                        'convergence arm' if route_plan else 'pipe chase',.035,.025,polygon))
+        entries.append((prefix+' '+service+' outlet pocket - proposed recess',service,'outlet pocket',.060,.030,
+                        rectangle(yy-.030,yy+.030,top_z-.060,top_z+.020)))
+    if route_plan:
+        c=route_plan['common_center_y']
+        entries.append((prefix+' shared pipe chase - proposed recess','hot_and_cold','shared pipe chase',.065,.025,
+                        rectangle(c-.0325,c+.0325,bottom_z,route_plan['join_z']+.005)))
+    reports=[]
+    for name,service,kind,width,depth,polygon in entries:
             xa,xb=(x-.002,x+depth) if inward==1 else (x-depth,x+.002)
-            ya,yb=yy-width/2,yy+width/2
-            vertices=[(xa,ya,za),(xb,ya,za),(xb,yb,za),(xa,yb,za),
-                      (xa,ya,zb),(xb,ya,zb),(xb,yb,zb),(xa,yb,zb)]
-            name=prefix+' '+service+' '+kind+' - proposed recess'
+            ya,yb=min(p[0] for p in polygon),max(p[0] for p in polygon)
+            za,zb=min(p[1] for p in polygon),max(p[1] for p in polygon)
+            vertices=[(xx,yy,zz) for xx in (xa,xb) for yy,zz in polygon]
+            n=len(polygon)
+            faces=[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]
+            faces += [(i,n+i,n+(i+1)%n,(i+1)%n) for i in range(n)]
             opening=next((o for o in model.by_type('IfcOpeningElement') if o.Name==name),None)
             if opening is None:
                 opening=root.create_entity(model,ifc_class='IfcOpeningElement',name=name)
@@ -49,6 +62,7 @@ def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context,
             props=model.by_id(old['id']) if old else pset.add_pset(model,product=opening,name=prefix+'RecessProposal')
             pset.edit_pset(model,pset=props,properties={
                 'Service':service,'Kind':kind,'WidthMm':round(width*1000),
+                'EnvelopeWidthMm':round((yb-ya)*1000,3),
                 'DepthFromRoughFaceMm':round(depth*1000),
                 'BottomAboveRoughScreedMm':round(za*1000,3),
                 'TopAboveRoughScreedMm':round(zb*1000,3),
@@ -74,7 +88,7 @@ def build(model, partition, scene, x, centers, top_z, bottom_z, offset, context,
     depsgraph=bpy.context.evaluated_depsgraph_get()
     # IFC parent wall carries its four recesses; export cut geometry for decomposed blocks too.
     for obj in targets[1:]:
-        if not any(m.name.startswith(prefix+' recess ·') for m in obj.modifiers):
+        if obj.name not in previous_targets and not any(m.name.startswith(prefix+' recess ·') for m in obj.modifiers):
             continue
         item=model.by_guid(obj['IFC GlobalId'])
         evaluated=obj.evaluated_get(depsgraph); mesh=evaluated.to_mesh()

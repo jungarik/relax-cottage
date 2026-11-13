@@ -25,12 +25,38 @@
   ],
   "shower_height_aff_mm": 1150,
   "shower_pipe_bottom_above_rough_screed_mm": 50,
-  "opposing_recess_min_remaining_mm": 45.0,
+  "opposing_recess_min_remaining_mm": 70.0,
+  "opposing_recess_projection_overlap": false,
+  "shared_chases_from_wall_B_mm": {
+    "hygiene": 450,
+    "shower": 600
+  },
+  "proposed_convergence_radius_mm": 48,
   "original_product_ids_preserved": true,
   "XPS_cut": false,
   "structural_approval": "not_claimed; candidate_recess_dimensions",
-  "partition_removed_volume_litres": 3.848519,
-  "toilet_recess_volume_litres": 0.689626,
-  "existing_drain_products_unchanged": 58,
-  "shower_hot_viewer_right_verified": true
+  "route_checks": {
+    "Hygiene": {
+      "minimum_pipe_axis_separation_mm": 30.0,
+      "protective_envelope_clearance_mm": 5.0,
+      "r48_arc_verified": true,
+      "protected_OD25_inside_recesses": true
+    },
+    "Shower": {
+      "minimum_pipe_axis_separation_mm": 30.0,
+      "protective_envelope_clearance_mm": 5.0,
+      "r48_arc_verified": true,
+      "protected_OD25_inside_recesses": true
+    }
+  },
+  "unchanged_drain_products": 58,
+  "partition_cut_volume_litres": 3.799273,
+  "partition_and_blocks_manifold": true,
+  "IFC_Blender_partition_volume_difference_litres": 0.000199,
+  "IFC_curved_pipe_shapes_verified": [
+    "Bathroom hygiene shower cold local PEX tail - candidate",
+    "Bathroom hygiene shower hot local PEX tail - candidate",
+    "Bathroom shower cold local PEX tail - candidate",
+    "Bathroom shower hot local PEX tail - candidate"
+  ]
 }
