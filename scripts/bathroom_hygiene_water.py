@@ -32,6 +32,9 @@ def build(project):
     center=(ya+yb)/2
     ff=get_psets(room)['Bathroom_RoughFloorXPSRequirements']['FinishedTileTopAboveRoughScreedMm']/1000
     z=ff+.700
+    insulation=get_psets(room)['Bathroom_RoughFloorXPSRequirements']
+    bottom=insulation['SelectedThicknessMm']/1000
+    assert abs(bottom-.050)<1e-6
     finish=.020  # illustrative finish, not a confirmed partition build-up
     face=x-finish
     collection=bpy.data.collections.get('Hygiene shower hot and cold outlets - proposed')
@@ -112,18 +115,22 @@ def build(project):
             'WallPlateCandidate':'REHAU RX+ 14563581001 16-Rp1/2',
             'ProposedPartitionFinishMm':20,'FinishStatus':'illustrative_not_selected',
             'Status':'outlet_candidate; final_fitting_and_mounting_pending',
-            'PipeRouteStatus':'unset; no_floor_route_or_branch_created',
+            'PipeRouteStatus':'vertical_to_XPS_top; floor_route_unset',
             'ReverseSupplyCompatibility':'requires_selected_mixer_approved_for_hot_right',
             'FinalMountingHeightMm':None})
         coordinates[service]={'scene_mm':[round(face*1000,3),round(yy*1000,3),round(z*1000,3)],
                               'global_id':item.GlobalId}
-        # No supply routes invented: local PEX tails only, to show inlet direction.
-        points=[(x+.007,yy,z-.052),(x+.007,yy,z-.152)]
-        curve=bpy.data.curves.new('Hygiene '+service+' · local PEX16 tail only','CURVE')
+        # User-requested straight descents terminate at the top of the saved floor XPS.
+        points=[(x+.007,yy,z-.052),(x+.007,yy,bottom)]
+        curve=bpy.data.curves.new('Hygiene '+service+' · PEX16 descent to XPS','CURVE')
         curve.dimensions='3D';curve.bevel_depth=.008;curve.bevel_resolution=4
         spline=curve.splines.new('POLY');spline.points.add(1)
         for p,co in zip(spline.points,points):p.co=(*co,1)
         obj=bpy.data.objects.new(curve.name,curve);collection.objects.link(obj);curve.materials.append(color)
+        shield_curve=curve.copy();shield_curve.name='Hygiene '+service+' · protective OD25 allowance'
+        shield_curve.bevel_depth=.0125
+        shield=bpy.data.objects.new(shield_curve.name,shield_curve);collection.objects.link(shield)
+        shield.display_type='WIRE';shield.hide_render=True;shield.hide_set(True)
         segment=product('IfcPipeSegment','Bathroom hygiene shower '+service+' local PEX tail - candidate')
         directrix=model.create_entity('IfcPolyline',Points=[model.create_entity('IfcCartesianPoint',Coordinates=tuple(float(v*1000) for v in Vector(p)+offset)) for p in points])
         solid=model.create_entity('IfcSweptDiskSolid',Directrix=directrix,Radius=8.,InnerRadius=5.8)
@@ -132,7 +139,8 @@ def build(project):
         geometry.edit_object_placement(model,product=segment,matrix=np.eye(4),is_si=True)
         obj['IFC GlobalId']=segment.GlobalId
         record(segment,'HygieneShowerWaterProposal',{'Service':service,'ProposedOuterDiameterMm':16,
-            'WallThicknessStatus':'2.2_mm_illustrative_only','RouteScope':'100_mm_local_tail_only; full_supply_pending'})
+            'WallThicknessStatus':'2.2_mm_illustrative_only','RouteScope':'vertical_from_wall_outlet_to_XPS_top; floor_route_pending',
+            'BottomAboveRoughScreedMm':round(bottom*1000),'ProtectiveODAllowanceMm':25})
         if not any(r.RelatingElement==segment and r.RelatedElement==item for r in model.by_type('IfcRelConnectsElements')):
             model.create_entity('IfcRelConnectsElements',GlobalId=ifcopenshell.guid.new(),Name='Hygiene outlet local connection',RelatingElement=segment,RelatedElement=item)
     record(partition,'Bathroom_HygieneWaterOutlets',{
@@ -148,8 +156,15 @@ def build(project):
         'MixerCompatibility':'standard_GROHE_hot_left_conflicts_with_requested_hot_right; reverse_supply_solution_pending',
         'ReferenceMixer':'GROHE Grohtherm 800 34558000 preview_only',
         'FinalMixerAndReverseCartridgeStatus':'unselected; do_not_claim_standard_thermostat_compatible',
-        'SupplyRoutes':'unset; only_outlets_and_local_tails_created',
-        'RecessStatus':'walls_XPS_uncut; opposite_shower_fittings_and_waterproofing_pending'})
+        'SupplyRoutes':'two_vertical_descents_to_XPS_top_requested_by_user; floor_routes_unset',
+        'SupplyBottomAboveRoughScreedMm':round(bottom*1000),
+        'ProposedPipeChaseWidthMm':35,'ProposedPipeChaseDepthMm':25,
+        'ProposedOutletPocketWidthMm':60,'ProposedOutletPocketHeightMm':80,'ProposedOutletPocketDepthMm':30,
+        'RecessStatus':'user_requested_recesses_modeled_in_partition_and_AAC_parts; XPS_uncut',
+        'RecessDesignStatus':'candidate_dimensions; AAC_and_opposite_face_coordination_pending'})
+    from hygiene_chase_geometry import build as build_chases
+    recesses=build_chases(model,partition,scene,x,
+        {'cold':center+.075,'hot':center-.075},z,bottom,offset,context)
     assert coordinates['hot']['scene_mm'][1]<coordinates['cold']['scene_mm'][1]
     assert abs((coordinates['hot']['scene_mm'][1]+coordinates['cold']['scene_mm'][1])/2000-center)<1e-6
     assert abs(coordinates['cold']['scene_mm'][1]-coordinates['hot']['scene_mm'][1]-150)<.01
@@ -163,6 +178,8 @@ def build(project):
     result={'height_aff_mm':700,'inlet_centres_mm':150,'pair_from_wall_B_mm':450,
             'hot_viewer_side':'right','cold_viewer_side':'left','coordinates':coordinates,
             'validation_errors':len(logger.statements),'original_product_ids_preserved':True,
-            'full_supply_routes_created':False,'standard_mixer_compatibility':'reverse_supply_solution_pending'}
+            'full_supply_routes_created':False,'vertical_descents_to_XPS':True,
+            'pipe_bottom_above_rough_screed_mm':round(bottom*1000),'recesses':recesses,
+            'standard_mixer_compatibility':'reverse_supply_solution_pending'}
     (project/'exports/hygiene_water_outlets.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     return result
