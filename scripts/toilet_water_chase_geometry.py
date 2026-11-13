@@ -7,8 +7,12 @@ from ifcopenshell.util.element import get_psets
 
 
 def refresh_solid_display(scene):
-    """Keep the user's wire cutaway wall, but shade the newly recessed backs and sides."""
+    """Shade recess surfaces without displaying the stepped wall's subdivision grid."""
     surface=scene.objects['Wall B - cutaway surface']
+    # Retain this source mesh for regeneration and checks; its wire display exposes
+    # full-wall grid lines introduced by the rectangular recess decomposition.
+    surface.hide_set(True)
+    surface.hide_render=True
     face=surface['ToiletRecessBaseBounds'][2]
     name='Toilet water recess backs and sides - display'
     previous=bpy.data.objects.get(name)
