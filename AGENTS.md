@@ -2,8 +2,8 @@
 
 ## Toilet cold-water branch
 - User requested a bottom-inlet cistern supplied through a tee from the washbasin cold-water pipe. Record in IFC Bathroom_ToiletWaterConnection. This is an explicit exception to individual home-run lines.
-- scripts/bathroom_toilet_water.py runs after bathroom_basin_water.py. Current 500 mm AFF tee and 300 mm AFF outlet, 250 mm toward basin from toilet axis, are proposals only. Final toilet model, inlet side, mounting coordinates and hose remain unset.
-- Keep this branch above finished floor and without water-pipe crossings. Tee needs a removable service cover behind the vanity; access and wall recess are pending, not completed or approved. Do not cut wall/XPS. Existing PARVA K27-004 envelope is not evidence of bottom-inlet compatibility. See exports/toilet_water_recommendations.md.
+- scripts/bathroom_toilet_water.py runs after bathroom_basin_water.py. User requested tee at the same level as the outlet with a straight horizontal branch, without a pipe bend. Current level 300 mm AFF and outlet 250 mm toward basin from toilet axis remain proposals; final toilet model, mounting coordinates and hose remain unset.
+- User explicitly requests the tee plastered into the wall without a service cover, superseding the access-cover proposal. Select a non-demountable system fitting approved by its manufacturer for concealment and verify/test before covering; system selection remains pending. Keep the branch above finished floor without water-pipe crossings. Do not cut wall/XPS; recess approval remains pending. Existing PARVA K27-004 envelope is not evidence of bottom-inlet compatibility. See exports/toilet_water_recommendations.md.
 
 Use Blender with Bonsai and IfcOpenShell Python to author and validate the IFC4 model.
 Use models/house.ifc as the source of truth for BIM geometry, placements, equipment and engineering systems. IFC length units are millimeters. Convert to meters only at Blender or SI API boundaries. kitchen_data.json is the historical bootstrap input and still feeds the legacy Blender preview.

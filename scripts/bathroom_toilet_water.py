@@ -41,10 +41,8 @@ def build(project):
     tx = (min(v.x for v in bounds) + max(v.x for v in bounds)) / 2
     outlet_x = tx - .250
     outlet_z = ff + .300
-    tee_z = ff + .500
-    r = .128  # illustrative 8 x 16 mm; selected pipe instructions still required
-    assert outlet_x - x > r + .050
-    assert tee_z - r > outlet_z + .052
+    tee_z = outlet_z  # user requested straight branch at the outlet level
+    assert outlet_x - x > .025 + .052
     original = bpy.data.objects['Basin cold · PEX16 proposed descent']
     assert abs(original.data.splines[0].points[0].co.x - x) < 1e-5
 
@@ -126,16 +124,15 @@ def build(project):
     meshes(tee,parts)
     record(tee,'ToiletWaterProposal',{'ConnectionRequirement':'tee_from_basin_cold_supply_confirmed_by_user',
         'Status':'schematic_envelope_not_selected_fitting','ProposedPortOuterDiameterMm':16,
-        'ProposedCentreAboveFinishedFloorMm':500,'AccessRequirement':'removable_service_cover_behind_vanity_drawer',
-        'AccessStatus':'cover_and_furniture_access_pending; do_not_seal_behind_tiles',
+        'ProposedCentreAboveFinishedFloorMm':300,'AccessRequirement':'no_service_cover_requested_by_user',
+        'AccessStatus':'concealed_under_plaster_requested; permanent_joint_system_must_be_verified',
+        'JointSelectionRequirement':'non_demountable_system_fitting_approved_for_concealment_by_manufacturer',
+        'ConcealmentApprovalStatus':'pending_selected_pipe_fitting_instructions_and_pressure_test',
         'InScreed':False,'ExactFittingDimensionsStatus':'unset; 50_mm_envelope_is_illustrative'})
-    points=[(x+.025,y,tee_z),(outlet_x-r,y,tee_z)]
-    points.extend([(outlet_x-r+r*math.sin(i*math.pi/2/48),y,
-                    tee_z-r+r*math.cos(i*math.pi/2/48)) for i in range(1,49)])
-    points.append((outlet_x,y,outlet_z+.052))
+    points=[(x+.025,y,tee_z),(outlet_x-.052,y,outlet_z)]
     branch=pipe('Bathroom toilet PEX branch from basin cold tee - proposed',points)
-    record(branch,'ToiletWaterProposal',{'ProposedBendRadiusMm':128,
-        'BendRadiusBasis':'illustrative_8x16; verify_selected_pipe_and_former',
+    record(branch,'ToiletWaterProposal',{'ProposedBendRadiusMm':None,
+        'BendRadiusBasis':None,'RouteShape':'straight_horizontal_confirmed_by_user',
         'Route':'wall_B_above_floor; no_water_pipe_crossings',
         'RecessApprovalStatus':'unapproved; wall_and_insulation_uncut'})
     elbow_parts=[]; valve_parts=[]
@@ -150,7 +147,8 @@ def build(project):
         center=Vector((x,y,.720))
         transform=Matrix.Translation(Vector((outlet_x-x,0,outlet_z-.720)))
         if fitting:
-            transform=transform @ Matrix.Translation(center) @ Matrix.Rotation(math.pi,4,'Y') @ Matrix.Translation(-center)
+            # Rotate the downward-facing inlet toward the basin (negative X).
+            transform=transform @ Matrix.Translation(center) @ Matrix.Rotation(math.pi/2,4,'Y') @ Matrix.Translation(-center)
         obj.matrix_world=transform @ original.matrix_world
         (elbow_parts if fitting else valve_parts).append(obj)
     elbow=product('IfcPipeFitting','Bathroom toilet PEX wall elbow - candidate')
@@ -174,12 +172,16 @@ def build(project):
         'SourcePipeGlobalId':lower.GlobalId,'TeeGlobalId':tee.GlobalId,
         'BranchGlobalId':branch.GlobalId,'OutletGlobalId':elbow.GlobalId,'StopValveGlobalId':valve.GlobalId,
         'ProposedOutletAboveFinishedFloorMm':300,'ProposedOutletOffsetTowardBasinMm':250,
-        'ProposedTeeAboveFinishedFloorMm':500,'SelectedMountingHeightMm':None,
+        'ProposedTeeAboveFinishedFloorMm':300,'SelectedMountingHeightMm':None,
+        'TeeLevelRequirement':'same_level_as_toilet_wall_outlet_confirmed_by_user',
+        'BranchShapeRequirement':'straight_no_pipe_bend_confirmed_by_user',
         'SelectedToiletModel':None,'SelectedHoseLengthMm':None,
         'Status':'layout_study_pending_selected_bottom_inlet_toilet',
         'ExistingPARVAPreview':'K27-004_current_manufacturer_lists_side_inlet; not_validated_for_bottom_inlet',
         'NoScreedJoints':True,'NoWaterPipeCrossings':True,
-        'TeeAccess':'required_removable_wall_service_cover_behind_vanity; access_design_pending',
+        'TeeAccess':'no_service_cover; plastered_in_wall_requested_by_user',
+        'ConcealedJointSelection':'non_demountable_manufacturer_approved_system_pending',
+        'ConcealmentApprovalStatus':'verify_selected_system_and_pressure_test_before_covering',
         'StructuralStatus':'no_wall_or_XPS_cut; horizontal_recess_requires_verification',
         'HydraulicStatus':'shared_16mm_candidate_supply_requires_simultaneous_basin_cistern_check',
         'OutletPlacementSource':'https://www.totousa.com/filemanager_uploads/product_assets/InstallationManual/0GU179_IM.pdf',
@@ -187,6 +189,7 @@ def build(project):
     # Full route stays higher than finished floor, and to the toilet side of both basin supplies.
     assert min(p[2] for p in points)-.008 > ff
     assert min(p[0] for p in points) > x+.008
+    assert len(points)==2 and points[0][1:]==points[1][1:]
     assert original_ids <= {o.GlobalId for o in model.by_type('IfcProduct')}
     log=ifcopenshell.validate.json_logger(); ifcopenshell.validate.validate(model,log)
     assert not log.statements,log.statements[:3]
@@ -195,8 +198,10 @@ def build(project):
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
     result={'validation_errors':len(log.statements),'outlet_aff_mm':300,'offset_toward_basin_mm':250,
-        'tee_aff_mm':500,'branch_bend_radius_mm':128,'outlet_scene_x_mm':round(outlet_x*1000,3),
+        'tee_aff_mm':300,'branch_bend_radius_mm':None,'branch_shape':'straight_horizontal',
+        'outlet_scene_x_mm':round(outlet_x*1000,3),
         'no_screed_joints':True,'no_water_pipe_crossings':True,'all_original_product_ids_preserved':True,
-        'tee_access_and_wall_recess':'pending; not_an_installation_approval'}
+        'tee_access':'concealed_without_service_cover_requested_by_user',
+        'concealed_joint_and_wall_recess':'selected_system_and_recess_verification_pending'}
     (project/'exports/toilet_water_proposal.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
     return result

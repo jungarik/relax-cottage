@@ -2,11 +2,13 @@
   "validation_errors": 0,
   "outlet_aff_mm": 300,
   "offset_toward_basin_mm": 250,
-  "tee_aff_mm": 500,
-  "branch_bend_radius_mm": 128,
+  "tee_aff_mm": 300,
+  "branch_bend_radius_mm": null,
+  "branch_shape": "straight_horizontal",
   "outlet_scene_x_mm": 1929.0,
   "no_screed_joints": true,
   "no_water_pipe_crossings": true,
   "all_original_product_ids_preserved": true,
-  "tee_access_and_wall_recess": "pending; not_an_installation_approval"
+  "tee_access": "concealed_without_service_cover_requested_by_user",
+  "concealed_joint_and_wall_recess": "selected_system_and_recess_verification_pending"
 }
