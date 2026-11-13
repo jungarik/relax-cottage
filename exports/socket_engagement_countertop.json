@@ -1,7 +1,7 @@
 [
   {
-    "Joint": "Washer outlet to45",
-    "PreviousNominalMm": 26,
+    "Joint": "Washer outlet to straight pipe",
+    "PreviousNominalMm": null,
     "EngagementMm": 33.9,
     "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 0.5,
@@ -11,34 +11,12 @@
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
-    "Joint": "Washer45 to pipe",
-    "PreviousNominalMm": 34,
-    "EngagementMm": 33.9,
-    "ModeledCylinderStopMm": 34.4,
-    "GapToModeledCylinderMm": 0.5,
-    "AvailablePlainLegMm": 42,
-    "AxisMismatchMm": 0.0,
-    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
-    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
-  },
-  {
-    "Joint": "Washer pipe to45",
-    "PreviousNominalMm": 45,
+    "Joint": "Washer straight pipe to low wye",
+    "PreviousNominalMm": null,
     "EngagementMm": 32.4,
     "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 2.0,
-    "AvailablePlainLegMm": null,
-    "AxisMismatchMm": 0.0,
-    "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
-    "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
-  },
-  {
-    "Joint": "Washer45 to wye",
-    "PreviousNominalMm": 29,
-    "EngagementMm": 33.9,
-    "ModeledCylinderStopMm": 34.4,
-    "GapToModeledCylinderMm": 0.5,
-    "AvailablePlainLegMm": 42,
+    "AvailablePlainLegMm": 483.7,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -110,8 +88,8 @@
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
-    "Joint": "Wye to collector",
-    "PreviousNominalMm": 24,
+    "Joint": "Low wye direct to foot bend",
+    "PreviousNominalMm": null,
     "EngagementMm": 33.9,
     "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 0.5,
@@ -121,23 +99,23 @@
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
-    "Joint": "Collector to foot bend",
-    "PreviousNominalMm": 45,
-    "EngagementMm": 32.4,
+    "Joint": "Foot bend to straight floor pipe",
+    "PreviousNominalMm": null,
+    "EngagementMm": 33.9,
     "ModeledCylinderStopMm": 34.4,
-    "GapToModeledCylinderMm": 2.0,
-    "AvailablePlainLegMm": null,
+    "GapToModeledCylinderMm": 0.5,
+    "AvailablePlainLegMm": 45,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
   },
   {
-    "Joint": "Foot bend to eccentric32 socket",
+    "Joint": "Straight floor pipe to eccentric32 socket",
     "PreviousNominalMm": null,
-    "EngagementMm": 33.9,
+    "EngagementMm": 32.4,
     "ModeledCylinderStopMm": 39.5,
-    "GapToModeledCylinderMm": 5.6,
-    "AvailablePlainLegMm": 45,
+    "GapToModeledCylinderMm": 7.1,
+    "AvailablePlainLegMm": 86.719,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"

@@ -16,6 +16,8 @@ def build(project):
     for module in (sg,rg,fc):importlib.reload(module)
     m=ifcopenshell.open(str(project/"models/house.ifc"))
     original={o.GlobalId for o in m.by_type("IfcProduct")}
+    shower_signatures={o.GlobalId:o.to_string() for o in m.by_type('IfcProduct')
+                       if 'shower' in (o.Name or '').lower() or 'fala' in (o.Name or '').lower()}
     room=next(o for o in m.by_type("IfcSpace") if o.Name=="Bathroom")
     rg.import_types(m,project);fc.import_catalog(m,project)
     library=next(o for o in m.by_type("IfcGroup") if o.Name=="Waste pipe socket profiles - user drawing")
@@ -62,7 +64,9 @@ def build(project):
     def product(name,obj,kind="IfcPipeFitting",predefined="BEND",article=None,properties=None):
         aliases={"Countertop waste DN50 floor bend":"Countertop waste DN40 floor bend",
                  "Countertop waste DN50 single floor socket":"Countertop waste DN50 double socket172510",
-                 "Countertop waste HTR172720 eccentric50_32":"Countertop waste HTR172710 eccentric50_40"}
+                 "Countertop waste HTR172720 eccentric50_32":"Countertop waste HTR172710 eccentric50_40",
+                 "Washer waste DN32 straight vertical socket pipe":"Washer waste DN32 diagonal socket pipe",
+                 "Countertop waste DN32 straight floor link":"Countertop waste DN32 collector socket pipe"}
         e=next((x for x in m.by_type("IfcProduct") if x.Name==name),None)
         if e is None and name in aliases:e=next((x for x in m.by_type("IfcProduct") if x.Name==aliases[name]),None)
         if e is None and 'DN32' in name:
@@ -114,11 +118,21 @@ def build(project):
         return product(name,obj,"IfcPipeSegment","RIGIDSEGMENT",
             properties={"AxisLengthMm":round(float(np.linalg.norm(np.array(tip)-mouth))*1000,1)})
     down=np.array([0,0,-1.]);diag=np.array([1,0,-1.])/math.sqrt(2)
-    # Solve the wall-stack setback for a direct foot-spigot/reducer connection.
+    def saved_bend_anchor(name,incoming,setback):
+        # First source ring is the authored socket mouth, retained in IFC millimetres.
+        from ifcopenshell.util.placement import get_local_placement
+        entity=next(o for o in m.by_type('IfcPipeFitting') if o.Name==name)
+        item=entity.Representation.Representations[0].Items[0]
+        mouth=np.mean(np.array(item.Coordinates.CoordList[:64]),axis=0)
+        matrix=get_local_placement(entity.ObjectPlacement)
+        mouth=(matrix@np.array([*mouth,1.]))[:3]/1000+[4.230,.139,.100]
+        return mouth+np.array(incoming)*setback
+    # Retain the accepted wall setback and basin upper bend elevation from IFC.
+    previous_washer=saved_bend_anchor('Bathroom washer waste outlet',[0,1,0],setback90)
+    previous_basin_turn=saved_bend_anchor('Basin waste DN32 turn into3percent run',down,setback90)
+    Y=float(previous_washer[1])
     floor_flow=unit([0,-1,-.03]);cosine=-floor_flow[1]
     offset=reducer_props["AxisOffsetMm"]/1000
-    required_axis=takeoff90-fitting_engagement+.0843-.0455+reducer_props['h_mm']/1000
-    Y=2.019+cosine*(required_axis-offset*.03)
     rough_wall=2.139;floor=.120;wall=Y-setback90
     wall_projection=(rough_wall-wall)*1000
     Pwasher=np.array([.23,Y,.770]);Pbasin=np.array([1.03,Y,.840])
@@ -129,19 +143,22 @@ def build(project):
         extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":720,"AxisFromBoilerWallMm":1100,
                "OutletGeometry":"integral_elbow_socket_faces_room"})
     assert abs(iw["SocketMouth"][1]-wall)<1e-9 and abs(ib["SocketMouth"][1]-wall)<1e-9
-    w1=np.array([.23,Y,Pwasher[2]-takeoff90-bend_setback+fitting_engagement])
-    w2=w1+np.array([.19,0,-.19])
-    ew1,wi1=elbow("Washer waste DN32 upper45",w1,down,diag,bend_z1,bend_z2,bend_leg,"110120")
-    wp_mouth=w1+diag*(bend_takeoff-fitting_engagement);wp_tip=w2-diag*(bend_setback-pipe_engagement)
-    wp=pipe("Washer waste DN32 diagonal socket pipe",wp_mouth,wp_tip)
-    ew2,wi2=elbow("Washer waste DN32 lower45",w2,diag,down,bend_z1,bend_z2,bend_leg,"110120")
+    # Remove the former lateral washer offset; retain its products as disconnected references.
+    retired=[]
+    for name in ('Washer waste DN32 upper45','Washer waste DN32 lower45'):
+        retired.append(product(name,None,properties={'Status':'superseded_by_straight_washer_drop; retained_GlobalId'}))
     tee_setback=(wye32['z2_mm']+profile['SocketAxialLengthMm'])/1000
     tee_branch=(wye32['z3_mm']+profile['SocketAxialLengthMm'])/1000
     tee_takeoff=(wye32['L_mm']-wye32['z2_mm'])/1000
     tee_leg=(wye32['L_mm']-wye32['z2_mm']-wye32['z1_mm'])/1000
-    teeP=np.array([.42,Y,w2[2]-bend_takeoff-tee_setback+fitting_engagement])
+    footP=np.array([Pwasher[0],Y,.086])
+    # Wye plain end inserts directly into the upward floor-bend socket.
+    teeP=footP+np.array([0,0,setback90+tee_takeoff-fitting_engagement])
     up=np.array([0,0,1.]);branch=unit([1,0,1])
     top=teeP+up*tee_setback;bottom=teeP-up*tee_takeoff;branchmouth=teeP+branch*tee_branch
+    wp_mouth=np.array(iw['PlainTip'])-down*fitting_engagement
+    wp_tip=top+down*pipe_engagement
+    wp=pipe('Washer waste DN32 straight vertical socket pipe',wp_mouth,wp_tip)
     vv,ff=sg.socket_pipe_mesh(top,bottom,32,profile);main=mesh("Countertop waste DN32 45 wye",vv,ff)
     vv,ff=sg.socket_pipe_mesh(branchmouth,teeP-branch*.002,32,profile);side=mesh("temporary wye arm",vv,ff)
     def boolean(target,tool,operation):
@@ -160,7 +177,11 @@ def build(project):
         properties={"z1Mm":wye32['z1_mm'],"z2Mm":wye32['z2_mm'],"z3Mm":wye32['z3_mm'],"LMm":wye32['L_mm'],
                     "BodyContour":"simplified_boolean_union; dimensioned_endpoint_anchors"})
     # Preserve the earlier3% gravity fall of the basin common run.
-    run=unit([-1,0,-.03]);b3=np.array([.58,Y,teeP[2]+.16]);b2=np.array([1.03,Y,b3[2]+.0135])
+    run=unit([-1,0,-.03]);b2=np.array([1.03,Y,previous_basin_turn[2]])
+    # Intersection of the retained3% basin run with the45-degree line into the lowered wye.
+    turn_x=(b2[2]-.03*b2[0]-teeP[2]+teeP[0])/(1-.03)
+    b3=np.array([turn_x,Y,teeP[2]+turn_x-teeP[0]])
+    assert teeP[0]<b3[0]<b2[0]
     eb2,bi2=elbow("Basin waste DN32 turn into3percent run",b2,down,run,
         extra={"AngleSelection":"modified88.28degree_geometry; selected_fitting_and_joint_tolerance_pending"})
     bp1_mouth=Pbasin+down*(takeoff90-fitting_engagement);bp1_tip=np.array(bi2['SocketMouth'])+down*pipe_engagement
@@ -174,20 +195,22 @@ def build(project):
     bp3=pipe("Basin waste DN32 wye link",bp3_mouth,bp3_tip)
     # Foot route into surveyed riser490 from C and120 from B.
     out=np.array([.420,2.019])
-    footP=np.array([.42,Y,.086]);toward=unit([0,-1,-.03])
+    delta=np.array([out[0]-footP[0],out[1]-footP[1],0.])
+    plan_length=np.linalg.norm(delta)
+    toward=unit([delta[0],delta[1],-.03*plan_length])
     foot,fi=elbow("Countertop waste DN32 wall foot bend",footP,down,toward,
         extra={"AngleSelection":"modified88.28degree_geometry; selected_fitting_pending"})
-    collector_mouth=teeP-down*(-tee_takeoff+fitting_engagement)
-    collector_tip=np.array(fi['SocketMouth'])+down*pipe_engagement
-    collector=pipe("Countertop waste DN32 collector socket pipe",collector_mouth,collector_tip)
-    floorP=np.array([.42,2.019,.086-.03*(Y-2.019)-offset/(-toward[1])])
+    floorP=np.array([out[0],out[1],footP[2]-.03*plan_length-offset/cosine])
     bend,fl=elbow("Countertop waste DN50 floor bend",floorP,toward,down,25.5,28.3,49,
         extra={"AngleSelection":"modified88.28degrees_for3percent_run; body_anchors172140_shared_socket56",
                "ReferenceArticle":"172140_shared_socket_variant"},dn=50)
     # Native manufacturer172720 geometry:32 female inlet and50 plain outlet.
     tip=np.array(fl["SocketMouth"])+toward*.0455
     reducer_mouth=rg.mouth_from_tip(tip,toward,reducer_props)
-    # The longer eccentric reducer mates directly with the foot bend; no short socket pipe.
+    collector_mouth=np.array(fi['PlainTip'])-toward*fitting_engagement
+    collector_tip=reducer_mouth+toward*pipe_engagement
+    collector=pipe('Countertop waste DN32 straight floor link',collector_mouth,collector_tip)
+    assert np.dot(collector_tip-collector_mouth,toward)>T+.001
     floorpipe=product("Countertop waste DN40 floor socket run",None,"IfcPipeSegment","RIGIDSEGMENT",
         properties={"Status":"superseded_by_long_eccentric_reducer_direct_connection"})
     for rel in floorpipe.IsNestedBy:
@@ -205,7 +228,7 @@ def build(project):
           "Orientation":"horizontal_run_with3percent_fall","Location":"floor_build_up_before_DN50_downbend",
           "LocationRequirementStatus":"confirmed_by_user",
           "ReducerWallAndSeal":"manufacturer_STEP_tessellation","Engagement40Mm":None,
-          "Engagement32Mm":round(fitting_engagement*1000,3),"Engagement50Mm":45.5,
+          "Engagement32Mm":round(pipe_engagement*1000,3),"Engagement50Mm":45.5,
           "SocketMaxODMm":42,"SocketProfile":"manufacturer172720_STEP",
           "TopAboveRoughScreedMm":round(max(v.co.z for v in obj.data.vertices)*1000,1),
           "BottomAboveRoughScreedMm":round(min(v.co.z for v in obj.data.vertices)*1000,1)})
@@ -232,6 +255,13 @@ def build(project):
     # Create connectivity graph. Ports are located at proposed engagement interfaces, not claimed as-built.
     net=next((x for x in m.by_type("IfcDistributionSystem") if x.Name=="Bathroom countertop waste - socket assembly"),None)
     if net is None:net=system.add_system(m,ifc_class="IfcDistributionSystem");net.Name="Bathroom countertop waste - socket assembly";net.PredefinedType="DRAINAGE"
+    system.unassign_system(m,products=retired,system=net)
+    for element in products+retired:
+        for rel in element.IsNestedBy:
+            for old_port in rel.RelatedObjects:
+                if old_port.is_a('IfcDistributionPort'):
+                    system.disconnect_port(m,port=old_port)
+                    old_port.FlowDirection='NOTDEFINED'
     system.assign_system(m,products=products,system=net)
     def port(e,label,point,flow):
         name=e.Name+" / "+label
@@ -244,11 +274,11 @@ def build(project):
         p.FlowDirection=flow;matrix=np.eye(4);matrix[:3,3]=np.array(point)-[4.230,.139,.100]
         geometry.edit_object_placement(m,product=p,matrix=matrix,is_si=True);return p
     edges=[
-      (ew,ew1,iw["PlainTip"]),(ew1,wp,wi1["PlainTip"]),(wp,ew2,wp_tip),(ew2,tee,wi2["PlainTip"]),
+      (ew,wp,iw["PlainTip"]),(wp,tee,wp_tip),
       (eb,bp1,ib["PlainTip"]),(bp1,eb2,bp1_tip),
       (eb2,bp2,bi2["PlainTip"]),(bp2,eb3,bp2_tip),(eb3,bp3,bi3["PlainTip"]),
-      (bp3,tee,bp3_tip),(tee,collector,bottom),(collector,foot,collector_tip),
-      (foot,reducer,fi["PlainTip"]),
+      (bp3,tee,bp3_tip),(tee,foot,bottom),
+      (foot,collector,fi['PlainTip']),(collector,reducer,collector_tip),
       (reducer,bend,tip),(bend,coupling,end)]
     counts={}
     for first,second,point in edges:
@@ -276,38 +306,41 @@ def build(project):
         "LowestCouplingAboveRoughScreedMm":round(float(coupling_bottom[2])*1000,1),
         "CommonPipeDiameterMm":32,"ExistingRiserDiameterMm":50,
         "DrainageDiameterRequirement":"all_washer_and_basin_route_DN32_until_DN50_transition_confirmed_by_user",
-        "FloorConnectionAssembly":"DN32_wall_foot_bend; horizontal172720_32to50; DN50_downbend; DN50_single_upward_socket",
+        "FloorConnectionAssembly":"low_wye_direct_to_DN32_foot_bend; straight_floor_link; horizontal172720_32to50; DN50_downbend; DN50_single_upward_socket",
+        "WasherRouteRequirement":"straight_vertical_drop; low_wye_centered_under_washer_outlet_confirmed_by_user",
+        "WyeAxisFromBoilerWallMm":300,
+        "WyeAxisAboveRoughScreedMm":m.create_entity('IfcLengthMeasure',round(teeP[2]*1000,3)),
+        "BasinUpperBendAboveRoughScreedMm":m.create_entity('IfcLengthMeasure',round(b2[2]*1000,3)),
         "FloorConnectionAxisAboveRoughScreedAtRiserMm":m.create_entity('IfcLengthMeasure',round(float(floorP[2])*1000,2)),
         "OutletAdapterStatus":"selected_basin_trap_and_washer_hose_connection_to_DN32_pending",
         "EngagementAudit":"Socket engagement audit - countertop",
         "AssemblyAllowanceStatus":"modeled_stop_reference; pipe2mm_gap; fitting_plain_leg_limit; verify_products",
         "WasherAxisAboveFinishedFloorMm":650,"BasinAxisAboveFinishedFloorMm":720,
         "ExistingSurveyPreserved":True,
-        "FittingAngleStatus":"exact45 washer/wye; basin_and_foot_modified_angles_pending_selected_products",
+        "FittingAngleStatus":"exact45_wye; basin_and_foot_modified_angles_pending_selected_products; washer_offset45s_retired",
         "HydraulicCapacityStatus":"combined_washer_basin_capacity_not_calculated"})
     import socket_engagement_audit as audit
     importlib.reload(audit)
     stopmm=round(stop*1000,4)
     audit_rows=audit.record(m,project,"countertop",[
-      ("Washer outlet to45",26,iw["PlainTip"],wi1["SocketMouth"],down,stopmm,45),
-      ("Washer45 to pipe",34,wi1["PlainTip"],wp_mouth,diag,stopmm,bend_leg),
-      ("Washer pipe to45",45,wp_tip,wi2["SocketMouth"],diag,stopmm,None),
-      ("Washer45 to wye",29,wi2["PlainTip"],top,down,stopmm,bend_leg),
+      ("Washer outlet to straight pipe",None,iw["PlainTip"],wp_mouth,down,stopmm,45),
+      ("Washer straight pipe to low wye",None,wp_tip,top,down,stopmm,float(np.linalg.norm(wp_tip-wp_mouth)-T)*1000),
       ("Basin outlet to pipe",22,ib["PlainTip"],bp1_mouth,down,stopmm,45),
       ("Basin vertical pipe to bend",45,bp1_tip,bi2["SocketMouth"],down,stopmm,None),
       ("Basin bend to common pipe",47,bi2["PlainTip"],bp2_mouth,run,stopmm,45),
       ("Basin common pipe to bend",45,bp2_tip,bi3["SocketMouth"],run,stopmm,None),
       ("Basin bend to wye link",34,bi3["PlainTip"],bp3_mouth,-branch,stopmm,bend_leg),
       ("Basin link to wye",40,bp3_tip,branchmouth,-branch,stopmm,None),
-      ("Wye to collector",24,bottom,collector_mouth,down,stopmm,tee_leg*1000),
-      ("Collector to foot bend",45,collector_tip,fi["SocketMouth"],down,stopmm,None),
-      ("Foot bend to eccentric32 socket",None,fi["PlainTip"],reducer_mouth,toward,39.5,45),
+      ("Low wye direct to foot bend",None,bottom,fi['SocketMouth'],down,stopmm,tee_leg*1000),
+      ("Foot bend to straight floor pipe",None,fi['PlainTip'],collector_mouth,toward,stopmm,45),
+      ("Straight floor pipe to eccentric32 socket",None,collector_tip,reducer_mouth,toward,39.5,float(np.linalg.norm(collector_tip-collector_mouth)-T)*1000),
       ("Reducer to50 bend",44.4,tip,fl["SocketMouth"],toward,48.16,46),
       ("Floor50 bend to socket",40,end,socket_mouth,down,48.16,49)])
     # Receiving parts are placed deeper; axes of the two wall outlets remain unchanged.
     # Retained old riser reference remains a survey; proposed cut is separately recorded.
     log=ifcopenshell.validate.json_logger();ifcopenshell.validate.validate(m,log);assert not log.statements,log.statements[:3]
     assert original.issubset({x.GlobalId for x in m.by_type("IfcProduct")})
+    assert all(m.by_guid(gid).to_string()==text for gid,text in shower_signatures.items())
     settings=ifcopenshell.geom.settings()
     for e in products:
         if 'HTR172720' in e.Name:
@@ -322,6 +355,16 @@ def build(project):
         else:
             assert ifcopenshell.geom.create_shape(settings,e).geometry.verts
     m.write(str(project/"models/house.ifc"))
+    import json
+    (project/'exports/countertop_dn32_validation.json').write_text(json.dumps({
+        'schema_validation_errors':len(log.statements),'active_components':len(products),
+        'active_diameter_before_transition_mm':32,'all_original_product_and_port_ids_retained':True,
+        'shower_products_unchanged':len(shower_signatures),'audited_joints':len(audit_rows),
+        'washer_drop_straight':True,'wye_directly_in_foot_bend':True,
+        'wye_axis_from_boiler_wall_mm':300,'wye_axis_above_rough_screed_mm':round(teeP[2]*1000,3),
+        'wall_axis_behind_rough_B_mm':round((Y-rough_wall)*1000,2),
+        'floor_seal_collar_above_rough_screed_mm':round(collar_low*1000,1),
+        'hydraulic_and_appliance_compatibility':'pending; geometry_not_installation_approval'},indent=2),encoding='utf-8')
     (project/"exports/countertop_socket_waste.md").write_text(
       "# Basin/washer — DN32 to eccentric172720 / DN50\n\n"
       "User confirmed the complete washer and basin route DN32 until the DN50 transition. "
@@ -334,8 +377,11 @@ def build(project):
       "DN50 is rolled downward. Shower default172710 and all former library types retained.\n\n"
       f"Wall stack axis now {(Y-rough_wall)*1000:.2f} mm behind roughB; outlet sockets project "
       f"{wall_projection-20:.2f} mm beyond the proposed20 mm wall finish. This is a fit proposal, not a survey. "
-      "ConfirmedX/height axes retained. The short floor socket pipe is retired; "
-      f"foot bend enters the eccentric32 socket directly by{fitting_engagement*1000:.1f} mm, "
+      "ConfirmedX/height axes retained. Washer drop is straight beneath its outlet; "
+      "the wye is lowered directly into the floor-bend socket at the sameX. "
+      "The former washer45-degree offset bends are retired/disconnected with their GlobalIds retained. "
+      "The basin upper bend height and3% run are retained; its lower turn and diagonal are refitted to the low wye. "
+      f"A straightDN32 floor link enters the eccentric32 socket by{pipe_engagement*1000:.1f} mm, "
       "and its50 spigot enters the50 bend by45.5 mm. DN32 fitting engagement33.9 mm, "
       "ordinary pipe engagement32.4 mm. Manufacturer mounting/thermal instructions still required.\n\n"
       f"Single floor socket full collar remains {collar_low*1000:.1f} mm above rough screed. "
