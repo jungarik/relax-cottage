@@ -1,0 +1,19 @@
+{
+  "status": "footprint study; not fabrication dimensions",
+  "depth_mm": 400,
+  "rear_run_length_mm": 2608.0,
+  "front_run_length_mm": 2621.1,
+  "occupied_floor_m2": 1.046,
+  "remaining_to_rough_B_mm": 1739.0,
+  "clear_to_countertop_mm": 1119.0,
+  "clear_to_current_toilet_bowl_mm": 1088.4,
+  "clear_along_boiler_wall_to_rough_door_jamb_mm": 176.0,
+  "limitations": [
+    "wall finishes and rear gap reduce clearances",
+    "door swings and cabinet fronts not modeled",
+    "spare DN50 outlet lies under storage footprint; preserve accessible service space",
+    "2000mm height illustrative; module widths unset"
+  ],
+  "global_id": "1o6QJQE_H3URV1$zsFLDsy",
+  "ifc_validation_errors": 0
+}
