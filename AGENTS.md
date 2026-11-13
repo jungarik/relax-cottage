@@ -2,7 +2,7 @@
 
 ## Bathroom wall A storage footprint study
 - User requests 400 mm deep tall storage from the 46 mm wall A step to the boiler-room shared wall. Requirements and a labeled study envelope are recorded in IFC; generator: scripts/bathroom_wall_a_storage.py.
-- Survey-derived rear run is 2608 mm; the boiler-side wall taper makes the front envelope 2621.1 mm. Final fillers, module widths, height, rear gap and finishes remain unset. Display height 2000 mm is illustrative only.
+- Survey-derived rear run is 2608 mm; the boiler-side wall taper makes the front envelope 2621.1 mm. User confirmed nominal 600 mm door divisions and two 1000 mm tiers, total 2000 mm above finished floor. Four 600 mm divisions start at the step; the derived 221.1 mm residual is at the boiler wall. Final fillers, cut sizes, plinth, rear gap and finishes remain unset. The 2 mm front seams and 20 mm front thickness are display assumptions within the 400 mm envelope.
 - Rough-wall study occupies 1.046 m2, leaves 1119 mm to the countertop and 1088.4 mm to the current Duravit bowl envelope. It ends 176 mm before the rough boiler-door jamb along the side wall. These are closed-front geometric gaps, without cabinet/door opening checks or extra rear/finish allowances.
 - Spare DN50 outlet near wall A falls under this footprint; preserve service access and coordinate a plinth/service compartment before cabinet detailing. See exports/wall_a_storage_study.json.
 
