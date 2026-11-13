@@ -177,4 +177,8 @@ def build(project):
     bpy.context.window.scene=scene
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
+    # Preserve the user-requested downstream tee when refreshing the basin study.
+    if get_psets(room).get("Bathroom_ToiletWaterConnection"):
+        from bathroom_toilet_water import build as build_toilet_water
+        build_toilet_water(project)
     return {"hot_axis_mm":1300,"cold_axis_mm":1450,"height_aff_mm":600,"chases_mm":"35 x 25"}

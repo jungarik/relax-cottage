@@ -1,5 +1,10 @@
 # Kitchen design
 
+## Toilet cold-water branch
+- User requested a bottom-inlet cistern supplied through a tee from the washbasin cold-water pipe. Record in IFC Bathroom_ToiletWaterConnection. This is an explicit exception to individual home-run lines.
+- scripts/bathroom_toilet_water.py runs after bathroom_basin_water.py. Current 500 mm AFF tee and 300 mm AFF outlet, 250 mm toward basin from toilet axis, are proposals only. Final toilet model, inlet side, mounting coordinates and hose remain unset.
+- Keep this branch above finished floor and without water-pipe crossings. Tee needs a removable service cover behind the vanity; access and wall recess are pending, not completed or approved. Do not cut wall/XPS. Existing PARVA K27-004 envelope is not evidence of bottom-inlet compatibility. See exports/toilet_water_recommendations.md.
+
 Use Blender with Bonsai and IfcOpenShell Python to author and validate the IFC4 model.
 Use models/house.ifc as the source of truth for BIM geometry, placements, equipment and engineering systems. IFC length units are millimeters. Convert to meters only at Blender or SI API boundaries. kitchen_data.json is the historical bootstrap input and still feeds the legacy Blender preview.
 Room width and depth are confirmed clear internal dimensions measured between the inner wall surfaces. Wall thickness extends outward from this interior footprint. Room height is measured from the finished floor to the ceiling.
