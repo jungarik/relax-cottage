@@ -1,0 +1,15 @@
+{
+  "schema_errors": 0,
+  "wall_global_id": "1Z3CAslOrLfwvfSX$Qq7xa",
+  "thickness_mm": 200,
+  "bathroom_inside_x_mm": -300,
+  "kitchen_inside_x_mm": -100,
+  "bathroom_clear_widths_mm": [
+    3877,
+    3953
+  ],
+  "full_shared_wall_height_mm": 2900.0,
+  "original_product_ids_retained": true,
+  "bathroom_equipment_and_electrical_positions": "unchanged",
+  "local_display": "ceiling_cutaway"
+}

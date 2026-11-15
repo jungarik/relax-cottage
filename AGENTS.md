@@ -1,5 +1,10 @@
 # Kitchen design
 
+## Bathroom wall D thickness — 200 mm
+- User set bathroom D / shared kitchen C total wall thickness to 200 mm. Keep the bathroom inside plane fixed at project X=-300 mm and local rough-scene X=3879 mm. Kitchen-facing plane moves from X=0 to X=-100 mm.
+- Retain shared wall GlobalId 1Z3CAslOrLfwvfSX$Qq7xa and its full 2900 mm modeled height; bathroom-local scenes show a ceiling-clipped presentation only. Bathroom clear widths remain 3877 / 3953 mm, and bathroom equipment, electrical markers and service coordinates remain unchanged.
+- scripts/bathroom_wall_d_thickness.py updates the IFC profile and Blender views. Total thickness is confirmed; material/layer specifications remain unselected. See exports/bathroom_wall_d_thickness.json.
+
 ## Boiler-room lighting switch backbox on bathroom wall C
 - User requested a backbox on the bathroom inside face of C: centre 470 mm from A and 1015 mm above rough screed (NOT XPS), controlling boiler-room lighting.
 - A single vertical proposed chase connects its top to existing JB2 at the same 470 mm axis and 2360 mm rough-screed height. Centre separation is 1345 mm. JB2 physical dimensions remain unknown; chase currently reaches its measured centre.
