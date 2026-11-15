@@ -1,5 +1,11 @@
 # Kitchen design
 
+## Existing electrical junction boxes on bathroom wall C
+- User reported two existing distribution/junction boxes on the bathroom inside face of boiler-side wall C, for use in subsequent electrical design. Record as IfcJunctionBox and retain their GlobalIds.
+- Both are at 2360 mm above TOP OF ROUGH SCREED, explicitly not above XPS. Offsets from the inside A plane along +Y are 220 and 470 mm. Distances are interpreted as centres; this interpretation is recorded separately from the supplied measurements.
+- Physical box shape, width, height, depth, circuits and cable connections are unknown. Blender/IFC show 60 mm circle-and-cross POSITION SYMBOLS only, not assumed box sizes. No new chases or electrical routes are assigned.
+- scripts/bathroom_wall_c_junction_boxes.py derives the face from the current 3877/3953 survey and fixed D frame. See exports/bathroom_wall_c_junction_boxes.json.
+
 ## Corrected bathroom survey widths — C moves, D fixed
 - User corrected rough internal C–D widths to 3877 mm at A and 3953 mm at B. Supersede earlier 3879 / 3949 measurements.
 - Keep kitchen-side D fixed. Existing rough-scene D coordinate stays X=3879 mm; C becomes X=2 mm at A and X=-74 mm at B. This fixed scene origin is not a room width. IFC D remains X=-300 mm; measured C inside faces are X=-4177 at A and X=-4253 at B.

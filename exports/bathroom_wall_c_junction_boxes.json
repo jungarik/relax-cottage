@@ -1,0 +1,41 @@
+{
+  "validation_errors": 0,
+  "boxes": [
+    {
+      "name": "Bathroom wall C existing junction box 1",
+      "global_id": "3$YJFkky9Dde$fhsF7gzd7",
+      "height_above_rough_screed_mm": 2360,
+      "centre_from_A_mm": 220,
+      "rough_scene_centre_mm": [
+        -5.81673679289366,
+        220.0,
+        2360.0
+      ],
+      "ifc_centre_mm": [
+        -4184.816736792894,
+        80.99999999999999,
+        2260.0
+      ],
+      "physical_dimensions": null
+    },
+    {
+      "name": "Bathroom wall C existing junction box 2",
+      "global_id": "1WrHj51I9EOhmHy5DRsLBG",
+      "height_above_rough_screed_mm": 2360,
+      "centre_from_A_mm": 470,
+      "rough_scene_centre_mm": [
+        -14.699392239363982,
+        470.0,
+        2360.0
+      ],
+      "ifc_centre_mm": [
+        -4193.699392239364,
+        330.99999999999994,
+        2260.0
+      ],
+      "physical_dimensions": null
+    }
+  ],
+  "symbol_diameter_mm": 60,
+  "symbol_is_not_physical_size": true
+}
