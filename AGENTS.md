@@ -1,5 +1,9 @@
 # Kitchen design
 
+## Coordinated overview of all three rooms
+- User wants kitchen, bathroom and boiler room displayed together. Use scene House - kitchen bathroom boiler room in models/house_preview.blend for the general view, not the kitchen-only survey scene.
+- scripts/house_coordinated_overview.py links the existing coordinated preview objects and sets a framed top view with room labels. Source room scenes remain available; no IFC dimensions or placements are changed by this presentation command.
+
 ## Exact kitchen rough-shell survey
 - User supplied clear ROUGH inside side lengths: A8306 mm, B8317 mm, C2996 mm, D2996 mm. Rough screed to rough ceiling is2884 mm. These supersede the historical8000x3000 room and2900 height. Keep kitchen_data.json as the historical bootstrap snapshot.
 - Kitchen C is the same physical wall/GlobalId as bathroom D,200 mm thick: kitchen face X=-100 mm, bathroom face X=-300 mm stay fixed. Wall A is the common yard-facing continuation with bathroom A; retain separate product identities and the bathroom's local step.
