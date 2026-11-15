@@ -1,5 +1,11 @@
 # Kitchen design
 
+## Linked schematic and furniture scene set
+- User requested a node-visible schematic overview, a furniture assessment overview and individual room scenes, while preserving all defined objects and dimensions. scripts/house_scene_views.py creates numbered scenes01–08 for both styles across house/kitchen/bathroom/boiler room. See exports/house_scene_views.md.
+- View instances share source geometry/materials and follow source transforms through constraints. Bathroom views apply only the existing coordination transform. Do not edit view copies as independent BIM products. Re-run this generator after adding source objects or replacing datablocks.
+- Schematic walls, furniture and XPS are wire envelopes; service geometry remains ordinarily occluded, without In Front/X-ray. Furniture views exclude Services and Notes collections. Original source scenes and IFC remain unchanged.
+- After subsequent model/equipment revisions, refresh all eight views with house_scene_views.build(project), including derived contour geometry and per-scene cameras. Keep01 House - schematic as the default general engineering view unless the user requests another scene. Scene cameras allow room views to switch with the scene selector; Numpad0 restores camera view after orbiting.
+
 ## Coordinated overview of all three rooms
 - User wants kitchen, bathroom and boiler room displayed together. Use scene House - kitchen bathroom boiler room in models/house_preview.blend for the general view, not the kitchen-only survey scene.
 - scripts/house_coordinated_overview.py links the existing coordinated preview objects and sets a framed top view with room labels. Source room scenes remain available; no IFC dimensions or placements are changed by this presentation command.
