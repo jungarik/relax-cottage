@@ -25,6 +25,9 @@ def build(project):
     source_objects=list(bpy.data.objects)
     signature={o.name:(o.data.as_pointer() if o.data else None,tuple(o.location),tuple(o.rotation_euler),tuple(o.scale),o.display_type) for o in source_objects if not o.get('SceneViewSource') and not o.get('SceneViewRoot')}
     ifc_hash=hashlib.sha256((project/'models/house.ifc').read_bytes()).hexdigest()
+    import ifcopenshell
+    bim=ifcopenshell.open(str(project/'models/house.ifc'))
+    service_ids={e.GlobalId for kind in ('IfcPipeSegment','IfcPipeFitting','IfcValve','IfcJunctionBox') for e in bim.by_type(kind)}
     # Remove only generated view instances, never the authoritative/source objects.
     for o in list(bpy.data.objects):
         if o.get('SceneViewSource') or o.get('SceneViewRoot'):bpy.data.objects.remove(o,do_unlink=True)
@@ -39,6 +42,8 @@ def build(project):
         n=o.name.lower()
         if o.type=='FONT':return 'Notes'
         if o.get('EngineeringCategory'):return o['EngineeringCategory']
+        if (o.get('IFC GlobalId') or o.get('IFC_GlobalId')) in service_ids:return 'Services'
+        if any(c.name in ('Shower waste connection - proposed','Countertop waste - shared socket assembly') for c in o.users_collection):return 'Services'
         if room=='Kitchen':
             if o.name in ['A','B','C','D','Kitchen floor reference'] or 'ceiling' in n:return 'Structure'
             return 'Equipment'
@@ -51,7 +56,11 @@ def build(project):
                                'socket box','identification ring','schell','rehau','ra utitan','rautitan','water inlet','water reference',
                                'toilet tee','toilet outlet','protective','well water','fala','electrical','heating descent']):return 'Services'
         return 'Equipment'
+    def retired(o):
+        status=str(o.get('Status','')).lower()
+        return any(word in status for word in ('superseded','retired','obsolete','disconnected_reference'))
     def visible(o,scene):
+        if retired(o):return False
         return not o.hide_viewport and not o.hide_get(view_layer=scene.view_layers[0])
     def overview_room(o):
         n=o.name
@@ -91,6 +100,7 @@ def build(project):
                 constraint=cp.constraints.new('COPY_TRANSFORMS');constraint.name='Follow authoritative source transform'
                 constraint.target=src;constraint.target_space='WORLD';constraint.owner_space='LOCAL'
                 cp.show_in_front=False
+                if retired(src):cp.hide_render=True
                 if style=='schematic' and cat in ['Structure','Equipment'] and cp.type=='MESH':cp.display_type='WIRE'
                 if style=='furniture' and cat=='Structure' and cp.type=='MESH':cp.display_type='TEXTURED'
                 mapping[src]=cp;status[cp]=not visible(src,source)

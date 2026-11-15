@@ -1,5 +1,11 @@
 # Kitchen design
 
+## Superseded drainage drawing deleted; active shower geometry visible
+- User explicitly requested deletion, not hiding, of the old DN40 countertop/washer drawing. scripts/remove_superseded_drainage_preview.py removes the31 specifically identified superseded source objects from Countertop waste - concealed wall B, their view copies and only their now-unused geometry datablocks. Do not recreate this old route. This supersedes earlier instructions to retain these particular Blender preview curves as hidden references.
+- Keep the14 current countertop DN32/DN50 components,7 current shower components and all IFC/library identities. Two removed old socket meshes reused the GlobalIds of the current active outlets; their IFC products remain active and must not be deleted.
+- house_scene_views classifies IfcPipeSegment/IfcPipeFitting/IfcValve/IfcJunctionBox by IFC identity as Services, so Shower DN50 pipe/bends/socket are actual shaded geometry, not equipment wire boxes. Any remaining explicitly retired view instances are excluded from viewport and renders.
+- bathroom_basin_water.py now checks protected-envelope clearance against the active socket meshes, without referencing the removed Washbasin Ø40 curve. Two saved scenes remain. See exports/removed_superseded_drainage_preview.json.
+
 ## Only two saved Blender scenes — current workflow
 - User removed individual room views and all legacy scene entries. Save ONLY01 House - schematic (engineering/services) and02 House - furniture in the SINGLE working file models/house_preview.blend. This supersedes the earlier8-scene and per-room-scene requests.
 - Source objects/collections, materials, cameras and lights are retained under excluded SOURCE | Authoring data (hidden) collections. IFC geometry, placements, product identities and measurements remain unchanged. Do not purge these source assets or create extra .blend files.

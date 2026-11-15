@@ -40,28 +40,16 @@
   "object_geometry_material_camera_light_data_deleted": false,
   "before": {
     "scenes": 12,
-    "objects": 1731,
-    "meshes": 934,
-    "curves": 1438,
-    "file_bytes": 3570188
+    "objects": 1655,
+    "meshes": 938,
+    "curves": 1721,
+    "file_bytes": 3356586
   },
   "after": {
     "scenes": 2,
-    "objects": 1731,
-    "meshes": 934,
-    "curves": 1438,
-    "file_bytes": 3386437
-  },
-  "initial_saved_scene_count": 18,
-  "final_saved_scene_count": 2,
-  "initial_removed_room_scenes": [
-    "03 Kitchen - schematic",
-    "04 Kitchen - furniture",
-    "05 Bathroom - schematic",
-    "06 Bathroom - furniture",
-    "07 Boiler room - schematic",
-    "08 Boiler room - furniture"
-  ],
-  "legacy_authoring_scene_entries_removed": 10,
-  "restore_refresh_remove_roundtrip_verified": true
+    "objects": 1655,
+    "meshes": 938,
+    "curves": 1721,
+    "file_bytes": 3343717
+  }
 }
