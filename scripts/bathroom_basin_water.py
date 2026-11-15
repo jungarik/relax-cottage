@@ -22,6 +22,8 @@ def build(project):
     for obj in list(collection.objects):
         bpy.data.objects.remove(obj,do_unlink=True)
     props=get_psets(room)["Bathroom_BasinWaterConnections"]
+    survey=get_psets(room)['Bathroom_ConstructionSurvey']
+    left=.0+get_psets(room).get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000-survey['WallCToDAtBMm']/1000
     pset.edit_pset(model,pset=model.by_id(props["id"]),properties={
         "ProposedAxisAboveFinishedFloorMm":600,
         "ProposedHotAxisFromBoilerWallMm":props['ProposedHotAxisFromBoilerWallMm'],
@@ -85,7 +87,7 @@ def build(project):
             part["IFC GlobalId"]=obj.GlobalId
         return obj
     for service,offset,mat in (("hot",props['ProposedHotAxisFromBoilerWallMm'],hot),("cold",props['ProposedColdAxisFromBoilerWallMm'],cold)):
-        x=-.070+offset/1000
+        x=left+offset/1000
         fitting=[]
         for name in ("REHAU RX+ 14563581001 · a40 b27 c41",
                      "REHAU 16 mm inlet · axis 7 mm into rough wall",

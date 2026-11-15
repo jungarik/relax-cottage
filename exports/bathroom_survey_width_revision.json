@@ -1,0 +1,25 @@
+{
+  "schema_errors": 0,
+  "original_product_ids_retained": true,
+  "wall_D_scene_x_mm": 3879,
+  "width_at_A_mm": 3877,
+  "width_at_B_mm": 3953,
+  "wall_C_scene_x_at_A_mm": 2,
+  "wall_C_scene_x_at_B_mm": -74,
+  "wall_C_delta_at_A_mm": 2,
+  "wall_C_delta_at_B_mm": -4,
+  "toilet_clear_bay_mm": 1255,
+  "toilet_axis_from_D_mm": 1887.5,
+  "existing_toilet_waste_from_D_mm": 1700,
+  "toilet_target_offset_mm": 187.5,
+  "countertop_mm": 1438,
+  "shower_outside_from_D_mm": 1260,
+  "fixed_kitchen_wall_verified_against_git": true,
+  "ifc_A_B_widths_verified_mm": [
+    3877,
+    3953
+  ],
+  "source_product_count": 203,
+  "floor_collar_clearance_mm": 30.3,
+  "opening_and_filling_ids_preserved": true
+}

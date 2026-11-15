@@ -100,7 +100,8 @@ def build(project, side='hygiene', model=None, save=True):
         item.PredefinedType='BEND'
         parts=[]
         # Existing RX+ 16-Rp1/2 candidate, turned onto the toilet face of the partition.
-        transform=Matrix.Translation(Vector((face,yy,z))) @ Matrix.Rotation(-inward*math.pi/2,4,'Z') @ Matrix.Translation(Vector((-.080,-(2.139-.020),-.720)))
+        source_axis=get_psets(room).get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000-survey['WallCToDAtBMm']/1000+.150
+        transform=Matrix.Translation(Vector((face,yy,z))) @ Matrix.Rotation(-inward*math.pi/2,4,'Z') @ Matrix.Translation(Vector((-source_axis,-(2.139-.020),-.720)))
         for name in ('REHAU RX+ 14563581001 · a40 b27 c41',
                      'REHAU 16 mm inlet · axis 7 mm into rough wall',
                      'RAUTITAN sleeve · illustrative'):

@@ -23,6 +23,7 @@ def build(project):
     original={e.GlobalId for e in m.by_type('IfcProduct')}
     room=next(e for e in m.by_type('IfcSpace') if e.Name=='Bathroom')
     records=get_psets(room)
+    assert records['Bathroom_ConstructionSurvey']['WallCToDAtBMm']==3949,'Historical layout finalizer; later measured-width revision must not be overwritten'
     assert records['Bathroom_FixtureRequirements']['CountertopLengthMm']==1438
     scene=bpy.data.scenes['Bathroom - rough survey']
     bpy.context.window.scene=scene

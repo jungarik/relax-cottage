@@ -18,7 +18,8 @@ def build(root, snapshot=None):
     else:
         guid, props = snapshot
     survey = props["Bathroom_ConstructionSurvey"]
-    width = survey["WallCToDAtAMm"] / 1000
+    width = props.get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',survey['WallCToDAtAMm']) / 1000
+    front_left = width-survey['WallCToDAtAMm']/1000
     rear_width = survey["WallCToDAtBMm"] / 1000
     rear_left = width - rear_width  # Align both widths to the kitchen-side wall in the preview.
     depth = survey["WallAToBFromProjectionToBoilerRoomMm"] / 1000
@@ -71,7 +72,7 @@ def build(root, snapshot=None):
     concrete = (0.45, 0.43, 0.39)
     masonry = (0.64, 0.57, 0.48)
     orange = (0.92, 0.40, 0.13)
-    surface("Rough screed - local Z0", [(0, 0, 0), (shoulder, 0, 0), (shoulder, step, 0), (width, step, 0), (width, depth, 0), (rear_left, depth, 0)], concrete)
+    surface("Rough screed - local Z0", [(front_left, 0, 0), (shoulder, 0, 0), (shoulder, step, 0), (width, step, 0), (width, depth, 0), (rear_left, depth, 0)], concrete)
     beam_height = survey.get("WallBRingBeamHeightMm", 0) / 1000
     if not 0 <= beam_height < b_min:
         raise ValueError("Ring beam height exceeds wall B height")
@@ -86,7 +87,7 @@ def build(root, snapshot=None):
     boiler_head = survey["BoilerDoorRoughHeadAboveScreedMm"] / 1000
 
     def side_point(y, z):
-        return (rear_left * y / depth, y, z)
+        return (front_left+(rear_left-front_left) * y / depth, y, z)
 
     def side_top(y):
         return a_min + (b_min - a_min) * y / depth
@@ -126,7 +127,7 @@ def build(root, snapshot=None):
     outline("Door frame datum: 2253 mm to wall B", [(jamb, frame_y, 0), (kitchen_jamb, frame_y, 0)])
     # Use the lower surveyed ceiling level for the wall face; the upper strip shows the measured range.
     cut = a_min
-    surface("Wall A - full height", [(0,0,0), (shoulder,0,0), (shoulder,0,cut), (0,0,cut)], masonry)
+    surface("Wall A - full height", [(front_left,0,0), (shoulder,0,0), (shoulder,0,cut), (front_left,0,cut)], masonry)
     surface("Wall A continuation face", [(shoulder,step,0), (jamb,step,0), (jamb,step,cut), (shoulder,step,cut)], orange)
     surface("Wall A above yard doorway",
             [(jamb,step,head), (kitchen_jamb,step,head),
@@ -160,7 +161,7 @@ def build(root, snapshot=None):
     label(f"Wall run {mm(run)} mm / step {mm(step)} mm", ((shoulder+jamb)/2, -0.12, cut + 0.06), 0.08)
     label(f"A–B: {mm(depth)} mm / {mm(depth-step)} mm by doorway", (1.8, 0.75, 0.12), 0.086)
     label(f"Frame–B: {mm(depth-frame_y)} mm", (width-opening/2, frame_y-0.10, 0.02), 0.08)
-    label(f"C–D: {mm(width)} mm at A / {mm(rear_width)} mm at B", (1.4, -0.26, 0.02), 0.083)
+    label(f"C–D: {mm(width-front_left)} mm at A / {mm(rear_width)} mm at B", (1.4, -0.26, 0.02), 0.083)
     if kitchen_jamb < width:
         pier_center = (kitchen_jamb + width) / 2
         outline("Kitchen-side jamb dimension leader",

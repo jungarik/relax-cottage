@@ -32,7 +32,9 @@ def build(project):
     context = next(c for c in model.by_type('IfcGeometricRepresentationSubContext') if c.ContextIdentifier == 'Body')
     cold = records['Bathroom_BasinWaterConnections']
     # Same rough-survey transform as bathroom_basin_water.py; reject stale source positions.
-    x = -.070 + cold['ProposedColdAxisFromBoilerWallMm'] / 1000
+    right=records.get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000
+    left=right-records['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000
+    x = left + cold['ProposedColdAxisFromBoilerWallMm'] / 1000
     wall = 2.139
     y = wall + cold['ProposedPipeAxisBehindRoughWallMm'] / 1000
     ff = .120
@@ -40,8 +42,7 @@ def build(project):
     bounds = [toilet_axis.matrix_world @ Vector(v) for v in toilet_axis.bound_box]
     tx = (min(v.x for v in bounds) + max(v.x for v in bounds)) / 2
     if records.get('Bathroom_LayoutRevision'):
-        tx=(records['Bathroom_ConstructionSurvey']['WallCToDAtAMm']-
-            records['Bathroom_LayoutRevision']['ToiletAxisFromDMm'])/1000
+        tx=right-records['Bathroom_LayoutRevision']['ToiletAxisFromDMm']/1000
     outlet_x = tx - .250
     outlet_z = ff + .300
     tee_z = outlet_z  # user requested straight branch at the outlet level

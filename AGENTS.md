@@ -1,5 +1,11 @@
 # Kitchen design
 
+## Corrected bathroom survey widths — C moves, D fixed
+- User corrected rough internal C–D widths to 3877 mm at A and 3953 mm at B. Supersede earlier 3879 / 3949 measurements.
+- Keep kitchen-side D fixed. Existing rough-scene D coordinate stays X=3879 mm; C becomes X=2 mm at A and X=-74 mm at B. This fixed scene origin is not a room width. IFC D remains X=-300 mm; measured C inside faces are X=-4177 at A and X=-4253 at B.
+- The C-side countertop assembly follows C by -4 mm at B. Countertop remains 1438 mm, shower outside face remains 1260 mm from D; toilet bay becomes 1255 mm and its centre 1887.5 mm from D. Existing toilet floor waste stays surveyed at 1700 mm from D (target lateral offset 187.5 mm).
+- scripts/bathroom_survey_width_revision.py applies this migration; Bathroom_SurveySceneFrame preserves the fixed datum. Do not rerun the historical bathroom_layout_finalize.py against the later survey.
+
 ## Bathroom layout revision — 1400 mm countertop modules / 1260 mm shower outside
 - User restored countertop modules to 600 mm washer + 800 mm vanity, plus the retained 38 mm floor-reaching side support: total 1438 mm. Preserve the current 870 mm countertop top and other unrelated heights.
 - Basin, mixer and mirror axes are 1000 mm from boiler-side bathroom wall C. Basin hot/cold candidates shift to 1200 / 1350 mm from C; retain their 150 mm spacing, heights, straight descents and toilet cold tee.

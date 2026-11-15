@@ -12,6 +12,9 @@ def build(project):
     model=ifcopenshell.open(str(project/"models/house.ifc"))
     room=next(o for o in model.by_type("IfcSpace") if o.Name=="Bathroom")
     props=get_psets(room)["Bathroom_FixtureRequirements"]
+    records=get_psets(room)
+    left_project=-.300-records['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000
+    left_local=records.get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000-records['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000
     mirror=next(o for o in model.by_type("IfcFurnishingElement") if o.Name=="Bathroom rectangular mirror")
     width=props["MirrorWidthMm"]/1000
     height=props["MirrorHeightMm"]/1000
@@ -19,7 +22,7 @@ def build(project):
     axis=props["MirrorAxisFromBoilerWallMm"]/1000
     from ifcopenshell.util.placement import get_local_placement
     mirror_matrix=get_local_placement(mirror.ObjectPlacement)
-    mirror_matrix[0,3]=(-4.249+axis-width/2)*1000
+    mirror_matrix[0,3]=(left_project+axis-width/2)*1000
     geometry.edit_object_placement(model,product=mirror,matrix=mirror_matrix,is_si=False)
     spacing=props["MirrorSideLightProposedAxisOffsetMm"]/1000
     beam=(get_psets(room)["Bathroom_ConstructionSurvey"]["WallBHeightMinMm"]-
@@ -45,14 +48,14 @@ def build(project):
         "ProposedTopFrontHeightMm":150,"LowerFronts":"equal_height",
         "TopDrawerTrapCutout":"required_geometry_pending",
         "CarcassDimensionsStatus":"unselected"})
-    matrix=np.eye(4);matrix[:3,3]=[-3.649,1.4,.020]
+    matrix=np.eye(4);matrix[:3,3]=[left_project+.600,1.4,.020]
     geometry.edit_object_placement(model,product=vanity,matrix=matrix,is_si=True)
     chases={}
     for side,dx in (("left",-spacing),("right",spacing)):
         obj=entity("IfcBuildingElementProxy","Bathroom mirror "+side+" wire chase")
         obj.ObjectType="PROPOSED_CABLE_CHASE"
         z=.020+props["MirrorSideLightProposedAxisAboveFinishedFloorMm"]/1000
-        matrix=np.eye(4);matrix[:3,3]=[-4.249+axis+dx-.010,2.,z]
+        matrix=np.eye(4);matrix[:3,3]=[left_project+axis+dx-.010,2.,z]
         if obj.Representation is None:
             rep=geometry.add_wall_representation(model,context=context,length=.020,
                 thickness=.020,height=beam-.100-z)
@@ -101,7 +104,7 @@ def build(project):
                 bpy.data.objects.remove(obj,do_unlink=True)
         local=scene_name in ("Bathroom - rough survey","Bathroom - finish design","Bathroom - entrance views")
         finish=scene_name in ("Bathroom - finish design","Bathroom - entrance views")
-        left=-.070 if local else -4.249
+        left=left_local if local else left_project
         wall=2.139 if local else 2.
         floor=.120 if local else .020
         x=left+axis

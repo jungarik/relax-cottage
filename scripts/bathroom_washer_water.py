@@ -23,7 +23,8 @@ def build(project):
     back=face+a
     assert pipe_axis==7 and back==20
     wall=2.139
-    x=.080
+    records=get_psets(room)
+    x=records.get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000-records['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000+.150
     z=.720
     brass=bpy.data.materials["Water inlet · brass"]
     chrome=bpy.data.materials["Water inlet · chrome"]

@@ -136,9 +136,10 @@ def build(project):
     rough_wall=2.139;floor=.120;wall=Y-setback90
     wall_projection=(rough_wall-wall)*1000
     requirements=get_psets(room)['Bathroom_FixtureRequirements']
+    left=get_psets(room).get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000-get_psets(room)['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000
     washer_axis=requirements['WasherBayWidthMm']/2
     basin_axis=requirements['BasinAxisFromBoilerWallMm']
-    Pwasher=np.array([-.070+washer_axis/1000,Y,.770]);Pbasin=np.array([-.070+basin_axis/1000,Y,.840])
+    Pwasher=np.array([left+washer_axis/1000,Y,.770]);Pbasin=np.array([left+basin_axis/1000,Y,.840])
     ew,iw=elbow("Bathroom washer waste outlet",Pwasher,[0,1,0],down,
         extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":650,"AxisFromBoilerWallMm":300,
                "OutletGeometry":"integral_elbow_socket_faces_room"})
@@ -197,7 +198,7 @@ def build(project):
     bp3_tip=teeP+branch*(tee_branch-pipe_engagement)
     bp3=pipe("Basin waste DN32 wye link",bp3_mouth,bp3_tip)
     # Foot route into surveyed riser490 from C and120 from B.
-    out=np.array([.420,2.019])
+    out=np.array([left+.490,2.019])
     delta=np.array([out[0]-footP[0],out[1]-footP[1],0.])
     plan_length=np.linalg.norm(delta)
     toward=unit([delta[0],delta[1],-.03*plan_length])
