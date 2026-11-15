@@ -1,5 +1,12 @@
 # Kitchen design
 
+## Exact kitchen rough-shell survey
+- User supplied clear ROUGH inside side lengths: A8306 mm, B8317 mm, C2996 mm, D2996 mm. Rough screed to rough ceiling is2884 mm. These supersede the historical8000x3000 room and2900 height. Keep kitchen_data.json as the historical bootstrap snapshot.
+- Kitchen C is the same physical wall/GlobalId as bathroom D,200 mm thick: kitchen face X=-100 mm, bathroom face X=-300 mm stay fixed. Wall A is the common yard-facing continuation with bathroom A; retain separate product identities and the bathroom's local step.
+- Four side lengths do not define angles. Current coordination keeps A perpendicular to fixed C and solves the other corner from the exact B and D lengths. Angles/diagonals remain unmeasured; do not describe the derived corner angle as surveyed. See Kitchen_ConstructionSurvey in IFC.
+- Kitchen height datum is rough screed, not finished floor. Finish build-up and kitchen-to-bathroom rough-floor level difference remain unknown. Preserve existing local reference transforms without presenting them as surveyed levelling.
+- scripts/kitchen_rough_survey.py updates IFC walls/space and Blender shell views, with a dedicated Kitchen - rough survey scene. Existing opening sizes/heights are inherited historical values pending rough-opening survey. Furniture remains illustrative and has not been refitted to this shell; five nominal600 mm bays need coordination against2996 mm wall C.
+
 ## Bathroom wall D thickness — 200 mm
 - User set bathroom D / shared kitchen C total wall thickness to 200 mm. Keep the bathroom inside plane fixed at project X=-300 mm and local rough-scene X=3879 mm. Kitchen-facing plane moves from X=0 to X=-100 mm.
 - Retain shared wall GlobalId 1Z3CAslOrLfwvfSX$Qq7xa and its full 2900 mm modeled height; bathroom-local scenes show a ceiling-clipped presentation only. Bathroom clear widths remain 3877 / 3953 mm, and bathroom equipment, electrical markers and service coordinates remain unchanged.

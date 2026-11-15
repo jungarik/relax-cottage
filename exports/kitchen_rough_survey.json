@@ -1,0 +1,55 @@
+{
+  "schema_errors": 0,
+  "original_product_ids_retained": true,
+  "inside_lengths_mm": {
+    "A": 8306.0,
+    "D": 2995.9999999999973,
+    "B": 8317.0,
+    "C": 2996.0
+  },
+  "rough_height_mm": 2884,
+  "shared_C_thickness_mm": 200,
+  "shared_C_kitchen_x_mm": -100,
+  "shared_C_bathroom_x_mm": -300,
+  "inside_corners_project_mm": [
+    [
+      -100.0,
+      0.0
+    ],
+    [
+      8206.0,
+      0.0
+    ],
+    [
+      8216.999999975485,
+      2995.9798063405774
+    ],
+    [
+      -100.0,
+      2996.0
+    ]
+  ],
+  "plan_assumption": "A perpendicular to fixed C; angles and diagonals unmeasured",
+  "rough_floor_level_relation_to_bathroom": "unknown; existing local reference transforms retained",
+  "openings": "legacy sizes and vertical levels, not newly surveyed",
+  "furniture": "legacy illustrative layout not refitted",
+  "wall_A": "common yard-facing continuation with bathroom A; original wall identities retained",
+  "wall_volume_checks": {
+    "A": {
+      "IFC_net_volume_m3": 5.659175576212185,
+      "Blender_volume_m3": 5.65917623312031
+    },
+    "B": {
+      "IFC_net_volume_m3": 7.412645772127112,
+      "Blender_volume_m3": 7.412644905761373
+    },
+    "C": {
+      "IFC_net_volume_m3": 1.9011329400471837,
+      "Blender_volume_m3": 1.901133097553648
+    },
+    "D": {
+      "IFC_net_volume_m3": 2.8517006332334605,
+      "Blender_volume_m3": 2.85170140519767
+    }
+  }
+}
