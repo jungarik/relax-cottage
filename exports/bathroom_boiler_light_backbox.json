@@ -1,0 +1,20 @@
+{
+  "schema_errors": 0,
+  "backbox_global_id": "2emtAXZnH1x9DBq_SAOsbR",
+  "JB2_global_id": "1WrHj51I9EOhmHy5DRsLBG",
+  "height_above_rough_screed_mm": 1015,
+  "axis_from_A_mm": 470,
+  "JB2_height_above_rough_screed_mm": 2360,
+  "centre_separation_mm": 1345,
+  "chase_display_length_mm": 1311,
+  "proposed_backbox_mm": [
+    68,
+    45
+  ],
+  "proposed_chase_mm": [
+    25,
+    25
+  ],
+  "controls": "boiler_room_lighting",
+  "wall_cut": false
+}

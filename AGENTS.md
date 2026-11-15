@@ -1,5 +1,10 @@
 # Kitchen design
 
+## Boiler-room lighting switch backbox on bathroom wall C
+- User requested a backbox on the bathroom inside face of C: centre 470 mm from A and 1015 mm above rough screed (NOT XPS), controlling boiler-room lighting.
+- A single vertical proposed chase connects its top to existing JB2 at the same 470 mm axis and 2360 mm rough-screed height. Centre separation is 1345 mm. JB2 physical dimensions remain unknown; chase currently reaches its measured centre.
+- scripts/bathroom_boiler_light_backbox.py preserves IFC identities and the JB2 connection requirement. Backbox Ø68 x45 mm and chase25x25 mm are illustrative candidate envelopes matching prior electrical studies, not selected hardware or structural specifications. Source wall remains uncut; no cable/circuit type is selected.
+
 ## Existing electrical junction boxes on bathroom wall C
 - User reported two existing distribution/junction boxes on the bathroom inside face of boiler-side wall C, for use in subsequent electrical design. Record as IfcJunctionBox and retain their GlobalIds.
 - Both are at 2360 mm above TOP OF ROUGH SCREED, explicitly not above XPS. Offsets from the inside A plane along +Y are 220 and 470 mm. Distances are interpreted as centres; this interpretation is recorded separately from the supplied measurements.
