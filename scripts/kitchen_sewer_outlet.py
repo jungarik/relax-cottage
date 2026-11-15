@@ -10,6 +10,8 @@ from ifcopenshell.util.placement import get_local_placement
 
 def build(project):
     project=Path(project);sys.path.insert(0,str(project/'scripts'))
+    from two_scene_workspace import restore_sources
+    restore_sources(project)
     m=ifcopenshell.open(str(project/'models/house.ifc'))
     original={e.GlobalId for e in m.by_type('IfcProduct')}
     room=next(e for e in m.by_type('IfcSpace') if e.Name=='Kitchen')
@@ -91,7 +93,7 @@ def build(project):
     m.write(str(project/'models/house.ifc'))
     import house_scene_views
     importlib.reload(house_scene_views);house_scene_views.build(project)
-    bpy.context.window.scene=bpy.data.scenes['03 Kitchen - schematic'];bpy.context.view_layer.update()
+    bpy.context.window.scene=bpy.data.scenes['01 House - schematic'];bpy.context.view_layer.update()
     copy=next(o for o in bpy.context.scene.objects if o.get('SceneViewSource')==name)
     assert copy.visible_get(view_layer=bpy.context.view_layer)
     assert copy.data is marker.data
@@ -99,7 +101,7 @@ def build(project):
         'axis_from_C_mm':160,'rough_screed_height_mm':0,'project_coordinates_mm':point.tolist(),
         'distance_to_B_verified_mm':float(np.dot(point[:2]-cb,normal)),
         'distance_to_C_verified_mm':float(x-ca[0]),'new_pipe_route':False,'pipe_length_and_socket_unknown':True,
-        'all_eight_views_refreshed':True,'visible_in_kitchen_schematic':True}
+        'scene_views_refreshed':2,'visible_in_kitchen_schematic':True}
     (project/'exports/kitchen_sewer_outlet.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
     return report

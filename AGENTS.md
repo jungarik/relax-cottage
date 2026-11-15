@@ -1,9 +1,15 @@
 # Kitchen design
 
+## Only two saved Blender scenes — current workflow
+- User removed individual room views and all legacy scene entries. Save ONLY01 House - schematic (engineering/services) and02 House - furniture in the SINGLE working file models/house_preview.blend. This supersedes the earlier8-scene and per-room-scene requests.
+- Source objects/collections, materials, cameras and lights are retained under excluded SOURCE | Authoring data (hidden) collections. IFC geometry, placements, product identities and measurements remain unchanged. Do not purge these source assets or create extra .blend files.
+- Before a legacy generator that expects source scene names, call two_scene_workspace.restore_sources(project). It reconstructs only known authoring scenes temporarily from the saved manifest. After model changes call house_scene_views.build(project); it refreshes the TWO general views and removes only the temporary authoring scenes it restored/marked. Never delete an arbitrary newly created user scene automatically.
+- scripts/two_scene_workspace.py remove_scenes(project,explicit_names) removes only explicitly listed known scene entries, preserving all object/geometry/material/camera/light datablocks. No orphan data cleanup is authorized by this workflow. See exports/house_scene_views.md and exports/two_scene_workspace.json.
+
 ## Kitchen wall material and thickness — confirmed gas concrete 200 mm
 - User confirmed ALL kitchen walls A/B/C/D are 200 mm gas-concrete masonry, excluding external insulation. This supersedes the300 mm historical assumptions for A/B/D; shared C/bathroom D remains200 mm.
 - Preserve measured inside faces, room side lengths, openings and floor sewer-outlet coordinates. Reduce only outward masonry extents. External insulation thickness/presence, finishes, gas-concrete density/strength, manufacturer and subtype remain unmeasured/unselected; do not invent extra layers.
-- IFC Kitchen_WallConstruction and200 mm IfcMaterialLayerSet record this confirmation. scripts/kitchen_wall_construction.py updates the material association and invokes the parameterized kitchen shell generator, then all8 views. Opening void depth follows masonry thickness plus numerical cut allowances; window/door inside reference faces remain fixed.
+- IFC Kitchen_WallConstruction and200 mm IfcMaterialLayerSet record this confirmation. scripts/kitchen_wall_construction.py updates the material association and invokes the parameterized kitchen shell generator, then both general views. Opening void depth follows masonry thickness plus numerical cut allowances; window/door inside reference faces remain fixed.
 
 ## Existing kitchen sewer outlet Ø50 at rough screed
 - User reported an existing50 mm kitchen sewer outlet: axis1070 mm from rough inside B and160 mm from rough inside C, at the rough-screed datum Z=0 (not insulation/finished floor).
@@ -15,17 +21,17 @@
 - User measured wall A rough openings, near jamb offsets from inside kitchen C: window1 offset750, width1556, height1304 mm; door offset3341, width953, height2077 mm; window2 offset5334, width1557, height1314 mm.
 - User also measured window2 far jamb to D as1414 mm. The chain5334+1557+1414=8305 differs from wall A8306 by1 mm. Keep every observation; control current geometry from C offset5334 and width1557, deriving1415 to D. Do not silently overwrite the1414 measurement.
 - User subsequently measured bottoms above ROUGH SCREED: window1 1025 mm, window2 1030 mm, door170 mm. Derived heads are2329,2344,2247 mm respectively. These supersede the900 mm illustrative sills and0 mm door bottom. Do not reference XPS or finished floor for these heights. Rough aperture heights are not window/door product dimensions; frame/leaf sizes and final threshold/floor design remain unselected.
-- scripts/kitchen_opening_survey.py updates the existing opening/filling GlobalIds, refreshes the kitchen shell, then all8 house_scene_views. See exports/kitchen_opening_survey.json.
+- scripts/kitchen_opening_survey.py updates the existing opening/filling GlobalIds, refreshes the kitchen shell, then both general house_scene_views. See exports/kitchen_opening_survey.json.
 
 ## Linked schematic and furniture scene set
-- User requested a node-visible schematic overview, a furniture assessment overview and individual room scenes, while preserving all defined objects and dimensions. scripts/house_scene_views.py creates numbered scenes01–08 for both styles across house/kitchen/bathroom/boiler room. See exports/house_scene_views.md.
+- User now retains only the general schematic and furniture views, preserving all objects and dimensions. scripts/house_scene_views.py creates scenes01/02 for the whole house. Individual room scenes03–08 were explicitly removed. See exports/house_scene_views.md.
 - View instances share source geometry/materials and follow source transforms through constraints. Bathroom views apply only the existing coordination transform. Do not edit view copies as independent BIM products. Re-run this generator after adding source objects or replacing datablocks.
-- Schematic walls, furniture and XPS are wire envelopes; service geometry remains ordinarily occluded, without In Front/X-ray. Furniture views exclude Services and Notes collections. Original source scenes and IFC remain unchanged.
-- After subsequent model/equipment revisions, refresh all eight views with house_scene_views.build(project), including derived contour geometry and per-scene cameras. Keep01 House - schematic as the default general engineering view unless the user requests another scene. Scene cameras allow room views to switch with the scene selector; Numpad0 restores camera view after orbiting.
+- Schematic walls, furniture and XPS are wire envelopes; service geometry remains ordinarily occluded, without In Front/X-ray. Furniture views exclude Services and Notes collections. Source data is kept in hidden collections and IFC is unchanged by view refreshes.
+- After subsequent model/equipment revisions, refresh both views with house_scene_views.build(project), including derived contour geometry and cameras. Keep01 House - schematic as the default engineering view unless requested otherwise. Numpad0 restores camera view after orbiting.
 
 ## Coordinated overview of all three rooms
-- User wants kitchen, bathroom and boiler room displayed together. Use scene House - kitchen bathroom boiler room in models/house_preview.blend for the general view, not the kitchen-only survey scene.
-- scripts/house_coordinated_overview.py links the existing coordinated preview objects and sets a framed top view with room labels. Source room scenes remain available; no IFC dimensions or placements are changed by this presentation command.
+- Kitchen, bathroom and boiler room are displayed together in both saved01/02 scenes. The historical House - kitchen bathroom boiler room scene is now a hidden source collection, not a saved scene entry.
+- scripts/house_coordinated_overview.py is a legacy source helper; do not leave its standalone scene saved. Use the current two-scene workflow above.
 
 ## Exact kitchen rough-shell survey
 - User supplied clear ROUGH inside side lengths: A8306 mm, B8317 mm, C2996 mm, D2996 mm. Rough screed to rough ceiling is2884 mm. These supersede the historical8000x3000 room and2900 height. Keep kitchen_data.json as the historical bootstrap snapshot.

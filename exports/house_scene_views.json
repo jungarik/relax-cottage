@@ -8,7 +8,7 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 604
+      "objects": 1466
     },
     {
       "scene": "02 House - furniture",
@@ -18,55 +18,7 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 265
-    },
-    {
-      "scene": "03 Kitchen - schematic",
-      "style": "schematic",
-      "rooms": [
-        "Kitchen"
-      ],
-      "objects": 119
-    },
-    {
-      "scene": "04 Kitchen - furniture",
-      "style": "furniture",
-      "rooms": [
-        "Kitchen"
-      ],
-      "objects": 58
-    },
-    {
-      "scene": "05 Bathroom - schematic",
-      "style": "schematic",
-      "rooms": [
-        "Bathroom"
-      ],
-      "objects": 477
-    },
-    {
-      "scene": "06 Bathroom - furniture",
-      "style": "furniture",
-      "rooms": [
-        "Bathroom"
-      ],
-      "objects": 203
-    },
-    {
-      "scene": "07 Boiler room - schematic",
-      "style": "schematic",
-      "rooms": [
-        "Boiler"
-      ],
-      "objects": 10
-    },
-    {
-      "scene": "08 Boiler room - furniture",
-      "style": "furniture",
-      "rooms": [
-        "Boiler"
-      ],
-      "objects": 6
+      "objects": 1127
     }
   ],
   "linked_geometry_instances": 688,
@@ -77,5 +29,6 @@
   "no_new_equipment_or_dimensions": true,
   "derived_schematic_contours": 170,
   "furniture_wall_bodies": "derived from current IFC B/C and measured A surfaces; source objects unchanged",
-  "per_scene_cameras": true
+  "per_scene_cameras": true,
+  "source_storage": "Excluded SOURCE collection; authoring scenes reconstructed temporarily when needed"
 }

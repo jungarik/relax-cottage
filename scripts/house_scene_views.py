@@ -1,4 +1,4 @@
-"""Eight linked-data presentation scenes; IFC and original scenes stay intact.
+"""Two linked-data presentation scenes; IFC and source assets stay intact.
 
 Geometry/material datablocks are shared, transforms follow the original objects
 through constraints. Bathroom local coordinates use the existing coordination
@@ -14,17 +14,14 @@ from mathutils import Matrix,Vector
 SCENES=[
     ('01 House - schematic','schematic',('Kitchen','Bathroom','Boiler')),
     ('02 House - furniture','furniture',('Kitchen','Bathroom','Boiler')),
-    ('03 Kitchen - schematic','schematic',('Kitchen',)),
-    ('04 Kitchen - furniture','furniture',('Kitchen',)),
-    ('05 Bathroom - schematic','schematic',('Bathroom',)),
-    ('06 Bathroom - furniture','furniture',('Bathroom',)),
-    ('07 Boiler room - schematic','schematic',('Boiler',)),
-    ('08 Boiler room - furniture','furniture',('Boiler',)),
 ]
 
 
 def build(project):
     project=Path(project)
+    import two_scene_workspace
+    temporary_sources=two_scene_workspace.restore_sources(project)
+    temporary_sources=sorted(set(temporary_sources)|{s.name for s in bpy.data.scenes if s.get('TemporaryAuthoringSource') and s.name in two_scene_workspace.SOURCE_NAMES})
     source_objects=list(bpy.data.objects)
     signature={o.name:(o.data.as_pointer() if o.data else None,tuple(o.location),tuple(o.rotation_euler),tuple(o.scale),o.display_type) for o in source_objects if not o.get('SceneViewSource') and not o.get('SceneViewRoot')}
     ifc_hash=hashlib.sha256((project/'models/house.ifc').read_bytes()).hexdigest()
@@ -164,6 +161,7 @@ def build(project):
     install_scene_cameras(project)
     bpy.context.window.scene=bpy.data.scenes['01 House - schematic']
     bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
+    if temporary_sources:two_scene_workspace.remove_scenes(project,temporary_sources)
     return result
 
 

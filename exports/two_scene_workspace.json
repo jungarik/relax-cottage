@@ -1,0 +1,67 @@
+{
+  "scenes": [
+    "01 House - schematic",
+    "02 House - furniture"
+  ],
+  "removed_scenes": [
+    "Bathroom - entrance views",
+    "Bathroom - finish design",
+    "Bathroom - rough survey",
+    "Bathroom cutaway render",
+    "House - kitchen bathroom boiler room",
+    "Kitchen",
+    "Kitchen - rough survey",
+    "Kitchen and Bathroom - IFC preview",
+    "Kitchen and Bathroom - survey preview",
+    "Scene"
+  ],
+  "source_scenes_stored_as_collections": [
+    "Bathroom - entrance views",
+    "Bathroom - finish design",
+    "Bathroom - rough survey",
+    "Bathroom cutaway render",
+    "House - kitchen bathroom boiler room",
+    "Kitchen",
+    "Kitchen - rough survey",
+    "Kitchen and Bathroom - IFC preview",
+    "Kitchen and Bathroom - survey preview",
+    "Scene"
+  ],
+  "IFC_sha256_unchanged": "7c5259dd673d505c262e5d0d4354539bd4f32cc76772a9387d9eda887af4ed0c",
+  "critical_nodes_visible_and_positioned": [
+    "Kitchen existing sewer outlet \u00d850 at rough screed",
+    "Bathroom wall C existing junction box 1",
+    "Bathroom wall C existing junction box 2",
+    "Bathroom wall C boiler-light switch backbox",
+    "Bathroom wall C boiler-light chase to JB2",
+    "Bathroom washer waste outlet",
+    "Bathroom washbasin waste outlet"
+  ],
+  "object_geometry_material_camera_light_data_deleted": false,
+  "before": {
+    "scenes": 12,
+    "objects": 1731,
+    "meshes": 934,
+    "curves": 1438,
+    "file_bytes": 3570188
+  },
+  "after": {
+    "scenes": 2,
+    "objects": 1731,
+    "meshes": 934,
+    "curves": 1438,
+    "file_bytes": 3386437
+  },
+  "initial_saved_scene_count": 18,
+  "final_saved_scene_count": 2,
+  "initial_removed_room_scenes": [
+    "03 Kitchen - schematic",
+    "04 Kitchen - furniture",
+    "05 Bathroom - schematic",
+    "06 Bathroom - furniture",
+    "07 Boiler room - schematic",
+    "08 Boiler room - furniture"
+  ],
+  "legacy_authoring_scene_entries_removed": 10,
+  "restore_refresh_remove_roundtrip_verified": true
+}

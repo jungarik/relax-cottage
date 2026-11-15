@@ -1,4 +1,4 @@
-# Blender scene guide
+# Two Blender scenes in one working file
 
 All views are saved in **models/house_preview.blend**. Choose a scene from the Scene selector at the top of Blender.
 
@@ -8,17 +8,11 @@ Each scene has its own fitted orthographic camera. The saved viewport is in came
 |---|---|
 | 01 House - schematic | Kitchen, bathroom and boiler room; wire walls/furniture expose service nodes |
 | 02 House - furniture | All three rooms; approximate furniture/equipment assessment |
-| 03 Kitchen - schematic | Kitchen shell, dimensions and furniture envelopes |
-| 04 Kitchen - furniture | Kitchen furniture and equipment layout |
-| 05 Bathroom - schematic | Detailed active drainage, PEX, junction boxes, backboxes and chase proposals |
-| 06 Bathroom - furniture | Bathroom finish/furniture arrangement |
-| 07 Boiler room - schematic | Existing modeled boiler-room shell; no invented equipment |
-| 08 Boiler room - furniture | Boiler-room spatial assessment with currently defined objects |
 
-Each room has **Structure, Equipment, Services, Notes** collections. Schematic views keep XPS/walls/furniture as wire envelopes so service components remain visible without In Front or X-ray. The furniture scenes exclude service/chase drawings and notes. House schematic notes are initially excluded to prevent overlapping labels; the room schematic views retain them. Toggle a collection in the Outliner for a particular scene as needed.
+Both scenes contain all three rooms. Zoom/orbit to inspect a room or node; use **Structure, Equipment, Services, Notes** collections in the Outliner to control visibility. The schematic scene keeps XPS/walls/furniture as wire envelopes so service components remain visible without In Front or X-ray. The furniture scene excludes service/chase drawings and notes. Notes are initially excluded to prevent overlapping labels; toggle them for the required room when checking dimensions.
 
-Original scenes and their objects are preserved. New scene instances share the original geometry and material datablocks. Transform constraints follow the source objects; the bathroom's established local-to-project transform is applied as a view frame. No IFC geometry, dimensions, equipment or engineering requirement is changed by the scene generator.
+The six individual-room scenes and the ten old technical scene entries have been removed. Original source objects, geometry, materials, cameras and lights are retained in the excluded **SOURCE | Authoring data (hidden)** collection, with an embedded source manifest. The two visible scenes share source geometry/materials and follow source transforms. The bathroom's established local-to-project transform is retained. No IFC geometry, dimensions, equipment or engineering requirement has changed.
 
-Edits to shared geometry/materials and source transforms propagate. Re-run **scripts/house_scene_views.py** after model changes to refresh memberships, derived contours, architectural display bodies and camera framing; this is essential when a generator replaces objects/datablocks or adds elements. This is a presentation workflow, not an additional independent BIM model.
+For maintenance: call **two_scene_workspace.restore_sources(project)** before a legacy generator that expects the old scene names. It reconstructs those known authoring scenes temporarily. Then **house_scene_views.build(project)** refreshes the two general views and removes only these temporary authoring scenes. No arbitrary user scenes are automatically deleted and no orphan geometry/material cleanup is performed. The saved steady state contains exactly the two listed scenes, in **one .blend file**.
 
 The IFC file hash and source object transforms/data are checked before and after generation. Unknown equipment, final product choices and unmeasured cross-room floor levels remain unknown. Furniture views remain illustrative; no new fit or installation approval is implied.

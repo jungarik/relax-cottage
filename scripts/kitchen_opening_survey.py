@@ -72,9 +72,9 @@ def build(project):
     house_scene_views.build(project)
     report={'schema_errors':0,'original_product_ids_retained':True,'openings':result,
         'window2_measured_to_D_mm':1414,'window2_derived_to_D_mm':1415,'closure_difference_mm':1,
-        'all_eight_scene_views_refreshed':True,'window_sill_levels':'measured_from_rough_screed',
+        'scene_views_refreshed':2,'window_sill_levels':'measured_from_rough_screed',
         'door_bottom_level':'170mm_above_rough_screed; final_threshold_and_finished_floor_design_unselected'}
     (project/'exports/kitchen_opening_survey.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
-    bpy.context.window.scene=bpy.data.scenes['03 Kitchen - schematic']
+    bpy.context.window.scene=bpy.data.scenes['01 House - schematic']
     bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
     return report

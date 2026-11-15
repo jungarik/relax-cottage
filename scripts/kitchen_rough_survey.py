@@ -15,7 +15,10 @@ from mathutils import Vector
 
 
 def build(project):
-    project=Path(project);m=ifcopenshell.open(str(project/'models/house.ifc'))
+    project=Path(project)
+    from two_scene_workspace import restore_sources
+    restore_sources(project)
+    m=ifcopenshell.open(str(project/'models/house.ifc'))
     original={e.GlobalId for e in m.by_type('IfcProduct')}
     room=next(e for e in m.by_type('IfcSpace') if e.Name=='Kitchen')
     bathroom=next(e for e in m.by_type('IfcSpace') if e.Name=='Bathroom')

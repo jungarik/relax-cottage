@@ -60,8 +60,8 @@ def build(project):
     result={'schema_errors':0,'kitchen_walls':['A','B','C','D'],'masonry_thickness_mm':200,'material':'газобетон',
         'external_insulation_excluded':True,'external_insulation_thickness_mm':None,'material_layer_set_assigned':True,
         'inside_faces_and_opening_offsets_heights_preserved':True,'original_product_ids_preserved':True,
-        'all_eight_scene_views_refreshed':True,'other_room_walls':'unchanged_except_shared_kitchenC_bathroomD_material'}
+        'scene_views_refreshed':2,'other_room_walls':'unchanged_except_shared_kitchenC_bathroomD_material'}
     (project/'exports/kitchen_wall_construction.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
-    bpy.context.window.scene=bpy.data.scenes['04 Kitchen - furniture']
+    bpy.context.window.scene=bpy.data.scenes['02 House - furniture']
     bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
     return result
