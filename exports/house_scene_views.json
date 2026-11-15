@@ -70,23 +70,12 @@
     }
   ],
   "linked_geometry_instances": 683,
-  "IFC_sha256_unchanged": "4e4e76b194321b266bb2317d871099fb90bb85b275ec9a5fe89bc061acbe892f",
+  "IFC_sha256_unchanged": "f261e9eec994c64f721d4f56dcb4df0ee07bc300bf31adcad160b48c245185fd",
   "source_object_count_preserved": 859,
   "source_geometry_transforms_preserved": true,
   "sync": "linked geometry/materials and source transform constraints; rebuild after source replacement/new objects",
   "no_new_equipment_or_dimensions": true,
   "derived_schematic_contours": 170,
-  "active_transform_checks": 334,
-  "active_transform_max_difference": 0,
-  "per_scene_cameras": true,
   "furniture_wall_bodies": "derived from current IFC B/C and measured A surfaces; source objects unchanged",
-  "visible_critical_nodes_checked": [
-    "Bathroom wall C existing junction box 1",
-    "Bathroom wall C existing junction box 2",
-    "Bathroom wall C boiler-light switch backbox",
-    "Bathroom wall C boiler-light chase to JB2",
-    "Bathroom washer waste outlet",
-    "Bathroom washbasin waste outlet"
-  ],
-  "linked_geometry_instances_checked": 683
+  "per_scene_cameras": true
 }

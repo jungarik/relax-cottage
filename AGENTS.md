@@ -1,5 +1,11 @@
 # Kitchen design
 
+## Kitchen rough opening survey
+- User measured wall A rough openings, near jamb offsets from inside kitchen C: window1 offset750, width1556, height1304 mm; door offset3341, width953, height2077 mm; window2 offset5334, width1557, height1314 mm.
+- User also measured window2 far jamb to D as1414 mm. The chain5334+1557+1414=8305 differs from wall A8306 by1 mm. Keep every observation; control current geometry from C offset5334 and width1557, deriving1415 to D. Do not silently overwrite the1414 measurement.
+- User subsequently measured bottoms above ROUGH SCREED: window1 1025 mm, window2 1030 mm, door170 mm. Derived heads are2329,2344,2247 mm respectively. These supersede the900 mm illustrative sills and0 mm door bottom. Do not reference XPS or finished floor for these heights. Rough aperture heights are not window/door product dimensions; frame/leaf sizes and final threshold/floor design remain unselected.
+- scripts/kitchen_opening_survey.py updates the existing opening/filling GlobalIds, refreshes the kitchen shell, then all8 house_scene_views. See exports/kitchen_opening_survey.json.
+
 ## Linked schematic and furniture scene set
 - User requested a node-visible schematic overview, a furniture assessment overview and individual room scenes, while preserving all defined objects and dimensions. scripts/house_scene_views.py creates numbered scenes01–08 for both styles across house/kitchen/bathroom/boiler room. See exports/house_scene_views.md.
 - View instances share source geometry/materials and follow source transforms through constraints. Bathroom views apply only the existing coordination transform. Do not edit view copies as independent BIM products. Re-run this generator after adding source objects or replacing datablocks.
@@ -15,7 +21,7 @@
 - Kitchen C is the same physical wall/GlobalId as bathroom D,200 mm thick: kitchen face X=-100 mm, bathroom face X=-300 mm stay fixed. Wall A is the common yard-facing continuation with bathroom A; retain separate product identities and the bathroom's local step.
 - Four side lengths do not define angles. Current coordination keeps A perpendicular to fixed C and solves the other corner from the exact B and D lengths. Angles/diagonals remain unmeasured; do not describe the derived corner angle as surveyed. See Kitchen_ConstructionSurvey in IFC.
 - Kitchen height datum is rough screed, not finished floor. Finish build-up and kitchen-to-bathroom rough-floor level difference remain unknown. Preserve existing local reference transforms without presenting them as surveyed levelling.
-- scripts/kitchen_rough_survey.py updates IFC walls/space and Blender shell views, with a dedicated Kitchen - rough survey scene. Existing opening sizes/heights are inherited historical values pending rough-opening survey. Furniture remains illustrative and has not been refitted to this shell; five nominal600 mm bays need coordination against2996 mm wall C.
+- scripts/kitchen_rough_survey.py updates IFC walls/space and Blender shell views, with a dedicated Kitchen - rough survey scene. Opening sizes and bottom levels now follow the later Kitchen rough opening survey section and saved IFC properties. Furniture remains illustrative and has not been refitted to this shell; five nominal600 mm bays need coordination against2996 mm wall C.
 
 ## Bathroom wall D thickness — 200 mm
 - User set bathroom D / shared kitchen C total wall thickness to 200 mm. Keep the bathroom inside plane fixed at project X=-300 mm and local rough-scene X=3879 mm. Kitchen-facing plane moves from X=0 to X=-100 mm.

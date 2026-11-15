@@ -1,0 +1,49 @@
+{
+  "schema_errors": 0,
+  "original_product_ids_retained": true,
+  "openings": [
+    {
+      "id": "window_left",
+      "global_id": "17lU7VCgDM3RD4syOMwlRS",
+      "near_jamb_from_C_mm": 750,
+      "rough_width_mm": 1556,
+      "rough_height_mm": 1304,
+      "bottom_above_rough_screed_mm": 1025,
+      "display_bottom_mm": 1025,
+      "head_above_rough_screed_mm": 2329,
+      "derived_far_jamb_to_D_mm": 6000
+    },
+    {
+      "id": "door",
+      "global_id": "1MxAIAvQnRHwEZYB1EYDRI",
+      "near_jamb_from_C_mm": 3341,
+      "rough_width_mm": 953,
+      "rough_height_mm": 2077,
+      "bottom_above_rough_screed_mm": 170,
+      "display_bottom_mm": 170,
+      "head_above_rough_screed_mm": 2247,
+      "derived_far_jamb_to_D_mm": 4012
+    },
+    {
+      "id": "window_right",
+      "global_id": "3NPagBea9TGvAjrQZwQJhL",
+      "near_jamb_from_C_mm": 5334,
+      "rough_width_mm": 1557,
+      "rough_height_mm": 1314,
+      "bottom_above_rough_screed_mm": 1030,
+      "display_bottom_mm": 1030,
+      "head_above_rough_screed_mm": 2344,
+      "derived_far_jamb_to_D_mm": 1415
+    }
+  ],
+  "window2_measured_to_D_mm": 1414,
+  "window2_derived_to_D_mm": 1415,
+  "closure_difference_mm": 1,
+  "all_eight_scene_views_refreshed": true,
+  "window_sill_levels": "measured_from_rough_screed",
+  "door_bottom_level": "170mm_above_rough_screed; final_threshold_and_finished_floor_design_unselected",
+  "all_measured_bottom_and_head_levels_verified": true,
+  "geometry_dimensions_and_offsets_verified": true,
+  "ifc_wall_A_net_volume_m3": 5.585884676212184,
+  "blender_wall_A_net_volume_m3": 5.58588549732118
+}

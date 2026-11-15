@@ -2,7 +2,7 @@
 
 Four side lengths do not determine angles: A perpendicular to C is an explicit
 coordination assumption. The other corner is the intersection of two circles.
-Historical opening sizes/heights are retained pending a rough-opening survey.
+Opening survey data is read from IFC; unknown levels are kept separate from display proposals.
 """
 from pathlib import Path
 import json,math
@@ -47,6 +47,8 @@ def build(project):
     def record(e,title,values):
         old=get_psets(e).get(title);group=m.by_id(old['id']) if old else pset.add_pset(m,product=e,name=title)
         pset.edit_pset(m,pset=group,properties=values)
+    opening_dimensions_measured=all(get_psets(r.RelatedOpeningElement).get('Kitchen_RoughOpeningSurvey',{}).get('WidthHeightAndOffsetConfirmed',False) for r in walls['A'].HasOpenings)
+    opening_bottoms_measured=all(get_psets(r.RelatedOpeningElement).get('Kitchen_RoughOpeningSurvey',{}).get('BottomAboveRoughScreedMm') is not None for r in walls['A'].HasOpenings)
     record(room,'Kitchen_ConstructionSurvey',{
         'WallALengthMm':8306,'WallBLengthMm':8317,'WallCLengthMm':2996,'WallDLengthMm':2996,
         'RoughScreedToRoughCeilingMm':2884,'DimensionReference':'rough_inside_wall_faces',
@@ -56,7 +58,7 @@ def build(project):
         'PlanAssumption':'A_perpendicular_to_fixed_C; four_lengths_exact; angles_and_diagonals_not_surveyed',
         'SurveyedAnglesDegrees':None,'SurveyedDiagonalMm':None,
         'FinishedFloorBuildUpMm':None,'KitchenToBathroomRoughFloorLevelDifferenceMm':None,
-        'OpeningSurveyStatus':'historical_dimensions_retained; rough_opening_dimensions_and_levels_pending',
+        'OpeningSurveyStatus':('all_rough_opening_sizes_offsets_and_bottom_levels_measured' if opening_bottoms_measured else 'rough_widths_heights_and_offsets_measured; window_sill_and_door_bottom_levels_pending') if opening_dimensions_measured else 'historical_dimensions_retained; rough_opening_dimensions_and_levels_pending',
         'FurnitureStatus':'existing_illustrative_layout_not_refitted_to_new_rough_shell'})
     record(room,'Kitchen_Survey',{'Data.Room.dimension_reference':'rough_inside_wall_faces',
         'Data.Room.width':None,'Data.Room.width_at_A':8306,'Data.Room.width_at_B':8317,
@@ -92,8 +94,8 @@ def build(project):
             e=filling.RelatedBuildingElement;matrix=get_local_placement(e.ObjectPlacement).copy();matrix[0,3]=-100+p['Data.offset_from_left']
             geometry.edit_object_placement(m,product=e,matrix=matrix,is_si=False)
         record(opening,'Kitchen_RoughSurveyCoordination',{'OffsetReference':'C_kitchen_face_at_A',
-            'VerticalDimensionsStatus':'inherited_historical_preview; rough_screed_sill_and_head_not_resurveyed'})
-        openings.append((- .100+p['Data.offset_from_left']/1000,p['Data.width']/1000,p.get('Data.sill_height',0)/1000,p['Data.height']/1000))
+            'VerticalDimensionsStatus':('height_and_bottom_above_rough_screed_measured' if opening_bottoms_measured else 'rough_aperture_height_measured; bottom_level_unmeasured_display_only') if opening_dimensions_measured else 'inherited_historical_preview; rough_screed_sill_and_head_not_resurveyed'})
+        openings.append((- .100+p['Data.offset_from_left']/1000,p['Data.width']/1000,p.get('Data.sill_height',p.get('DisplaySillHeightMm',0))/1000,p['Data.height']/1000))
     space_solid=room.Representation.Representations[0].Items[0]
     space_solid.SweptArea.OuterCurve.Points.CoordList=[tuple(p*1000) for p in inside+[inside[0]]]
     space_solid.Depth=2884.
@@ -184,7 +186,7 @@ def build(project):
         'inside_corners_project_mm':[(v*1000).tolist() for v in inside],
         'plan_assumption':'A perpendicular to fixed C; angles and diagonals unmeasured',
         'rough_floor_level_relation_to_bathroom':'unknown; existing local reference transforms retained',
-        'openings':'legacy sizes and vertical levels, not newly surveyed','furniture':'legacy illustrative layout not refitted',
+        'openings':('measured_rough_widths_heights_offsets_and_bottom_levels' if opening_bottoms_measured else 'measured rough widths/heights/offsets; sill/bottom levels display proposals') if opening_dimensions_measured else 'legacy sizes and vertical levels, not newly surveyed','furniture':'legacy illustrative layout not refitted',
         'wall_A':'common yard-facing continuation with bathroom A; original wall identities retained'}
     (project/'exports/kitchen_rough_survey.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
     bpy.context.window.scene=scene

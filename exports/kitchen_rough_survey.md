@@ -14,6 +14,6 @@ The four side lengths are exact in the generated model. Angles and diagonals are
 
 Kitchen local rough-screed datum is Z=0. The relative rough-floor level between kitchen and bathroom and the future kitchen floor build-up are unmeasured. Existing transforms are retained; no new cross-room level relationship is asserted.
 
-Existing openings retain historical widths and vertical dimensions, with their horizontal offsets anchored to the kitchen C face. They are not newly surveyed rough openings. Existing furniture/equipment is retained as illustrative design, not resized or certified to fit the corrected shell. The nominal3000 mm row requires coordination against the measured2996 mm C wall.
+Opening sizes, offsets and bottom elevations have subsequently been surveyed; see kitchen_opening_survey.md and the IFC Kitchen_RoughOpeningSurvey records. They are anchored to the kitchen C face and rough-screed datum. Existing furniture/equipment is retained as illustrative design, not resized or certified to fit the corrected shell. The nominal3000 mm row requires coordination against the measured2996 mm C wall.
 
 IFC4 schema, original product GlobalIds and the unchanged bathroom requirements are checked by the generator. The JSON contains exact derived coordinates and length checks.

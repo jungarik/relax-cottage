@@ -31,25 +31,7 @@
   ],
   "plan_assumption": "A perpendicular to fixed C; angles and diagonals unmeasured",
   "rough_floor_level_relation_to_bathroom": "unknown; existing local reference transforms retained",
-  "openings": "legacy sizes and vertical levels, not newly surveyed",
+  "openings": "measured_rough_widths_heights_offsets_and_bottom_levels",
   "furniture": "legacy illustrative layout not refitted",
-  "wall_A": "common yard-facing continuation with bathroom A; original wall identities retained",
-  "wall_volume_checks": {
-    "A": {
-      "IFC_net_volume_m3": 5.659175576212185,
-      "Blender_volume_m3": 5.65917623312031
-    },
-    "B": {
-      "IFC_net_volume_m3": 7.412645772127112,
-      "Blender_volume_m3": 7.412644905761373
-    },
-    "C": {
-      "IFC_net_volume_m3": 1.9011329400471837,
-      "Blender_volume_m3": 1.901133097553648
-    },
-    "D": {
-      "IFC_net_volume_m3": 2.8517006332334605,
-      "Blender_volume_m3": 2.85170140519767
-    }
-  }
+  "wall_A": "common yard-facing continuation with bathroom A; original wall identities retained"
 }
