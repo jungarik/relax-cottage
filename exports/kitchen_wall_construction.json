@@ -1,0 +1,46 @@
+{
+  "schema_errors": 0,
+  "kitchen_walls": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "masonry_thickness_mm": 200,
+  "material": "\u0433\u0430\u0437\u043e\u0431\u0435\u0442\u043e\u043d",
+  "external_insulation_excluded": true,
+  "external_insulation_thickness_mm": null,
+  "material_layer_set_assigned": true,
+  "inside_faces_and_opening_offsets_heights_preserved": true,
+  "original_product_ids_preserved": true,
+  "all_eight_scene_views_refreshed": true,
+  "other_room_walls": "unchanged_except_shared_kitchenC_bathroomD_material",
+  "wall_geometry_checks": {
+    "A": {
+      "normal_thickness_mm": 199.99999999999994,
+      "inside_length_mm": 8306.0,
+      "ifc_net_volume_m3": 3.695188811649868,
+      "blender_volume_m3": 3.695189076559352
+    },
+    "B": {
+      "normal_thickness_mm": 200.00000000000017,
+      "inside_length_mm": 8317.0,
+      "ifc_net_volume_m3": 4.912817765389886,
+      "blender_volume_m3": 4.9128191844311
+    },
+    "C": {
+      "normal_thickness_mm": 200.00000000000028,
+      "inside_length_mm": 2996.0,
+      "ifc_net_volume_m3": 1.8434529400470985,
+      "blender_volume_m3": 1.843453118212024
+    },
+    "D": {
+      "normal_thickness_mm": 199.99999999999937,
+      "inside_length_mm": 2995.9999999999973,
+      "ifc_net_volume_m3": 1.843453436992644,
+      "blender_volume_m3": 1.8434524924301572
+    }
+  },
+  "window_door_filling_positions_preserved": true,
+  "sewer_outlet_position_preserved": true
+}

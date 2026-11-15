@@ -8,6 +8,14 @@
     "C": 2996.0
   },
   "rough_height_mm": 2884,
+  "wall_masonry_thickness_mm": {
+    "A": 200,
+    "B": 200,
+    "C": 200,
+    "D": 200
+  },
+  "wall_material": "Aerated concrete / \u0433\u0430\u0437\u043e\u0431\u0435\u0442\u043e\u043d",
+  "external_insulation_included_in_thickness": false,
   "shared_C_thickness_mm": 200,
   "shared_C_kitchen_x_mm": -100,
   "shared_C_bathroom_x_mm": -300,

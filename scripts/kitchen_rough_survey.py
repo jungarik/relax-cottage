@@ -32,7 +32,10 @@ def build(project):
     lengths=[float(np.linalg.norm(inside[(i+1)%4]-inside[i])) for i in range(4)]
     assert np.max(np.abs(np.array(lengths)-[8.306,2.996,8.317,2.996]))<1e-9
     # Offset lines outward, then intersect to form mitred exterior corners.
-    thickness=[.300,.300,.300,.200]
+    construction=get_psets(room).get('Kitchen_WallConstruction',{})
+    measured_thickness=construction.get('MasonryThicknessMm')
+    wall_thickness={name:(measured_thickness if measured_thickness is not None else (200 if name=='C' else 300)) for name in ['A','B','C','D']}
+    thickness=[wall_thickness[name]/1000 for name in ['A','D','B','C']]
     directions=[inside[(i+1)%4]-inside[i] for i in range(4)]
     outside_lines=[]
     for i,d in enumerate(directions):
@@ -62,7 +65,8 @@ def build(project):
         'FurnitureStatus':'existing_illustrative_layout_not_refitted_to_new_rough_shell'})
     record(room,'Kitchen_Survey',{'Data.Room.dimension_reference':'rough_inside_wall_faces',
         'Data.Room.width':None,'Data.Room.width_at_A':8306,'Data.Room.width_at_B':8317,
-        'Data.Room.depth':2996,'Data.Room.height':2884,'Data.Room.wall_thickness':None,
+        'Data.Room.depth':2996,'Data.Room.height':2884,'Data.Room.wall_thickness':measured_thickness,
+        'Data.Room.wall_thickness_reference':'masonry_without_external_insulation' if measured_thickness is not None else None,
         'Data.Axes.z':'above kitchen local rough-screed datum',
         'Data.FloorReferenceZ':0,'Data.CeilingReferenceZ':2884,
         'Data.DatumStatus':'local_rough_screed_reference; cross_room_levelling_and_finish_build_up_unknown'})
@@ -75,8 +79,8 @@ def build(project):
         local=[tuple((inverse@np.array([p[0]*1000,p[1]*1000,0,1]))[:2]) for p in poly+[poly[0]]]
         solid.SweptArea.OuterCurve.Points.CoordList=local;solid.Depth=2884.
         record(wall,'Kitchen_RoughWallSurvey',{'InsideLengthMm':{'A':8306,'B':8317,'C':2996,'D':2996}[name],
-            'HeightAboveRoughScreedMm':2884,'ThicknessMm':200 if name=='C' else 300,
-            'ThicknessStatus':'confirmed_shared_C' if name=='C' else 'retained_historical_assumption_not_new_measurement',
+            'HeightAboveRoughScreedMm':2884,'ThicknessMm':wall_thickness[name],
+            'ThicknessStatus':'confirmed_masonry_excluding_external_insulation' if measured_thickness is not None else ('confirmed_shared_C' if name=='C' else 'retained_historical_assumption_not_new_measurement'),
             'AnglesStatus':'coordination_geometry; not_surveyed'})
     record(walls['C'],'Bathroom_SharedWallD',{'FullSharedWallHeightPreservedMm':2884.,
         'HeightReference':'kitchen_rough_screed_to_rough_ceiling; local_cross_room_floor_levelling_pending'})
@@ -89,9 +93,16 @@ def build(project):
     for rel in walls['A'].HasOpenings:
         opening=rel.RelatedOpeningElement;p=get_psets(opening)['Kitchen_OpeningSurvey']
         matrix=get_local_placement(opening.ObjectPlacement).copy();matrix[0,3]=-100+p['Data.offset_from_left']
+        # Opening void spans masonry plus a 1 mm numerical allowance per face.
+        opening_solid=opening.Representation.Representations[0].Items[0]
+        opening_points=opening_solid.SweptArea.OuterCurve.Points
+        previous_depth=max(v[1] for v in opening_points.CoordList)-min(v[1] for v in opening_points.CoordList)
+        matrix[1,3]=-(wall_thickness['A']+1)
+        opening_points.CoordList=[(float(x),float(y*(wall_thickness['A']+2)/previous_depth)) for x,y in opening_points.CoordList]
         geometry.edit_object_placement(m,product=opening,matrix=matrix,is_si=False)
         for filling in opening.HasFillings:
             e=filling.RelatedBuildingElement;matrix=get_local_placement(e.ObjectPlacement).copy();matrix[0,3]=-100+p['Data.offset_from_left']
+            matrix[1,3]=0.  # retained inside A face, independent of void cut depth
             geometry.edit_object_placement(m,product=e,matrix=matrix,is_si=False)
         record(opening,'Kitchen_RoughSurveyCoordination',{'OffsetReference':'C_kitchen_face_at_A',
             'VerticalDimensionsStatus':('height_and_bottom_above_rough_screed_measured' if opening_bottoms_measured else 'rough_aperture_height_measured; bottom_level_unmeasured_display_only') if opening_dimensions_measured else 'inherited_historical_preview; rough_screed_sill_and_head_not_resurveyed'})
@@ -182,7 +193,9 @@ def build(project):
     log=ifcopenshell.validate.json_logger();ifcopenshell.validate.validate(m,log);assert not log.statements,log.statements[:3]
     m.write(str(project/'models/house.ifc'))
     report={'schema_errors':0,'original_product_ids_retained':True,'inside_lengths_mm':dict(zip(['A','D','B','C'],[v*1000 for v in lengths])),
-        'rough_height_mm':2884,'shared_C_thickness_mm':200,'shared_C_kitchen_x_mm':-100,'shared_C_bathroom_x_mm':-300,
+        'rough_height_mm':2884,'wall_masonry_thickness_mm':wall_thickness,'wall_material':construction.get('Material'),
+        'external_insulation_included_in_thickness':False if measured_thickness is not None else None,
+        'shared_C_thickness_mm':wall_thickness['C'],'shared_C_kitchen_x_mm':-100,'shared_C_bathroom_x_mm':-300,
         'inside_corners_project_mm':[(v*1000).tolist() for v in inside],
         'plan_assumption':'A perpendicular to fixed C; angles and diagonals unmeasured',
         'rough_floor_level_relation_to_bathroom':'unknown; existing local reference transforms retained',

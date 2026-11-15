@@ -44,6 +44,7 @@
   "door_bottom_level": "170mm_above_rough_screed; final_threshold_and_finished_floor_design_unselected",
   "all_measured_bottom_and_head_levels_verified": true,
   "geometry_dimensions_and_offsets_verified": true,
-  "ifc_wall_A_net_volume_m3": 5.585884676212184,
-  "blender_wall_A_net_volume_m3": 5.58588549732118
+  "ifc_wall_A_net_volume_m3": 3.695188811649868,
+  "blender_wall_A_net_volume_m3": 3.695189076559352,
+  "wall_masonry_thickness_mm": 200
 }

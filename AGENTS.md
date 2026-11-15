@@ -1,5 +1,10 @@
 # Kitchen design
 
+## Kitchen wall material and thickness — confirmed gas concrete 200 mm
+- User confirmed ALL kitchen walls A/B/C/D are 200 mm gas-concrete masonry, excluding external insulation. This supersedes the300 mm historical assumptions for A/B/D; shared C/bathroom D remains200 mm.
+- Preserve measured inside faces, room side lengths, openings and floor sewer-outlet coordinates. Reduce only outward masonry extents. External insulation thickness/presence, finishes, gas-concrete density/strength, manufacturer and subtype remain unmeasured/unselected; do not invent extra layers.
+- IFC Kitchen_WallConstruction and200 mm IfcMaterialLayerSet record this confirmation. scripts/kitchen_wall_construction.py updates the material association and invokes the parameterized kitchen shell generator, then all8 views. Opening void depth follows masonry thickness plus numerical cut allowances; window/door inside reference faces remain fixed.
+
 ## Existing kitchen sewer outlet Ø50 at rough screed
 - User reported an existing50 mm kitchen sewer outlet: axis1070 mm from rough inside B and160 mm from rough inside C, at the rough-screed datum Z=0 (not insulation/finished floor).
 - scripts/kitchen_sewer_outlet.py derives position from the saved IFC kitchen footprint. Current project coordinates are X60 mm, Y1925.999612 mm, Z0; perpendicular distance to the coordinated B plane is1070 mm and to C is160 mm. Preserve the existing A/C plan-angle assumption rather than presenting it as surveyed.
