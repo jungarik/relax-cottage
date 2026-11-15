@@ -18,7 +18,8 @@ def build(project):
     assert survey['CentreFromWallAMm']==470 and survey['CentreAboveRoughScreedMm']==2360
     position=get_local_placement(jb.ObjectPlacement)[:3,3]/1000
     position[2]=1.015-.100
-    offset=np.array([4.179,.139,.100]);local=position+offset
+    from room_coordination import bathroom_offset
+    offset=-bathroom_offset(room);local=position+offset
     context=next(c for c in m.by_type('IfcGeometricRepresentationSubContext') if c.ContextIdentifier=='Body')
     def entity(kind,name):
         e=next((e for e in m.by_type(kind) if e.Name==name),None)

@@ -1,5 +1,12 @@
 # Kitchen design
 
+## Yard-facing A alignment and bathroom wall A insulation omission
+- User selected an exact kitchen translation of200 mm toward the yard (project -Y). Kitchen local A inside plane is now Y=-200 mm; its uninsulated200 mm wall has outside plane Y=-400 mm. Kitchen side lengths, aperture sizes/elevations, furniture offsets and sewer-outlet offsets are unchanged.
+- User clarified bathroom A consists of200 mm wall plus100 mm external insulation; omit the100 mm insulation from current geometry, retaining the reported100 mm in properties. Masonry material is not newly selected by this clarification. Floor XPS and door-reveal insulation remain unchanged.
+- The prior bootstrap IFC A wall and detailed bathroom preview used inconsistent plan references. Align the measured near-A/door-side face at the kitchen joint: local bathroom Y46 mm maps to project Y=-200 mm, outside Y=-400 mm. The established46 mm A step remains; its far segment is stepped accordingly. Do not silently flatten it.
+- Bathroom local-to-project frame is now[-4179,-246,-100] mm. Bathroom/boiler project-frame correction from the former frame is-107 mm Y; this coordinates the shared wall/door while retaining local survey dimensions and Z datums. Boiler dimensions remain provisional as before. See exports/yard_facade_alignment.json.
+- Use scripts/room_coordination.py for transforms. Kitchen_CoordinationFrame and Bathroom_CoordinationFrame in IFC are authoritative. Do not rerun the one-time scripts/align_yard_facade.py migration or restore obsolete fixed-.139 m bathroom offsets. Kitchen and active water/drainage/box generators have been updated to read the saved frame. Continue saving only the two general scenes.
+
 ## Superseded drainage drawing deleted; active shower geometry visible
 - User explicitly requested deletion, not hiding, of the old DN40 countertop/washer drawing. scripts/remove_superseded_drainage_preview.py removes the31 specifically identified superseded source objects from Countertop waste - concealed wall B, their view copies and only their now-unused geometry datablocks. Do not recreate this old route. This supersedes earlier instructions to retain these particular Blender preview curves as hidden references.
 - Keep the14 current countertop DN32/DN50 components,7 current shower components and all IFC/library identities. Two removed old socket meshes reused the GlobalIds of the current active outlets; their IFC products remain active and must not be deleted.

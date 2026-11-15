@@ -16,6 +16,8 @@ def build(project):
     model = ifcopenshell.open(str(project / 'models/house.ifc'))
     original_ids = {o.GlobalId for o in model.by_type('IfcProduct')}
     room = next(o for o in model.by_type('IfcSpace') if o.Name == 'Bathroom')
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     records = get_psets(room)
     assert records['Bathroom_RoughFloorXPSRequirements']['FinishedTileTopAboveRoughScreedMm'] == 120
     source = bpy.data.collections['Basin hot and cold PEX - proposed']
@@ -67,7 +69,7 @@ def build(project):
         return obj
 
     def local(p):
-        return ((p[0]-4.179)*1000, (p[1]-.139)*1000, (p[2]-.100)*1000)
+        return tuple(float((p[i]+frame[i])*1000) for i in range(3))
 
     def pipe(title, points, existing=None):
         obj = existing

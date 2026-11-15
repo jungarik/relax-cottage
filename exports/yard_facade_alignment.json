@@ -1,0 +1,28 @@
+{
+  "schema_errors": 0,
+  "kitchen_project_translation_Y_mm": -200,
+  "bathroom_wall_A_masonry_mm": 200,
+  "bathroom_external_insulation_reported_mm": 100,
+  "bathroom_external_insulation_modeled_mm": 0,
+  "common_exterior_Y_at_joint_mm": -400.0,
+  "bathroom_local_to_project_Y_mm": -246,
+  "bathroom_boiler_coordination_correction_Y_mm": -107,
+  "existing_local_A_step_retained_mm": 46,
+  "inside_survey_dimensions_preserved": true,
+  "original_product_ids_preserved": true,
+  "scene_count": 2,
+  "verified_kitchen_side_lengths_mm": [
+    8306.0,
+    2995.9999999999973,
+    8317.0,
+    2996.0
+  ],
+  "window_door_translation_verified_mm": 200,
+  "sewer_offsets_verified_mm": [
+    1070,
+    160
+  ],
+  "JB1_JB2_and_boiler_switch_local_offsets_verified": true,
+  "bathroom_masonry_normal_thickness_verified_mm": 200,
+  "local_survey_and_Z_levels_preserved": true
+}

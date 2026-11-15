@@ -22,7 +22,7 @@
     }
   ],
   "linked_geometry_instances": 657,
-  "IFC_sha256_unchanged": "7c5259dd673d505c262e5d0d4354539bd4f32cc76772a9387d9eda887af4ed0c",
+  "IFC_sha256_unchanged": "767d7fb500e4acc081a0a01a9bfd9b03bbb327247c57f1a06a5da3b40a93c160",
   "source_object_count_preserved": 831,
   "source_geometry_transforms_preserved": true,
   "sync": "linked geometry/materials and source transform constraints; rebuild after source replacement/new objects",

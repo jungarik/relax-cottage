@@ -29,6 +29,8 @@ def build(project):
     assert reducer_table["article"]=="172710", "Re-evaluate this route before choosing the retained concentric alternative"
     original_ids={o.GlobalId for o in m.by_type("IfcProduct")}
     room=next(o for o in m.by_type("IfcSpace") if o.Name=="Bathroom")
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     terminal=next(o for o in m.by_type("IfcWasteTerminal") if o.Name=="Bathroom shower linear drain - FALA Olimp 900")
     survey=get_psets(room)["Bathroom_ConstructionSurvey"]
     assert survey["KitchenSideWasteOutletDiameterMm"]==50
@@ -184,7 +186,7 @@ def build(project):
         vv=[];ff=[]
         for obj in objects:
             offset=len(vv)
-            vv.extend([(v.co.x-4.230,v.co.y-.139,v.co.z-.100) for v in obj.data.vertices])
+            vv.extend([tuple(float(v.co[i]+frame[i]) for i in range(3)) for v in obj.data.vertices])
             ff.extend([tuple(offset+i for i in f.vertices) for f in obj.data.polygons])
             obj["IFC GlobalId"]=entity.GlobalId
         if objects:
@@ -324,7 +326,7 @@ def build(project):
     vv=[];ff=[]
     for obj in parts:
         offset=len(vv)
-        vv.extend([(v.co.x-4.230,v.co.y-.139,v.co.z-.100) for v in obj.data.vertices])
+        vv.extend([tuple(float(v.co[i]+frame[i]) for i in range(3)) for v in obj.data.vertices])
         ff.extend([tuple(offset+i for i in f.vertices) for f in obj.data.polygons])
     rep=geometry.add_mesh_representation(m,context=context,vertices=[vv],faces=[ff])
     geometry.assign_representation(m,product=terminal,representation=rep)
@@ -340,7 +342,7 @@ def build(project):
         p=next((p for p in m.by_type("IfcDistributionPort") if p.Name==name),None)
         if p is None: p=system.add_port(m,element=entity);p.Name=name
         p.FlowDirection=flow
-        matrix=np.eye(4);matrix[:3,3]=np.array(point)-[4.230,.139,.100]
+        matrix=np.eye(4);matrix[:3,3]=np.array(point)+frame
         geometry.edit_object_placement(m,product=p,matrix=matrix,is_si=True)
         return p
     for i,point in enumerate(joints):

@@ -13,6 +13,8 @@ def build(project):
     project=Path(project)
     model=ifcopenshell.open(str(project/"models/house.ifc"))
     room=next(o for o in model.by_type("IfcSpace") if o.Name=="Bathroom")
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     source=bpy.data.collections["Washer recessed water connection - candidate"]
     scene=bpy.data.scenes["Bathroom - rough survey"]
     collection=bpy.data.collections.get("Basin hot and cold PEX - proposed")
@@ -77,7 +79,7 @@ def build(project):
                 geometry.remove_representation(model,representation=old)
         vertices=[];faces=[]
         for part in objects:
-            vertices.append([(v.x-4.179,v.y-.139,v.z-.100) for v in
+            vertices.append([(v.x+frame[0],v.y+frame[1],v.z+frame[2]) for v in
                 (part.matrix_world@vertex.co for vertex in part.data.vertices)])
             faces.append([tuple(face.vertices) for face in part.data.polygons])
         rep=geometry.add_mesh_representation(model,context=context,vertices=vertices,faces=faces)
@@ -142,8 +144,7 @@ def build(project):
                 geometry.unassign_representation(model,product=segment,representation=old)
                 geometry.remove_representation(model,representation=old)
         directrix=model.create_entity("IfcPolyline",Points=[
-            model.create_entity("IfcCartesianPoint",Coordinates=((point[0]-4.179)*1000,
-                (point[1]-.139)*1000,(point[2]-.100)*1000)) for point in pipe_points])
+            model.create_entity("IfcCartesianPoint",Coordinates=tuple(float((point[i]+frame[i])*1000) for i in range(3))) for point in pipe_points])
         solid=model.create_entity("IfcSweptDiskSolid",Directrix=directrix,Radius=8.,InnerRadius=5.8)
         rep=model.create_entity("IfcShapeRepresentation",ContextOfItems=context,
             RepresentationIdentifier="Body",RepresentationType="AdvancedSweptSolid",Items=[solid])

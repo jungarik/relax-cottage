@@ -14,6 +14,8 @@ def build(project):
     original={e.GlobalId for e in model.by_type('IfcProduct')}
     room=next(e for e in model.by_type('IfcSpace') if e.Name=='Bathroom')
     records=get_psets(room);survey=records['Bathroom_ConstructionSurvey']
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     right=records['Bathroom_SurveySceneFrame']['FixedWallDSceneXMm']/1000
     depth=survey['WallAToBFromProjectionToBoilerRoomMm']/1000
     front=right-survey['WallCToDAtAMm']/1000
@@ -61,7 +63,7 @@ def build(project):
         geometric=model.create_entity('IfcGeometricCurveSet',Elements=curves)
         rep=model.create_entity('IfcShapeRepresentation',ContextOfItems=context,RepresentationIdentifier='Body',RepresentationType='GeometricCurveSet',Items=[geometric])
         geometry.assign_representation(model,product=product,representation=rep)
-        matrix=np.eye(4);matrix[:3,3]=[x-(right+.300),y-.139,z-.100]
+        matrix=np.eye(4);matrix[:3,3]=np.array([x,y,z])+frame
         geometry.edit_object_placement(model,product=product,matrix=matrix,is_si=True)
         data=bpy.data.curves.new(title+' symbol','CURVE');data.dimensions='3D';data.bevel_depth=.0015;data.bevel_resolution=2
         for path in paths:

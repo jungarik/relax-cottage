@@ -12,6 +12,8 @@ def build(project):
     project=Path(project)
     model=ifcopenshell.open(str(project/"models/house.ifc"))
     room=next(o for o in model.by_type("IfcSpace") if o.Name=="Bathroom")
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     collection=bpy.data.collections["Washer recessed water connection - candidate"]
     for obj in list(collection.objects):
         bpy.data.objects.remove(obj,do_unlink=True)
@@ -103,7 +105,7 @@ def build(project):
         for old in list(product.Representation.Representations):
             geometry.unassign_representation(model,product=product,representation=old)
             geometry.remove_representation(model,representation=old)
-        coords=[(v.co.x-4.230,v.co.y-.139,v.co.z-.100) for v in obj.data.vertices]
+        coords=[tuple(float(v.co[i]+frame[i]) for i in range(3)) for v in obj.data.vertices]
         faces=[tuple(poly.vertices) for poly in obj.data.polygons]
         rep=geometry.add_mesh_representation(model,context=context,vertices=[coords],faces=[faces])
         geometry.assign_representation(model,product=product,representation=rep)

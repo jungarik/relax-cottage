@@ -19,6 +19,8 @@ def build(project):
     shower_signatures={o.GlobalId:o.to_string() for o in m.by_type('IfcProduct')
                        if 'shower' in (o.Name or '').lower() or 'fala' in (o.Name or '').lower()}
     room=next(o for o in m.by_type("IfcSpace") if o.Name=="Bathroom")
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     rg.import_types(m,project);fc.import_catalog(m,project)
     library=next(o for o in m.by_type("IfcGroup") if o.Name=="Waste pipe socket profiles - user drawing")
     profile=get_psets(library)["UserSocketProfile_DN32"]
@@ -78,7 +80,7 @@ def build(project):
             for r in list(e.Representation.Representations):
                 geometry.unassign_representation(m,product=e,representation=r);geometry.remove_representation(m,representation=r)
         if obj is not None:
-            v=[tuple(np.array(x.co)-[4.179,.139,.100]) for x in obj.data.vertices]
+            v=[tuple(np.array(x.co)+frame) for x in obj.data.vertices]
             f=[tuple(x.vertices) for x in obj.data.polygons]
             rep=geometry.add_mesh_representation(m,context=context,vertices=[v],faces=[f])
             geometry.assign_representation(m,product=e,representation=rep)
@@ -125,7 +127,7 @@ def build(project):
         item=entity.Representation.Representations[0].Items[0]
         mouth=np.mean(np.array(item.Coordinates.CoordList[:64]),axis=0)
         matrix=get_local_placement(entity.ObjectPlacement)
-        mouth=(matrix@np.array([*mouth,1.]))[:3]/1000+[4.179,.139,.100]
+        mouth=(matrix@np.array([*mouth,1.]))[:3]/1000-frame
         return mouth+np.array(incoming)*setback
     # Retain the accepted wall setback and basin upper bend elevation from IFC.
     previous_washer=saved_bend_anchor('Bathroom washer waste outlet',[0,1,0],setback90)
@@ -275,7 +277,7 @@ def build(project):
                     if p.is_a('IfcDistributionPort') and (p.Name or '').endswith(' / '+label)),None)
             if p:p.Name=name
         if p is None:p=system.add_port(m,element=e);p.Name=name
-        p.FlowDirection=flow;matrix=np.eye(4);matrix[:3,3]=np.array(point)-[4.179,.139,.100]
+        p.FlowDirection=flow;matrix=np.eye(4);matrix[:3,3]=np.array(point)+frame
         geometry.edit_object_placement(m,product=p,matrix=matrix,is_si=True);return p
     edges=[
       (ew,wp,iw["PlainTip"]),(wp,tee,wp_tip),
@@ -367,7 +369,7 @@ def build(project):
             bm.free()
             item=e.Representation.Representations[0].Items[0]
             saved=np.array(item.Coordinates.CoordList)/1000
-            authored=np.array([tuple(v.co) for v in obj.data.vertices])-[4.179,.139,.100]
+            authored=np.array([tuple(v.co) for v in obj.data.vertices])+frame
             assert saved.shape==authored.shape and np.max(np.abs(saved-authored))<1e-8
     m.write(str(project/"models/house.ifc"))
     import json

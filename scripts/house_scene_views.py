@@ -27,6 +27,9 @@ def build(project):
     ifc_hash=hashlib.sha256((project/'models/house.ifc').read_bytes()).hexdigest()
     import ifcopenshell
     bim=ifcopenshell.open(str(project/'models/house.ifc'))
+    from room_coordination import bathroom_offset
+    bathroom_room=next(e for e in bim.by_type('IfcSpace') if e.Name=='Bathroom')
+    bath_frame=bathroom_offset(bathroom_room)
     service_ids={e.GlobalId for kind in ('IfcPipeSegment','IfcPipeFitting','IfcValve','IfcJunctionBox') for e in bim.by_type(kind)}
     # Remove only generated view instances, never the authoritative/source objects.
     for o in list(bpy.data.objects):
@@ -77,7 +80,7 @@ def build(project):
                 c=bpy.data.collections.new(f'VIEW | {style} | {room} | {cat}');col.children.link(c);categories[key][cat]=c
             root=bpy.data.objects.new(f'VIEW frame | {style} | {room}',None);col.objects.link(root)
             root['SceneViewRoot']=True
-            translation=Vector((-4.179,-.139,-.100)) if room=='Bathroom' else Vector((0,0,0))
+            translation=Vector(bath_frame) if room=='Bathroom' else Vector((0,0,0))
             root.location=translation;frames[key]=root
             entries=[]
             if room=='Bathroom':
@@ -104,6 +107,8 @@ def build(project):
                 if style=='schematic' and cat in ['Structure','Equipment'] and cp.type=='MESH':cp.display_type='WIRE'
                 if style=='furniture' and cat=='Structure' and cp.type=='MESH':cp.display_type='TEXTURED'
                 mapping[src]=cp;status[cp]=not visible(src,source)
+                if style=='furniture' and src.type=='MESH' and 'ceiling' in src.name.lower():
+                    status[cp]=True;cp.hide_render=True  # cutaway view must expose furniture
             # Boolean cutters must share the same transformed coordinate frame.
             for src,cp in mapping.items():
                 for mod in cp.modifiers:
@@ -295,10 +300,15 @@ def add_furniture_wall_bodies(project):
         create('VIEW furniture Bathroom | '+name+' body',vertices,faces,e.GlobalId)
     # Measured stepped yard-facing A, leaving the accepted rough door opening.
     rough=bpy.data.scenes['Bathroom - rough survey'];vertices=[];faces=[]
+    from room_coordination import bathroom_offset
+    from ifcopenshell.util.element import get_psets
+    room=next(e for e in model.by_type('IfcSpace') if e.Name=='Bathroom')
+    frame=Vector(bathroom_offset(room))
+    wall_a_thickness=get_psets(room).get('Bathroom_WallAConstruction',{}).get('MasonryThicknessMm',300)/1000
     for name in ['Wall A - full height','Wall A continuation face','Wall A above yard doorway']:
-        src=rough.objects[name];points=[src.matrix_world@v.co+Vector((-4.179,-.139,-.100)) for v in src.data.vertices]
+        src=rough.objects[name];points=[src.matrix_world@v.co+frame for v in src.data.vertices]
         assert len(points)==4
-        start=len(vertices);vertices.extend(tuple(p) for p in points);vertices.extend(tuple(p+Vector((0,-.300,0))) for p in points)
+        start=len(vertices);vertices.extend(tuple(p) for p in points);vertices.extend(tuple(p+Vector((0,-wall_a_thickness,0))) for p in points)
         faces.extend(tuple(start+i for i in f) for f in [(0,1,2,3),(7,6,5,4),(0,4,5,1),(1,5,6,2),(2,6,7,3),(3,7,4,0)])
     create('VIEW furniture Bathroom | measured wall A body',vertices,faces)
     path=project/'exports/house_scene_views.json';r=json.loads(path.read_text());r['furniture_wall_bodies']='derived from current IFC B/C and measured A surfaces; source objects unchanged'

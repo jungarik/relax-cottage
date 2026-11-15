@@ -13,6 +13,8 @@ def build(project):
     room=next(o for o in model.by_type("IfcSpace") if o.Name=="Bathroom")
     props=get_psets(room)["Bathroom_FixtureRequirements"]
     records=get_psets(room)
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     left_project=-.300-records['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000
     left_local=records.get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000-records['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000
     mirror=next(o for o in model.by_type("IfcFurnishingElement") if o.Name=="Bathroom rectangular mirror")
@@ -48,14 +50,14 @@ def build(project):
         "ProposedTopFrontHeightMm":150,"LowerFronts":"equal_height",
         "TopDrawerTrapCutout":"required_geometry_pending",
         "CarcassDimensionsStatus":"unselected"})
-    matrix=np.eye(4);matrix[:3,3]=[left_project+.600,1.4,.020]
+    matrix=np.eye(4);matrix[:3,3]=[left_project+.600,1.539+frame[1],.020]
     geometry.edit_object_placement(model,product=vanity,matrix=matrix,is_si=True)
     chases={}
     for side,dx in (("left",-spacing),("right",spacing)):
         obj=entity("IfcBuildingElementProxy","Bathroom mirror "+side+" wire chase")
         obj.ObjectType="PROPOSED_CABLE_CHASE"
         z=.020+props["MirrorSideLightProposedAxisAboveFinishedFloorMm"]/1000
-        matrix=np.eye(4);matrix[:3,3]=[left_project+axis+dx-.010,2.,z]
+        matrix=np.eye(4);matrix[:3,3]=[left_project+axis+dx-.010,2.139+frame[1],z]
         if obj.Representation is None:
             rep=geometry.add_wall_representation(model,context=context,length=.020,
                 thickness=.020,height=beam-.100-z)
@@ -105,7 +107,7 @@ def build(project):
         local=scene_name in ("Bathroom - rough survey","Bathroom - finish design","Bathroom - entrance views")
         finish=scene_name in ("Bathroom - finish design","Bathroom - entrance views")
         left=left_local if local else left_project
-        wall=2.139 if local else 2.
+        wall=2.139 if local else 2.139+frame[1]
         floor=.120 if local else .020
         x=left+axis
         z=floor+bottom

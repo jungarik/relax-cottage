@@ -22,19 +22,19 @@
   "inside_corners_project_mm": [
     [
       -100.0,
-      0.0
+      -200.0
     ],
     [
       8206.0,
-      0.0
+      -200.0
     ],
     [
       8216.999999975485,
-      2995.9798063405774
+      2795.9798063405774
     ],
     [
       -100.0,
-      2996.0
+      2796.0
     ]
   ],
   "plan_assumption": "A perpendicular to fixed C; angles and diagonals unmeasured",

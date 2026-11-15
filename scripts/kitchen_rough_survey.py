@@ -26,7 +26,9 @@ def build(project):
     walls={e.Name:e for e in m.by_type('IfcWall') if e.Name in ['A','B','C','D']}
     assert walls['C'].GlobalId==get_psets(bathroom)['Bathroom_Survey']['SharedWallGlobalId']
     height=2.884
-    ca=np.array([-.100,0.]);cb=np.array([-.100,2.996]);da=ca+[8.306,0]
+    from room_coordination import kitchen_y
+    origin_y=kitchen_y(room)
+    ca=np.array([-.100,origin_y]);cb=ca+[0,2.996];da=ca+[8.306,0]
     delta=da-cb;distance=np.linalg.norm(delta);u=delta/distance
     along=(8.317**2-2.996**2+distance**2)/(2*distance)
     cross=math.sqrt(8.317**2-along**2)
@@ -89,7 +91,9 @@ def build(project):
         'HeightReference':'kitchen_rough_screed_to_rough_ceiling; local_cross_room_floor_levelling_pending'})
     record(walls['D'],'Kitchen_WallReference',{'Data.coordinate':None,
         'Data.description':'right wall; coordinated sloped plan from four measured side lengths'})
-    record(walls['B'],'Kitchen_WallReference',{'Data.coordinate':2996,
+    record(walls['A'],'Kitchen_WallReference',{'Data.coordinate':origin_y*1000,
+        'Data.description':'yard-facing wall; inside plane follows kitchen coordination frame'})
+    record(walls['B'],'Kitchen_WallReference',{'Data.coordinate':origin_y*1000+2996,
         'Data.description':'rear wall; 8317 mm measured; angle derived under A/C right-angle assumption'})
     # Retain opening identities and offsets from C; their vertical survey is pending.
     openings=[]
@@ -100,18 +104,19 @@ def build(project):
         opening_solid=opening.Representation.Representations[0].Items[0]
         opening_points=opening_solid.SweptArea.OuterCurve.Points
         previous_depth=max(v[1] for v in opening_points.CoordList)-min(v[1] for v in opening_points.CoordList)
-        matrix[1,3]=-(wall_thickness['A']+1)
+        matrix[1,3]=origin_y*1000-(wall_thickness['A']+1)
         opening_points.CoordList=[(float(x),float(y*(wall_thickness['A']+2)/previous_depth)) for x,y in opening_points.CoordList]
         geometry.edit_object_placement(m,product=opening,matrix=matrix,is_si=False)
         for filling in opening.HasFillings:
             e=filling.RelatedBuildingElement;matrix=get_local_placement(e.ObjectPlacement).copy();matrix[0,3]=-100+p['Data.offset_from_left']
-            matrix[1,3]=0.  # retained inside A face, independent of void cut depth
+            matrix[1,3]=origin_y*1000
             geometry.edit_object_placement(m,product=e,matrix=matrix,is_si=False)
         record(opening,'Kitchen_RoughSurveyCoordination',{'OffsetReference':'C_kitchen_face_at_A',
             'VerticalDimensionsStatus':('height_and_bottom_above_rough_screed_measured' if opening_bottoms_measured else 'rough_aperture_height_measured; bottom_level_unmeasured_display_only') if opening_dimensions_measured else 'inherited_historical_preview; rough_screed_sill_and_head_not_resurveyed'})
         openings.append((- .100+p['Data.offset_from_left']/1000,p['Data.width']/1000,p.get('Data.sill_height',p.get('DisplaySillHeightMm',0))/1000,p['Data.height']/1000))
     space_solid=room.Representation.Representations[0].Items[0]
-    space_solid.SweptArea.OuterCurve.Points.CoordList=[tuple(p*1000) for p in inside+[inside[0]]]
+    inverse=np.linalg.inv(get_local_placement(room.ObjectPlacement))
+    space_solid.SweptArea.OuterCurve.Points.CoordList=[tuple((inverse@np.array([p[0]*1000,p[1]*1000,0,1]))[:2]) for p in inside+[inside[0]]]
     space_solid.Depth=2884.
     bath_a=next(e for e in m.by_type('IfcWall') if e.Name=='Bathroom Wall A')
     if not any(r.RelatingElement==walls['A'] and r.RelatedElement==bath_a for r in m.by_type('IfcRelConnectsElements')):
@@ -177,7 +182,7 @@ def build(project):
     mat=bpy.data.materials.get('Kitchen survey dimensions') or bpy.data.materials.new('Kitchen survey dimensions');mat.diffuse_color=(1,.65,.12,1)
     def text(body,position,size=.16):
         data=bpy.data.curves.new(body,'FONT');data.body=body;data.size=size;data.align_x='CENTER'
-        obj=bpy.data.objects.new(body,data);col.objects.link(obj);obj.location=position;data.materials.append(mat)
+        obj=bpy.data.objects.new(body,data);col.objects.link(obj);obj.location=(position[0],position[1]+origin_y,position[2]);data.materials.append(mat)
     text('A · 8306 mm',(4.05,-.60,.01));text('B · 8317 mm',(4.05,3.55,.01))
     text('C · 2996 mm\nshared with bathroom D',(-1.05,1.50,.01),.12)
     text('D · 2996 mm',(9.15,1.50,.01),.12)

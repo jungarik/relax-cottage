@@ -15,6 +15,8 @@ def build(project):
     project=Path(project);m=ifcopenshell.open(str(project/"models/house.ifc"))
     original={o.GlobalId for o in m.by_type("IfcProduct")}
     room=next(o for o in m.by_type("IfcSpace") if o.Name=="Bathroom")
+    from room_coordination import bathroom_offset
+    frame=bathroom_offset(room)
     props=get_psets(room);controls=props["Bathroom_EntranceControls"]
     assert controls["RequiredWallFace"]=="bathroom_inside_face"
     scene=bpy.data.scenes["Bathroom - rough survey"];bpy.context.window.scene=scene
@@ -74,7 +76,7 @@ def build(project):
             e=root.create_entity(m,ifc_class="IfcJunctionBox",name=name_ifc)
             spatial.assign_container(m,products=[e],relating_structure=room)
         # Identity and placement only; no fabricated final box body/depth in IFC.
-        matrix=np.eye(4);matrix[:3,3]=np.array([wall,y,z])-[4.230,.139,.100]
+        matrix=np.eye(4);matrix[:3,3]=np.array([wall,y,z])+frame
         geometry.edit_object_placement(m,product=e,matrix=matrix,is_si=True)
         data=get_psets(e).get("EntranceControlMark")
         p=m.by_id(data["id"]) if data else pset.add_pset(m,product=e,name="EntranceControlMark")
@@ -193,7 +195,7 @@ def add_chase_marks(m,room,col,wall,centres,z,finished,line,text,orange,ink,grey
     vertices=[(xx,yy,zz) for xx in (0,depth) for yy in (-width/2,width/2) for zz in (0,h)]
     faces=[(0,1,3,2),(4,6,7,5),(0,4,5,1),(2,3,7,6),(0,2,6,4),(1,5,7,3)]
     body(e,vertices,faces)
-    matrix=np.eye(4);matrix[:3,3]=np.array([wall,y,bottom])-[4.230,.139,.100]
+    matrix=np.eye(4);matrix[:3,3]=np.array([wall,y,bottom])+frame
     geometry.edit_object_placement(m,product=e,matrix=matrix,is_si=True)
     for d in (0,depth):
         o=line("Entrance single central chase outline",[(wall+d-.001,y-width/2,bottom),(wall+d-.001,y-width/2,top),(wall+d-.001,y+width/2,top),(wall+d-.001,y+width/2,bottom),(wall+d-.001,y-width/2,bottom)],orange,.0015)
@@ -208,7 +210,7 @@ def add_chase_marks(m,room,col,wall,centres,z,finished,line,text,orange,ink,grey
     lower.ObjectType="PROPOSED_CABLE_CHASE"
     lower_vertices=[(xx,yy,zz) for xx in (0,depth) for yy in (-width/2,width/2) for zz in (0,lower_h)]
     body(lower,lower_vertices,faces)
-    matrix=np.eye(4);matrix[:3,3]=np.array([wall,lower_y,finished])-[4.230,.139,.100]
+    matrix=np.eye(4);matrix[:3,3]=np.array([wall,lower_y,finished])+frame
     geometry.edit_object_placement(m,product=lower,matrix=matrix,is_si=True)
     for d in (0,depth):
         o=line("Entrance floor heating downward chase outline",[(wall+d-.001,lower_y-width/2,finished),(wall+d-.001,lower_y-width/2,lower_top),(wall+d-.001,lower_y+width/2,lower_top),(wall+d-.001,lower_y+width/2,finished),(wall+d-.001,lower_y-width/2,finished)],orange,.0015)
