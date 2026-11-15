@@ -45,7 +45,7 @@ def build(project):
             geometry.remove_representation(model,representation=old)
     rep=geometry.add_mesh_representation(model,context=context,vertices=[vertices],faces=[faces])
     geometry.assign_representation(model,product=basin,representation=rep)
-    matrix=np.eye(4);matrix[:3,3]=[-4.3+axis,1.650-rear_gap,.890]
+    matrix=np.eye(4);matrix[:3,3]=[-4.249+axis,1.650-rear_gap,.890]
     geometry.edit_object_placement(model,product=basin,matrix=matrix,is_si=True)
     white=bpy.data.materials.get("Finish · white ceramic")
     grey=bpy.data.materials.get("Finish · brushed chrome")
@@ -54,7 +54,7 @@ def build(project):
     for scene_name in scenes:
         scene=bpy.data.scenes[scene_name]
         local=scene_name in ("Bathroom - rough survey","Bathroom - finish design","Bathroom - entrance views")
-        left=-.070 if local else -4.300
+        left=-.070 if local else -4.249
         wall=(2.139 if local else 2.)-rear_gap
         floor=.120 if local else .020
         x=left+axis

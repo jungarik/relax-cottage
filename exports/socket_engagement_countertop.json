@@ -16,7 +16,7 @@
     "EngagementMm": 32.4,
     "ModeledCylinderStopMm": 34.4,
     "GapToModeledCylinderMm": 2.0,
-    "AvailablePlainLegMm": 483.7,
+    "AvailablePlainLegMm": 483.7000000000001,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"
@@ -115,7 +115,7 @@
     "EngagementMm": 32.4,
     "ModeledCylinderStopMm": 39.5,
     "GapToModeledCylinderMm": 7.1,
-    "AvailablePlainLegMm": 86.719,
+    "AvailablePlainLegMm": 86.71918296777156,
     "AxisMismatchMm": 0.0,
     "Basis": "generated_geometry; profile_stop_not_manufacturer_insertion_spec",
     "GapStatus": "schematic_thermal_or_assembly_allowance; verify_actual_products"

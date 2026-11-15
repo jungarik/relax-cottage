@@ -5,7 +5,7 @@ import bpy
 import ifcopenshell
 import ifcopenshell.validate
 import numpy as np
-from mathutils import Vector
+from mathutils import Vector, Matrix
 from ifcopenshell.api import root,spatial,geometry,pset
 from ifcopenshell.util.element import get_psets
 
@@ -24,8 +24,8 @@ def build(project):
     props=get_psets(room)["Bathroom_BasinWaterConnections"]
     pset.edit_pset(model,pset=model.by_id(props["id"]),properties={
         "ProposedAxisAboveFinishedFloorMm":600,
-        "ProposedHotAxisFromBoilerWallMm":1300,
-        "ProposedColdAxisFromBoilerWallMm":1450,
+        "ProposedHotAxisFromBoilerWallMm":props['ProposedHotAxisFromBoilerWallMm'],
+        "ProposedColdAxisFromBoilerWallMm":props['ProposedColdAxisFromBoilerWallMm'],
         "ProposedAxisSpacingMm":150,
         "ProposedPipeAxisBehindRoughWallMm":7,
         "ProposedPEXChaseWidthMm":35,"ProposedPEXChaseDepthMm":25,
@@ -75,7 +75,7 @@ def build(project):
                 geometry.remove_representation(model,representation=old)
         vertices=[];faces=[]
         for part in objects:
-            vertices.append([(v.x-4.230,v.y-.139,v.z-.100) for v in
+            vertices.append([(v.x-4.179,v.y-.139,v.z-.100) for v in
                 (part.matrix_world@vertex.co for vertex in part.data.vertices)])
             faces.append([tuple(face.vertices) for face in part.data.polygons])
         rep=geometry.add_mesh_representation(model,context=context,vertices=vertices,faces=faces)
@@ -84,7 +84,7 @@ def build(project):
         for part in objects:
             part["IFC GlobalId"]=obj.GlobalId
         return obj
-    for service,offset,mat in (("hot",1300,hot),("cold",1450,cold)):
+    for service,offset,mat in (("hot",props['ProposedHotAxisFromBoilerWallMm'],hot),("cold",props['ProposedColdAxisFromBoilerWallMm'],cold)):
         x=-.070+offset/1000
         fitting=[]
         for name in ("REHAU RX+ 14563581001 · a40 b27 c41",
@@ -95,6 +95,7 @@ def build(project):
             obj.name="Basin "+service+" · "+name
             collection.objects.link(obj)
             obj.location.x+=(offset-150)/1000
+            obj.matrix_world=Matrix.LocRotScale(obj.location.copy(),obj.rotation_euler.to_quaternion(),obj.scale.copy())
             fitting.append(obj)
         # Manufacturer distances from inlet thread tip, with 13 mm insertion.
         valve=[]
@@ -139,7 +140,7 @@ def build(project):
                 geometry.unassign_representation(model,product=segment,representation=old)
                 geometry.remove_representation(model,representation=old)
         directrix=model.create_entity("IfcPolyline",Points=[
-            model.create_entity("IfcCartesianPoint",Coordinates=((point[0]-4.230)*1000,
+            model.create_entity("IfcCartesianPoint",Coordinates=((point[0]-4.179)*1000,
                 (point[1]-.139)*1000,(point[2]-.100)*1000)) for point in pipe_points])
         solid=model.create_entity("IfcSweptDiskSolid",Directrix=directrix,Radius=8.,InnerRadius=5.8)
         rep=model.create_entity("IfcShapeRepresentation",ContextOfItems=context,
@@ -162,6 +163,10 @@ def build(project):
                 "Basin waste tailpiece","A43 horizontal outlet","Extension Ø40"))]
         rightmost_drain=max((part.matrix_world@Vector(point.co[:3])).x+part.data.bevel_depth
             for part in drain_parts for spline in part.data.splines for point in spline.points)
+        # Active socket drainage replaces the hidden legacy curves.
+        active=bpy.data.collections['Countertop waste - shared socket assembly']
+        rightmost_drain=max((part.matrix_world@v.co).x for part in active.objects
+                           if part.type=='MESH' for v in part.data.vertices)
         assert x-.0125 > rightmost_drain+.003
         # Verify protected pipe clearance from the existing drain centreline.
         drain=bpy.data.objects["Washbasin · tube Ø40.002"]
@@ -179,6 +184,7 @@ def build(project):
     bpy.ops.wm.save_as_mainfile(filepath=str(project/"models/house_preview.blend"))
     # Preserve the user-requested downstream tee when refreshing the basin study.
     if get_psets(room).get("Bathroom_ToiletWaterConnection"):
-        from bathroom_toilet_water import build as build_toilet_water
-        build_toilet_water(project)
-    return {"hot_axis_mm":1300,"cold_axis_mm":1450,"height_aff_mm":600,"chases_mm":"35 x 25"}
+        import importlib,bathroom_toilet_water
+        importlib.reload(bathroom_toilet_water)
+        bathroom_toilet_water.build(project)
+    return {"hot_axis_mm":props['ProposedHotAxisFromBoilerWallMm'],"cold_axis_mm":props['ProposedColdAxisFromBoilerWallMm'],"height_aff_mm":600,"chases_mm":"35 x 25"}

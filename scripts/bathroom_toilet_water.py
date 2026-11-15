@@ -39,6 +39,9 @@ def build(project):
     toilet_axis = bpy.data.objects['PARVA 020 K27-004 visible cistern envelope']
     bounds = [toilet_axis.matrix_world @ Vector(v) for v in toilet_axis.bound_box]
     tx = (min(v.x for v in bounds) + max(v.x for v in bounds)) / 2
+    if records.get('Bathroom_LayoutRevision'):
+        tx=(records['Bathroom_ConstructionSurvey']['WallCToDAtAMm']-
+            records['Bathroom_LayoutRevision']['ToiletAxisFromDMm'])/1000
     outlet_x = tx - .250
     outlet_z = ff + .300
     tee_z = outlet_z  # user requested straight branch at the outlet level
@@ -63,7 +66,7 @@ def build(project):
         return obj
 
     def local(p):
-        return ((p[0]-4.230)*1000, (p[1]-.139)*1000, (p[2]-.100)*1000)
+        return ((p[0]-4.179)*1000, (p[1]-.139)*1000, (p[2]-.100)*1000)
 
     def pipe(title, points, existing=None):
         obj = existing

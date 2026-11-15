@@ -1,0 +1,170 @@
+{
+  "schema_errors": 0,
+  "original_product_ids_retained": true,
+  "survey_unchanged": true,
+  "countertop_mm": 1438,
+  "modules_mm": [
+    600,
+    800
+  ],
+  "support_mm": 38,
+  "shower_outside_from_D_mm": 1260,
+  "shower_clear_mm": 1160,
+  "toilet_clear_bay_at_B_mm": 1251,
+  "toilet_axis_from_D_mm": 1885.5,
+  "basin_axis_from_C_mm": 1000,
+  "basin_hot_cold_from_C_mm": [
+    1200,
+    1350
+  ],
+  "existing_toilet_floor_waste_from_D_mm": 1700,
+  "toilet_floor_waste_offset_required_mm": 185.5,
+  "countertop_floor_collar_clearance_mm": 30.3,
+  "opposing_recess_remaining_mm": 70.0,
+  "legacy_transform_reconciled_products": [
+    "Bathroom washer waste outlet",
+    "Bathroom washbasin waste outlet",
+    "Washer waste DN32 straight vertical socket pipe",
+    "Countertop waste DN32 45 wye",
+    "Basin waste DN32 turn into3percent run",
+    "Basin waste DN32 vertical socket pipe",
+    "Basin waste DN32 common socket run",
+    "Basin waste DN32 turn toward wye",
+    "Basin waste DN32 wye link",
+    "Countertop waste DN32 wall foot bend",
+    "Countertop waste DN50 floor bend",
+    "Countertop waste DN32 straight floor link",
+    "Countertop waste HTR172720 eccentric50_32",
+    "Countertop waste DN50 single floor socket",
+    "Washer PEX wall elbow - REHAU candidate",
+    "Washer inlet valve - SCHELL candidate"
+  ],
+  "historical_room_envelope": "4000mm bootstrap contour retained; measured revised assembly uses3949mm atB",
+  "AAC_volume_audit": [
+    {
+      "part": "AAC P01-1",
+      "ifc_m3": 0.011431237159112496,
+      "blender_m3": 0.011431237047353902
+    },
+    {
+      "part": "AAC P01-2",
+      "ifc_m3": 0.0059600010710953825,
+      "blender_m3": 0.005959993688688291
+    },
+    {
+      "part": "AAC P02-1",
+      "ifc_m3": 0.005807493273766886,
+      "blender_m3": 0.00580749327376689
+    },
+    {
+      "part": "AAC P02-2",
+      "ifc_m3": 0.011512486653775888,
+      "blender_m3": 0.01151248665377594
+    },
+    {
+      "part": "AAC P03-1",
+      "ifc_m3": 0.011349986496570388,
+      "blender_m3": 0.011349988187850234
+    },
+    {
+      "part": "AAC P03-2",
+      "ifc_m3": 0.005960000627040697,
+      "blender_m3": 0.005959994410276316
+    },
+    {
+      "part": "AAC P04-1",
+      "ifc_m3": 0.005807493273766878,
+      "blender_m3": 0.00580749327376682
+    },
+    {
+      "part": "AAC P04-2",
+      "ifc_m3": 0.011321693262333603,
+      "blender_m3": 0.011321693262333567
+    },
+    {
+      "part": "AAC P05-1",
+      "ifc_m3": 0.011612284645191082,
+      "blender_m3": 0.01161228464519112
+    },
+    {
+      "part": "AAC P05-2",
+      "ifc_m3": 0.005960002403259421,
+      "blender_m3": 0.005959993522167924
+    },
+    {
+      "part": "AAC P06-1",
+      "ifc_m3": 0.005916099541723528,
+      "blender_m3": 0.0059160995417234415
+    },
+    {
+      "part": "AAC P06-2",
+      "ifc_m3": 0.01157788710227806,
+      "blender_m3": 0.011577887102278242
+    },
+    {
+      "part": "AAC P07-1",
+      "ifc_m3": 0.011809192353817409,
+      "blender_m3": 0.011809192353817482
+    },
+    {
+      "part": "AAC P07-2",
+      "ifc_m3": 0.005960002403259383,
+      "blender_m3": 0.005959995298384556
+    },
+    {
+      "part": "AAC P08-1",
+      "ifc_m3": 0.005960004787446387,
+      "blender_m3": 0.0059599952983844864
+    },
+    {
+      "part": "AAC P08-2",
+      "ifc_m3": 0.012000006198883972,
+      "blender_m3": 0.011999991893765286
+    },
+    {
+      "part": "AAC P09-1",
+      "ifc_m3": 0.012000006198883924,
+      "blender_m3": 0.011999984741214276
+    },
+    {
+      "part": "AAC P09-2",
+      "ifc_m3": 0.0059600024032594075,
+      "blender_m3": 0.00595999174595143
+    },
+    {
+      "part": "AAC P10-1",
+      "ifc_m3": 0.005960001235007513,
+      "blender_m3": 0.005959991745951368
+    },
+    {
+      "part": "AAC P10-2",
+      "ifc_m3": 0.011999999046324504,
+      "blender_m3": 0.01199998474121447
+    },
+    {
+      "part": "AAC P11-1",
+      "ifc_m3": 0.011999999046324643,
+      "blender_m3": 0.011999977588663613
+    },
+    {
+      "part": "AAC P11-2",
+      "ifc_m3": 0.00595999885082199,
+      "blender_m3": 0.005959988193518104
+    },
+    {
+      "part": "AAC P12-1",
+      "ifc_m3": 0.005426975549981946,
+      "blender_m3": 0.005426966909568606
+    },
+    {
+      "part": "AAC P12-2",
+      "ifc_m3": 0.008472535582690847,
+      "blender_m3": 0.008472532635194624
+    }
+  ],
+  "AAC_volume_max_difference_m3": 2.1457669648061728e-08,
+  "glass_nominal_fixed_door_mm": [
+    200,
+    959
+  ]
+}

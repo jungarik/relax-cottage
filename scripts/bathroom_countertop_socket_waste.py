@@ -78,7 +78,7 @@ def build(project):
             for r in list(e.Representation.Representations):
                 geometry.unassign_representation(m,product=e,representation=r);geometry.remove_representation(m,representation=r)
         if obj is not None:
-            v=[tuple(np.array(x.co)-[4.230,.139,.100]) for x in obj.data.vertices]
+            v=[tuple(np.array(x.co)-[4.179,.139,.100]) for x in obj.data.vertices]
             f=[tuple(x.vertices) for x in obj.data.polygons]
             rep=geometry.add_mesh_representation(m,context=context,vertices=[v],faces=[f])
             geometry.assign_representation(m,product=e,representation=rep)
@@ -125,7 +125,7 @@ def build(project):
         item=entity.Representation.Representations[0].Items[0]
         mouth=np.mean(np.array(item.Coordinates.CoordList[:64]),axis=0)
         matrix=get_local_placement(entity.ObjectPlacement)
-        mouth=(matrix@np.array([*mouth,1.]))[:3]/1000+[4.230,.139,.100]
+        mouth=(matrix@np.array([*mouth,1.]))[:3]/1000+[4.179,.139,.100]
         return mouth+np.array(incoming)*setback
     # Retain the accepted wall setback and basin upper bend elevation from IFC.
     previous_washer=saved_bend_anchor('Bathroom washer waste outlet',[0,1,0],setback90)
@@ -135,12 +135,15 @@ def build(project):
     offset=reducer_props["AxisOffsetMm"]/1000
     rough_wall=2.139;floor=.120;wall=Y-setback90
     wall_projection=(rough_wall-wall)*1000
-    Pwasher=np.array([.23,Y,.770]);Pbasin=np.array([1.03,Y,.840])
+    requirements=get_psets(room)['Bathroom_FixtureRequirements']
+    washer_axis=requirements['WasherBayWidthMm']/2
+    basin_axis=requirements['BasinAxisFromBoilerWallMm']
+    Pwasher=np.array([-.070+washer_axis/1000,Y,.770]);Pbasin=np.array([-.070+basin_axis/1000,Y,.840])
     ew,iw=elbow("Bathroom washer waste outlet",Pwasher,[0,1,0],down,
         extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":650,"AxisFromBoilerWallMm":300,
                "OutletGeometry":"integral_elbow_socket_faces_room"})
     eb,ib=elbow("Bathroom washbasin waste outlet",Pbasin,[0,1,0],down,
-        extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":720,"AxisFromBoilerWallMm":1100,
+        extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":720,"AxisFromBoilerWallMm":basin_axis,
                "OutletGeometry":"integral_elbow_socket_faces_room"})
     assert abs(iw["SocketMouth"][1]-wall)<1e-9 and abs(ib["SocketMouth"][1]-wall)<1e-9
     # Remove the former lateral washer offset; retain its products as disconnected references.
@@ -177,7 +180,7 @@ def build(project):
         properties={"z1Mm":wye32['z1_mm'],"z2Mm":wye32['z2_mm'],"z3Mm":wye32['z3_mm'],"LMm":wye32['L_mm'],
                     "BodyContour":"simplified_boolean_union; dimensioned_endpoint_anchors"})
     # Preserve the earlier3% gravity fall of the basin common run.
-    run=unit([-1,0,-.03]);b2=np.array([1.03,Y,previous_basin_turn[2]])
+    run=unit([-1,0,-.03]);b2=np.array([Pbasin[0],Y,previous_basin_turn[2]])
     # Intersection of the retained3% basin run with the45-degree line into the lowered wye.
     turn_x=(b2[2]-.03*b2[0]-teeP[2]+teeP[0])/(1-.03)
     b3=np.array([turn_x,Y,teeP[2]+turn_x-teeP[0]])
@@ -271,7 +274,7 @@ def build(project):
                     if p.is_a('IfcDistributionPort') and (p.Name or '').endswith(' / '+label)),None)
             if p:p.Name=name
         if p is None:p=system.add_port(m,element=e);p.Name=name
-        p.FlowDirection=flow;matrix=np.eye(4);matrix[:3,3]=np.array(point)-[4.230,.139,.100]
+        p.FlowDirection=flow;matrix=np.eye(4);matrix[:3,3]=np.array(point)-[4.179,.139,.100]
         geometry.edit_object_placement(m,product=p,matrix=matrix,is_si=True);return p
     edges=[
       (ew,wp,iw["PlainTip"]),(wp,tee,wp_tip),
@@ -353,7 +356,18 @@ def build(project):
             assert edges and all(n==2 for n in edges.values()),'manufacturer reducer mesh must be closed'
             assert e.Representation.Representations[0].Items
         else:
-            assert ifcopenshell.geom.create_shape(settings,e).geometry.verts
+            # Validate the authored mesh directly. OCC re-sewing of these dense
+            # socket meshes can block the live Blender UI for several minutes.
+            # IFC coordinates are millimetres; Blender coordinates are metres.
+            obj=next(o for o in col.objects if o.get('IFC GlobalId')==e.GlobalId)
+            import bmesh
+            bm=bmesh.new();bm.from_mesh(obj.data)
+            assert abs(bm.calc_volume())>1e-12,(e.Name,'zero mesh volume')
+            bm.free()
+            item=e.Representation.Representations[0].Items[0]
+            saved=np.array(item.Coordinates.CoordList)/1000
+            authored=np.array([tuple(v.co) for v in obj.data.vertices])-[4.179,.139,.100]
+            assert saved.shape==authored.shape and np.max(np.abs(saved-authored))<1e-8
     m.write(str(project/"models/house.ifc"))
     import json
     (project/'exports/countertop_dn32_validation.json').write_text(json.dumps({

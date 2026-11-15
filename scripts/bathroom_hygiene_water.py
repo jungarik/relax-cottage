@@ -55,10 +55,14 @@ def build(project, side='hygiene', model=None, save=True):
     source=bpy.data.collections['Washer recessed water connection - candidate']
     context=next(c for c in model.by_type('IfcGeometricRepresentationSubContext') if c.ContextIdentifier=='Body')
     # Derive the preview-to-IFC transform from the authoritative saved wall.
-    settings=ifcopenshell.geom.settings();settings.set(settings.USE_WORLD_COORDS,True)
-    shape=ifcopenshell.geom.create_shape(settings,partition)
-    vv=shape.geometry.verts
-    ifcpoints=[Vector(vv[i:i+3]) for i in range(0,len(vv),3)]
+    # The authored wall mesh supplies the placement frame. Recess booleans do
+    # not change its outside extents; avoid an expensive OCC boolean solely
+    # to recover the uncut bounding box.
+    from ifcopenshell.util.placement import get_local_placement
+    matrix=get_local_placement(partition.ObjectPlacement)
+    item=partition.Representation.Representations[0].Items[0]
+    assert item.is_a('IfcPolygonalFaceSet')
+    ifcpoints=[Vector((matrix@np.array([*p,1.]))[:3]/1000) for p in item.Coordinates.CoordList]
     offset=Vector(tuple(min(p[i] for p in ifcpoints)-min(p[i] for p in bounds) for i in range(3)))
     for i in (0,1):
         assert abs((max(p[i] for p in ifcpoints)-min(p[i] for p in ifcpoints))-(max(p[i] for p in bounds)-min(p[i] for p in bounds)))<1e-5

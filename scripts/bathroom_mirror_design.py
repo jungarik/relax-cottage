@@ -17,6 +17,10 @@ def build(project):
     height=props["MirrorHeightMm"]/1000
     bottom=props["MirrorProposedBottomAboveFinishedFloorMm"]/1000
     axis=props["MirrorAxisFromBoilerWallMm"]/1000
+    from ifcopenshell.util.placement import get_local_placement
+    mirror_matrix=get_local_placement(mirror.ObjectPlacement)
+    mirror_matrix[0,3]=(-4.249+axis-width/2)*1000
+    geometry.edit_object_placement(model,product=mirror,matrix=mirror_matrix,is_si=False)
     spacing=props["MirrorSideLightProposedAxisOffsetMm"]/1000
     beam=(get_psets(room)["Bathroom_ConstructionSurvey"]["WallBHeightMinMm"]-
           get_psets(room)["Bathroom_ConstructionSurvey"]["WallBRingBeamHeightMm"])/1000
@@ -29,23 +33,26 @@ def build(project):
         obj=root.create_entity(model,ifc_class=kind,name=name)
         spatial.assign_container(model,products=[obj],relating_structure=room)
         return obj
-    vanity=entity("IfcFurniture","Bathroom vanity - 1000 mm three drawers")
+    vanity=next((o for o in model.by_type('IfcFurniture') if (o.Name or '').startswith('Bathroom vanity - ')),None)
+    if vanity is None: vanity=entity("IfcFurniture","Bathroom vanity - 800 mm three drawers")
+    vanity.Name=f"Bathroom vanity - {props['SinkModuleWidthMm']} mm three drawers"
+    vanity_end=(props['WasherBayWidthMm']+props['SinkModuleWidthMm'])/1000
     group=next((model.by_id(v["id"]) for k,v in get_psets(vanity).items() if k=="Bathroom_VanityLayout"),None)
     if group is None:
         group=pset.add_pset(model,product=vanity,name="Bathroom_VanityLayout")
     pset.edit_pset(model,pset=group,properties={
-        "NominalWidthMm":1000,"StartFromBoilerWallMm":600,"DrawerCount":3,
+        "NominalWidthMm":props['SinkModuleWidthMm'],"StartFromBoilerWallMm":600,"DrawerCount":3,
         "ProposedTopFrontHeightMm":150,"LowerFronts":"equal_height",
         "TopDrawerTrapCutout":"required_geometry_pending",
         "CarcassDimensionsStatus":"unselected"})
-    matrix=np.eye(4);matrix[:3,3]=[-3.7,1.4,.020]
+    matrix=np.eye(4);matrix[:3,3]=[-3.649,1.4,.020]
     geometry.edit_object_placement(model,product=vanity,matrix=matrix,is_si=True)
     chases={}
     for side,dx in (("left",-spacing),("right",spacing)):
         obj=entity("IfcBuildingElementProxy","Bathroom mirror "+side+" wire chase")
         obj.ObjectType="PROPOSED_CABLE_CHASE"
         z=.020+props["MirrorSideLightProposedAxisAboveFinishedFloorMm"]/1000
-        matrix=np.eye(4);matrix[:3,3]=[-4.3+axis+dx-.010,2.,z]
+        matrix=np.eye(4);matrix[:3,3]=[-4.249+axis+dx-.010,2.,z]
         if obj.Representation is None:
             rep=geometry.add_wall_representation(model,context=context,length=.020,
                 thickness=.020,height=beam-.100-z)
@@ -90,11 +97,11 @@ def build(project):
             if (("mirror" in obj.name.lower() and obj.type in ("MESH","CURVE")) or
                 obj.name.startswith(("Sink left","Sink right","Drawer front","Recessed cabinet pull",
                     "PREVIEW Bathroom sink cabinet","PREVIEW Bathroom drawer bay",
-                    "Vanity 1000","Vanity drawer"))):
+                    "Vanity 1000","Vanity 800","Vanity drawer"))):
                 bpy.data.objects.remove(obj,do_unlink=True)
         local=scene_name in ("Bathroom - rough survey","Bathroom - finish design","Bathroom - entrance views")
         finish=scene_name in ("Bathroom - finish design","Bathroom - entrance views")
-        left=-.070 if local else -4.300
+        left=-.070 if local else -4.249
         wall=2.139 if local else 2.
         floor=.120 if local else .020
         x=left+axis
@@ -114,13 +121,13 @@ def build(project):
             obj["Proposed chase width and depth (mm)"]="20 x 20; verify before cutting"
         rear_gap=props.get("CountertopRearOffsetFromRoughWallMm",0)/1000
         front=wall-.600-rear_gap
-        obj=box(scene,"Vanity 1000 · schematic carcass",
-            (left+.600,front,floor+.100),(left+1.600,wall-rear_gap,floor+.832),grey,True)
+        obj=box(scene,f"Vanity {props['SinkModuleWidthMm']} · schematic carcass",
+            (left+.600,front,floor+.100),(left+vanity_end,wall-rear_gap,floor+.832),grey,True)
         obj["IFC GlobalId"]=vanity.GlobalId
         frontmat=bpy.data.materials.get("Finish · natural oak proposal") if finish else grey
         for label,za,zb in (("bottom",.105,.388),("middle",.391,.674),("top shallow",.677,.827)):
             obj=box(scene,"Vanity drawer · "+label,
-                (left+.603,front-.001,floor+za),(left+1.597,front+.017,floor+zb),frontmat)
+                (left+.603,front-.001,floor+za),(left+vanity_end-.003,front+.017,floor+zb),frontmat)
             obj["Status"]="Front layout proposal; internal drawers and siphon cutout pending"
         if finish:
             mixer=next((o for o in scene.objects if o.name.startswith("Basin mixer body")),None)

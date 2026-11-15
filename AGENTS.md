@@ -1,5 +1,13 @@
 # Kitchen design
 
+## Bathroom layout revision — 1400 mm countertop modules / 1260 mm shower outside
+- User restored countertop modules to 600 mm washer + 800 mm vanity, plus the retained 38 mm floor-reaching side support: total 1438 mm. Preserve the current 870 mm countertop top and other unrelated heights.
+- Basin, mixer and mirror axes are 1000 mm from boiler-side bathroom wall C. Basin hot/cold candidates shift to 1200 / 1350 mm from C; retain their 150 mm spacing, heights, straight descents and toilet cold tee.
+- User clarified 1260 mm is measured from kitchen-side bathroom wall D to the toilet-facing outside face of the shower partition, NOT its projection from B. Retain 100 mm partition thickness and 900 mm projection; rough shower clear width is 1160 mm.
+- In the measured rough-layout frame at wall B: 3949 - 1438 - 1260 = 1251 mm clear toilet bay. Toilet centre is 1885.5 mm from D. Existing surveyed toilet waste remains 1700 mm from D; new connection has a 185.5 mm lateral offset requiring an actual fitting/toilet study. Do not overwrite survey properties or claim a direct installed connection.
+- Hygiene/regular shower outlet pairs remain halfway along the 900 mm partition, 450 mm from B, on their respective faces; move their fittings, pipes and shared chases with the partition. Preserve hot-right viewing conventions.
+- scripts/bathroom_layout_revision.py is the migration. Historical coordinated project envelope is 4000 mm wide while measured wall-B width is 3949 mm; measured rough-layout checks are explicit. Do not present the historical envelope as a measured installation drawing.
+
 ## Bathroom wall A storage deferred
 - User withdrew the wall A tall-storage study. Storage geometry and requirements were removed from the current IFC and Blender scene; no wall A storage is currently selected. Prior concept remains in Git history only.
 
