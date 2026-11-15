@@ -41,6 +41,7 @@ def build(project):
     def category(o,style,room):
         n=o.name.lower()
         if o.type=='FONT':return 'Notes'
+        if o.get('EngineeringCategory'):return o['EngineeringCategory']
         if room=='Kitchen':
             if o.name in ['A','B','C','D','Kitchen floor reference'] or 'ceiling' in n:return 'Structure'
             return 'Equipment'
@@ -57,6 +58,7 @@ def build(project):
         return not o.hide_viewport and not o.hide_get(view_layer=scene.view_layers[0])
     def overview_room(o):
         n=o.name
+        if o.get('EngineeringRoom'):return o['EngineeringRoom']
         if n.startswith('Boiler room wall') or n=='Boiler room floor reference':return 'Boiler'
         if n in ['A','B','C','D','Kitchen floor reference'] or n.startswith(('V01','PREVIEW_rear_storage','PREVIEW_countertop','PREVIEW_seat')):return 'Kitchen'
         return None

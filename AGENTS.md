@@ -1,5 +1,11 @@
 # Kitchen design
 
+## Existing kitchen sewer outlet Ø50 at rough screed
+- User reported an existing50 mm kitchen sewer outlet: axis1070 mm from rough inside B and160 mm from rough inside C, at the rough-screed datum Z=0 (not insulation/finished floor).
+- scripts/kitchen_sewer_outlet.py derives position from the saved IFC kitchen footprint. Current project coordinates are X60 mm, Y1925.999612 mm, Z0; perpendicular distance to the coordinated B plane is1070 mm and to C is160 mm. Preserve the existing A/C plan-angle assumption rather than presenting it as surveyed.
+- IfcPipeSegment USERDEFINED records the existing outlet LOCATION, not an invented standpipe length. Display is a true50 mm circle/cross; length, wall thickness, socket/head condition, invert and underground route remain unknown. No new drainage route or wall/floor cut is assigned.
+- Source objects carry EngineeringRoom=Kitchen and EngineeringCategory=Services so house_scene_views includes them in schematic scenes and excludes them from clean furniture views by default. See exports/kitchen_sewer_outlet.json.
+
 ## Kitchen rough opening survey
 - User measured wall A rough openings, near jamb offsets from inside kitchen C: window1 offset750, width1556, height1304 mm; door offset3341, width953, height2077 mm; window2 offset5334, width1557, height1314 mm.
 - User also measured window2 far jamb to D as1414 mm. The chain5334+1557+1414=8305 differs from wall A8306 by1 mm. Keep every observation; control current geometry from C offset5334 and width1557, deriving1415 to D. Do not silently overwrite the1414 measurement.

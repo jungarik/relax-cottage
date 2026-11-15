@@ -8,7 +8,7 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 601
+      "objects": 604
     },
     {
       "scene": "02 House - furniture",
@@ -18,7 +18,7 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 263
+      "objects": 265
     },
     {
       "scene": "03 Kitchen - schematic",
@@ -26,7 +26,7 @@
       "rooms": [
         "Kitchen"
       ],
-      "objects": 116
+      "objects": 119
     },
     {
       "scene": "04 Kitchen - furniture",
@@ -34,7 +34,7 @@
       "rooms": [
         "Kitchen"
       ],
-      "objects": 56
+      "objects": 58
     },
     {
       "scene": "05 Bathroom - schematic",
@@ -69,9 +69,9 @@
       "objects": 6
     }
   ],
-  "linked_geometry_instances": 683,
-  "IFC_sha256_unchanged": "f261e9eec994c64f721d4f56dcb4df0ee07bc300bf31adcad160b48c245185fd",
-  "source_object_count_preserved": 859,
+  "linked_geometry_instances": 688,
+  "IFC_sha256_unchanged": "d3fbb79baeb02fef83784bfe4aa075af74539cf91b433c905a482e83682dafe5",
+  "source_object_count_preserved": 862,
   "source_geometry_transforms_preserved": true,
   "sync": "linked geometry/materials and source transform constraints; rebuild after source replacement/new objects",
   "no_new_equipment_or_dimensions": true,
