@@ -83,11 +83,17 @@ def build(root):
         raise ValueError("Cut plan does not cover the rough floor")
     exclusions = []
     for name in ("Rough shower partition", "Rough shower curb"):
-        obj = scene.objects[name]
-        points = [obj.matrix_world @ vertex.co for vertex in obj.data.vertices]
+        objs = [scene.objects[name]] if name in scene.objects else [o for o in scene.objects if o.name.startswith("AAC C")]
+        if not objs: raise ValueError("Missing shower exclusion geometry: "+name)
+        points = [obj.matrix_world @ vertex.co for obj in objs for vertex in obj.data.vertices]
         x = [round(point.x * 1000, 3) for point in points]
         y = [round(point.y * 1000, 3) for point in points]
         exclusions.append((min(x), max(x), min(y), max(y)))
+    support = bpy.data.collections.get("Bathroom brick countertop support")
+    if support:
+        points = [obj.matrix_world @ vertex.co for obj in support.objects if obj.type == 'MESH' for vertex in obj.data.vertices]
+        if points and min(p.z for p in points) < .05:
+            exclusions.append(tuple(round(v*1000,3) for v in (min(p.x for p in points),max(p.x for p in points),min(p.y for p in points),max(p.y for p in points))))
     cut_pieces = []
     for blank, (stock, column, w, length, polygon) in enumerate(pieces, 1):
         parts = [polygon]

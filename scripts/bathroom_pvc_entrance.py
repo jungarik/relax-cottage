@@ -43,6 +43,11 @@ def build(project):
         ("threshold",(2.953,.022,.120),(3.799,.108,.140),metal),
         ("handle plate",(3.740,.114,1.005),(3.763,.122,1.155),material),
         ("handle lever",(3.645,.123,1.073),(3.756,.154,1.087),material)]
+    from ifcopenshell.util.placement import get_local_placement
+    from room_coordination import bathroom_offset
+    room=next(o for o in model.by_type("IfcSpace") if o.Name=="Bathroom")
+    frame_exterior_y=get_local_placement(door.ObjectPlacement)[1,3]/1000-bathroom_offset(room)[1]
+    y_shift=frame_exterior_y-pieces[0][1][1]
     faces=[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)]
     for scene_name in ("Bathroom - finish design","Bathroom - entrance views"):
         scene=bpy.data.scenes[scene_name]
@@ -53,6 +58,7 @@ def build(project):
         scene.collection.children.link(collection)
         for label,lo,hi,mat in pieces:
             x,y,z=lo;a,b,c=hi
+            y+=y_shift;b+=y_shift
             mesh=bpy.data.meshes.new("PVC entrance · "+label)
             mesh.from_pydata([(x,y,z),(a,y,z),(a,b,z),(x,b,z),(x,y,c),(a,y,c),(a,b,c),(x,b,c)],[],faces)
             mesh.update()

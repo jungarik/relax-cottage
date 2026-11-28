@@ -58,7 +58,7 @@ def restore_sources(project=None):
     return restored
 
 
-def remove_scenes(project,scene_names):
+def remove_scenes(project,scene_names,*,save=True):
     """Remove only explicitly listed known scenes. Never purge object/data IDs."""
     project=Path(project)
     scene_names=tuple(scene_names)
@@ -113,9 +113,14 @@ def remove_scenes(project,scene_names):
     for kind,entries in original_data.items():
         assert all(name in getattr(bpy.data,kind) and getattr(bpy.data,kind)[name].as_pointer()==ptr for name,ptr in entries.items()),kind
     assert ifc_hash==hashlib.sha256((project/'models/house.ifc').read_bytes()).hexdigest()
-    # Geometry and source identities stay shared after removing authoring scenes.
+    # Linked geometry or explicitly tagged derived display caches retain source identity.
     copies=[o for o in bpy.data.objects if o.get('SceneViewSource')]
-    assert all(o['SceneViewSource'] in bpy.data.objects and o.data is bpy.data.objects[o['SceneViewSource']].data for o in copies)
+    for obj in copies:
+        assert obj['SceneViewSource'] in bpy.data.objects
+        source=bpy.data.objects[obj['SceneViewSource']]
+        if obj.data is not source.data:
+            assert any(obj.get(tag) for tag in ('ViewportBooleanCache','ViewportCurveResolution','ToiletLightweightProxy','XPSDisplayCutaway','PresentationMaterialCopy')),obj.name
+            assert any(c.type=='COPY_TRANSFORMS' and c.target==source for c in obj.constraints),obj.name
     critical=['Kitchen existing sewer outlet Ø50 at rough screed','Bathroom wall C existing junction box 1',
               'Bathroom wall C existing junction box 2','Bathroom wall C boiler-light switch backbox',
               'Bathroom wall C boiler-light chase to JB2','Bathroom washer waste outlet','Bathroom washbasin waste outlet']
@@ -126,8 +131,9 @@ def remove_scenes(project,scene_names):
         original=bpy.data.objects[source];expected=obj.parent.matrix_world@original.matrix_world
         actual=obj.evaluated_get(dg).matrix_world
         assert max(abs(expected[i][j]-actual[i][j]) for i in range(4) for j in range(4))<1e-5,source
-    bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
+    if save:
+        bpy.context.preferences.filepaths.save_version=0
+        bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
     result={'scenes':list(KEEP),'removed_scenes':removed,'source_scenes_stored_as_collections':list(manifest),
         'IFC_sha256_unchanged':ifc_hash,'critical_nodes_visible_and_positioned':critical,
         'object_geometry_material_camera_light_data_deleted':False,'before':before,

@@ -44,6 +44,9 @@ def build(project):
     def category(o,style,room):
         n=o.name.lower()
         if o.type=='FONT':return 'Notes'
+        if style=='furniture' and n.startswith('fala · olimp grille'):return 'Structure'
+        if style=='furniture' and o.get('ElectricalPartTag') and o.get('ElectricalPartTag') == o.get('ElectricalBoardTag'):
+            return 'Equipment'
         if o.get('EngineeringCategory'):return o['EngineeringCategory']
         if (o.get('IFC GlobalId') or o.get('IFC_GlobalId')) in service_ids:return 'Services'
         if any(c.name in ('Shower waste connection - proposed','Countertop waste - shared socket assembly') for c in o.users_collection):return 'Services'
@@ -85,7 +88,7 @@ def build(project):
             entries=[]
             if room=='Bathroom':
                 source=sources['rough' if style=='schematic' else 'finish']
-                entries=[(o,source) for o in source.objects if o.type in ['MESH','CURVE','FONT']]
+                entries=[(o,source) for o in source.objects if o.type in ['MESH','CURVE','FONT'] or (style=='furniture' and o.get('BathroomDesignLight'))]
             else:
                 source=sources['overview']
                 entries=[(o,source) for o in source.objects if o.type in ['MESH','CURVE'] and overview_room(o)==room]
@@ -125,7 +128,7 @@ def build(project):
         scene['ViewPurpose']='Expose detailed service nodes with wire envelopes' if style=='schematic' else 'Approximate furniture and equipment arrangement'
         scene['AuthoritativeModel']='models/house.ifc; existing source scenes; linked geometry and constrained transforms'
         scene['UpdatePolicy']='Shared geometry edits and source transforms propagate; re-run house_scene_views after source replacement/new objects'
-        scene['DatumNote']='Existing bathroom coordination transform retained; cross-room rough-floor levelling unmeasured'
+        scene['DatumNote']='Room project elevations follow saved IFC coordination frames; local rough-screed heights unchanged'
         bpy.context.window.scene=scene
         layer=scene.view_layers[0]
         for room in rooms:
@@ -171,38 +174,85 @@ def build(project):
         'sync':'linked geometry/materials and source transform constraints; rebuild after source replacement/new objects',
         'no_new_equipment_or_dimensions':True}
     (project/'exports/house_scene_views.json').write_text(json.dumps(result,indent=2),encoding='utf-8')
-    add_schematic_outlines(project)
+    add_schematic_outlines(project,save=False)
     add_furniture_wall_bodies(project)
-    install_scene_cameras(project)
+    install_scene_cameras(project,save=False)
+    import house_material_presentation
+    house_material_presentation.apply(project)
+    import house_viewport_performance
+    house_viewport_performance.apply(project)
+    if bpy.data.collections.get('Bathroom tile layout'):
+        bpy.data.scenes['02 House - furniture'].display.shading.color_type='MATERIAL'
     bpy.context.window.scene=bpy.data.scenes['01 House - schematic']
-    bpy.context.preferences.filepaths.save_version=0;bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
-    if temporary_sources:two_scene_workspace.remove_scenes(project,temporary_sources)
+    bpy.context.preferences.filepaths.save_version=0
+    if temporary_sources:two_scene_workspace.remove_scenes(project,temporary_sources,save=False)
+    import house_electrical_scene
+    house_electrical_scene.build(project)
+    bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
     return result
 
 
-def add_schematic_outlines(project):
+def group_schematic_tile_layout():
+    """Put the linked bathroom tile pieces and their contours on one switch."""
+    source=bpy.data.collections.get('Bathroom tile layout')
+    if source is None:return
+    name='VIEW | schematic | Bathroom | Tile layout'
+    target=bpy.data.collections.get(name) or bpy.data.collections.new(name)
+    parent=bpy.data.collections['VIEW | schematic | Bathroom']
+    if name not in parent.children:parent.children.link(target)
+    for tile in source.objects:
+        if not tile.get('Nominal size mm'):continue
+        name='VIEW schematic Bathroom | '+tile.name
+        view=bpy.data.objects.get(name)
+        if view is None:
+            view=tile.copy();view.name=name;target.objects.link(view)
+            view.parent=bpy.data.objects['VIEW frame | schematic | Bathroom']
+            view.matrix_parent_inverse=Matrix.Identity(4)
+            follow=view.constraints.new('COPY_TRANSFORMS')
+            follow.target=tile;follow.target_space='WORLD';follow.owner_space='LOCAL'
+        elif target not in view.users_collection:
+            target.objects.link(view)
+            for old in list(view.users_collection):
+                if old!=target:old.objects.unlink(view)
+        view['SceneViewSource']=tile.name
+        view['SceneViewStyle']='schematic';view['SceneViewRoom']='Bathroom'
+        view.display_type='WIRE'
+
+
+def add_schematic_outlines(project,*,save=True):
     """Render-visible contours; Blender's WIRE display depends on overlays."""
     project=Path(project)
+    group_schematic_tile_layout()
     for o in list(bpy.data.objects):
         if o.get('SchematicContour'):bpy.data.objects.remove(o,do_unlink=True)
     material=bpy.data.materials.get('Schematic view contours') or bpy.data.materials.new('Schematic view contours')
-    material.diffuse_color=(.88,.91,.93,1)
+    material.diffuse_color=(.16,.18,.19,1)
     count=0
     for cp in list(bpy.data.objects):
-        if cp.get('SceneViewStyle')!='schematic' or cp.type!='MESH' or cp.display_type!='WIRE':continue
+        if cp.get('SceneViewStyle')!='schematic' or cp.type!='MESH':continue
         if not cp.get('SceneViewSource'):continue
         src=bpy.data.objects[cp['SceneViewSource']]
         col=next((c for c in cp.users_collection if c.name.startswith('VIEW | ')),None)
         if col is None:continue
-        data=bpy.data.curves.new(cp.name+' contour','CURVE');data.dimensions='3D';data.bevel_depth=.005;data.bevel_resolution=1
+        data=bpy.data.curves.new(cp.name+' contour','CURVE');data.dimensions='3D';data.bevel_depth=.0005;data.bevel_resolution=0
         segments=[]
-        if col.name.endswith('Equipment'):
+        if src.name.startswith('Vanity drawer · '):
+            if src.hide_viewport or src.hide_render:
+                bpy.data.curves.remove(data)
+                continue
+            points=[v.co for v in src.data.vertices]
+            x0,x1=min(p.x for p in points),max(p.x for p in points)
+            z0,z1=min(p.z for p in points),max(p.z for p in points)
+            y=min(p.y for p in points)
+            v=[Vector((x0,y,z0)),Vector((x1,y,z0)),Vector((x1,y,z1)),Vector((x0,y,z1))]
+            segments.extend((v[i],v[(i+1)%4]) for i in range(4))
+        elif col.name.endswith('Equipment') and cp.display_type=='WIRE' and not src.get('VentilationContour'):
             v=[Vector(p) for p in src.bound_box]
             for a,b in [(0,1),(1,2),(2,3),(3,0),(4,5),(5,6),(6,7),(7,4),(0,4),(1,5),(2,6),(3,7)]:segments.append((v[a],v[b]))
         else:
             bm=bmesh.new();bm.from_mesh(src.data)
             for edge in bm.edges:
-                if edge.is_boundary or not edge.is_manifold or edge.calc_face_angle(0)>.02:
+                if edge.is_boundary or not edge.is_manifold or edge.calc_face_angle(0)>(.48 if col.name.endswith('Services') else .18):
                     segments.append((edge.verts[0].co.copy(),edge.verts[1].co.copy()))
             bm.free()
         for a,b in segments:
@@ -216,7 +266,8 @@ def add_schematic_outlines(project):
         for title,style,rooms in SCENES:
             if style!='schematic' or cp.get('SceneViewRoom') not in rooms:continue
             scene=bpy.data.scenes[title]
-            obj.hide_set(cp.hide_get(view_layer=scene.view_layers[0]),view_layer=scene.view_layers[0])
+            if obj.name in scene.view_layers[0].objects and cp.name in scene.view_layers[0].objects:
+                obj.hide_set(cp.hide_get(view_layer=scene.view_layers[0]),view_layer=scene.view_layers[0])
         count+=1
     report_path=project/'exports/house_scene_views.json'
     report=json.loads(report_path.read_text());report['derived_schematic_contours']=count
@@ -224,11 +275,12 @@ def add_schematic_outlines(project):
     report_path.write_text(json.dumps(report,indent=2),encoding='utf-8')
     bpy.context.view_layer.update()
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
+    if save:
+        bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
     return count
 
 
-def install_scene_cameras(project):
+def install_scene_cameras(project,*,save=True):
     """A scene camera gives each scene a stable, automatically switching view."""
     project=Path(project)
     for title,style,rooms in SCENES:
@@ -270,7 +322,8 @@ def install_scene_cameras(project):
     for row in report['scenes']:row['objects']=len(bpy.data.scenes[row['scene']].objects)
     f.write_text(json.dumps(report,indent=2),encoding='utf-8')
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
+    if save:
+        bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
 
 
 def add_furniture_wall_bodies(project):

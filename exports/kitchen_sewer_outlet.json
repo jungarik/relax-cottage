@@ -8,12 +8,13 @@
   "project_coordinates_mm": [
     60.0,
     1725.9996115171646,
-    0.0
+    -195
   ],
   "distance_to_B_verified_mm": 1070.0,
   "distance_to_C_verified_mm": 160.0,
   "new_pipe_route": false,
   "pipe_length_and_socket_unknown": true,
   "all_eight_views_refreshed": true,
-  "visible_in_kitchen_schematic": true
+  "visible_in_kitchen_schematic": true,
+  "vertical_coordination": "local_rough_screed_Z0_maps_to_project_Z-195mm"
 }

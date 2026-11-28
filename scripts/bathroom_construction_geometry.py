@@ -27,6 +27,7 @@ def build(root, snapshot=None):
     run = survey["WallAProjectionLengthAlongWallMm"] / 1000
     opening = survey["WallAYardEntranceRoughOpeningWidthMm"] / 1000
     head = survey["WallAYardEntranceHeadAboveRoughScreedMm"] / 1000
+    opening_bottom=survey.get("WallAYardEntranceBottomAboveRoughScreedMm",0)/1000
     frame_y = depth - survey["WallAYardEntranceFrameToWallBMm"] / 1000
     a_min, a_max, b_min, b_max = (
         survey[f"Wall{wall}Height{bound}Mm"] / 1000
@@ -123,7 +124,7 @@ def build(root, snapshot=None):
     outline(f"A continuation: {round(run*1000)} mm from boiler-side jamb",
             [(shoulder, 0, 0), (shoulder, step, 0), (jamb, step, 0)])
     outline("Yard rough doorway - design outline",
-            [(jamb, step, 0), (jamb, step, head), (kitchen_jamb, step, head), (kitchen_jamb, step, 0)])
+            [(jamb, step, opening_bottom), (jamb, step, head), (kitchen_jamb, step, head), (kitchen_jamb, step, opening_bottom)])
     outline("Door frame datum: 2253 mm to wall B", [(jamb, frame_y, 0), (kitchen_jamb, frame_y, 0)])
     # Use the lower surveyed ceiling level for the wall face; the upper strip shows the measured range.
     cut = a_min
@@ -315,8 +316,9 @@ def build(root, snapshot=None):
 
         solid("Rough shower partition", face-partition_thickness, face,
               free_end, depth, side_top(free_end), b_min, (0.63,0.69,0.72,1))
-        solid("Rough shower curb", face, width, free_end, free_end+curb_depth,
-              curb_height, curb_height, (0.34,0.53,0.56,1))
+        if not props.get("Bathroom_ShowerCurbRepresentation",{}).get("UseAACBlocksOnly",False):
+            solid("Rough shower curb", face, width, free_end, free_end+curb_depth,
+                  curb_height, curb_height, (0.34,0.53,0.56,1))
         label(f"Shower: {mm(width-face)} mm from D / {mm(depth-free_end)} mm from B",
               ((face+width)/2,free_end+0.20,0.44), 0.075)
         label(f"Curb: {mm(curb_height)} mm high / {mm(curb_depth)} mm thick",

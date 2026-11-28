@@ -13,6 +13,8 @@ def build(project):
     m=ifcopenshell.open(str(project/'models/house.ifc'))
     ids={e.GlobalId for e in m.by_type('IfcProduct')}
     room=next(e for e in m.by_type('IfcSpace') if e.Name=='Kitchen')
+    from room_coordination import kitchen_z
+    origin_z_mm=kitchen_z(room)*1000
     wall=next(e for e in m.by_type('IfcWall') if e.Name=='A')
     measurements={'window_left':(750,1556,1304,1025),'window_right':(5334,1557,1314,1030),'door':(3341,953,2077,170)}
     def record(e,title,values):
@@ -30,7 +32,7 @@ def build(project):
         old_width=max(v[0] for v in pts.CoordList)-min(v[0] for v in pts.CoordList)
         pts.CoordList=[(float(x*width/old_width),float(y)) for x,y in pts.CoordList]
         solid.Depth=float(height)
-        matrix=get_local_placement(e.ObjectPlacement).copy();matrix[0,3]=-100+offset;matrix[2,3]=display_bottom
+        matrix=get_local_placement(e.ObjectPlacement).copy();matrix[0,3]=-100+offset;matrix[2,3]=origin_z_mm+display_bottom
         geometry.edit_object_placement(m,product=e,matrix=matrix,is_si=False)
         record(e,'Kitchen_OpeningSurvey',{'Data.offset_from_left':offset,'Data.width':width,'Data.height':height,
             'Data.sill_height':measured_bottom if is_window else None,'DisplaySillHeightMm':display_bottom})
@@ -46,7 +48,7 @@ def build(project):
             'ClosureStatus':'C_offset_and_width_control_geometry; D_check_preserved_with1mm_discrepancy' if key=='window_right' else None})
         for filling in e.HasFillings:
             product=filling.RelatedBuildingElement
-            matrix=get_local_placement(product.ObjectPlacement).copy();matrix[0,3]=-100+offset;matrix[2,3]=display_bottom
+            matrix=get_local_placement(product.ObjectPlacement).copy();matrix[0,3]=-100+offset;matrix[2,3]=origin_z_mm+display_bottom
             geometry.edit_object_placement(m,product=product,matrix=matrix,is_si=False)
             record(product,'Kitchen_RoughOpeningReference',{'OpeningGlobalId':e.GlobalId,'RoughWidthMm':width,'RoughHeightMm':height,
                 'ProductFrameLeafAndCutoutDimensions':'unselected; rough_aperture_is_not_product_size'})

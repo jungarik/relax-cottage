@@ -8,6 +8,21 @@ import numpy as np
 from ifcopenshell.api import geometry,root,spatial,pset
 from ifcopenshell.util.element import get_psets
 
+def basin_mesh():
+    def ring(hx,hy,r,z):
+        result=[]
+        for (cx,cy),start in zip(((hx-r,hy-r),(-hx+r,hy-r),(-hx+r,-hy+r),(hx-r,-hy+r)),(0,90,180,270)):
+            for i in range(24):
+                angle=math.radians(start+i*90/24)
+                result.append((cx+r*math.cos(angle),cy+r*math.sin(angle),z))
+        return result
+    rings=[(.277,.177,.06,0),(.30,.20,.06,.15),(.28,.18,.05,.15),
+           (.246,.146,.045,.035),(.022,.022,.022,.025),(.022,.022,.022,0),(.277,.177,.06,0)]
+    vertices=[v for values in rings for v in ring(*values)]
+    faces=[(row*96+i,row*96+(i+1)%96,(row+1)*96+(i+1)%96,(row+1)*96+i)
+           for row in range(len(rings)-1) for i in range(96)]
+    return vertices,faces
+
 def build(project):
     project=Path(project)
     model=ifcopenshell.open(str(project/"models/house.ifc"))
@@ -27,18 +42,7 @@ def build(project):
         "BasinProposedCornerRadiusMm":60,"BasinModelStatus":"illustrative_bowl_until_product_selected",
         "BasinMixerPlacement":"behind_basin_on_centreline",
         "BasinMixerProposedWallOffsetMm":100+rear_gap*1000})
-    def ring(hx,hy,r,z):
-        result=[]
-        for (cx,cy),start in zip(((hx-r,hy-r),(-hx+r,hy-r),(-hx+r,-hy+r),(hx-r,-hy+r)),(0,90,180,270)):
-            for i in range(24):
-                angle=math.radians(start+i*90/24)
-                result.append((cx+r*math.cos(angle),cy+r*math.sin(angle),z))
-        return result
-    rings=[(.25,.15,.06,0),(.30,.20,.06,.15),(.28,.18,.05,.15),
-           (.20,.10,.045,.035),(.022,.022,.022,.025),(.022,.022,.022,0),(.25,.15,.06,0)]
-    vertices=[v for values in rings for v in ring(*values)]
-    faces=[(row*96+i,row*96+(i+1)%96,(row+1)*96+(i+1)%96,(row+1)*96+i)
-           for row in range(len(rings)-1) for i in range(96)]
+    vertices,faces=basin_mesh()
     basin=next((o for o in model.by_type("IfcSanitaryTerminal") if o.Name=="Bathroom vessel washbasin"),None)
     if basin is None:
         basin=root.create_entity(model,ifc_class="IfcSanitaryTerminal",predefined_type="WASHHANDBASIN",name="Bathroom vessel washbasin")

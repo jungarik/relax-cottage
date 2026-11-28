@@ -21,7 +21,7 @@ def build(project, side='hygiene', model=None, save=True):
     service_label='shower' if shower else 'hygiene shower'
     prop_title='ShowerWaterProposal' if shower else 'HygieneShowerWaterProposal'
     record_title='Bathroom_ShowerWaterOutlets' if shower else 'Bathroom_HygieneWaterOutlets'
-    height=1150 if shower else 700
+    height=1150 if shower else 600
     inward=-1 if shower else 1
     original_ids={o.GlobalId for o in model.by_type('IfcProduct')}
     room=next(o for o in model.by_type('IfcSpace') if o.Name=='Bathroom')
@@ -37,7 +37,7 @@ def build(project, side='hygiene', model=None, save=True):
     x=max(v.x for v in bounds) if shower else min(v.x for v in bounds)
     ya,yb=min(v.y for v in bounds),max(v.y for v in bounds)
     assert abs(yb-ya-.900)<1e-5
-    center=(ya+yb)/2
+    center=(ya+yb)/2 if shower else ya+.300
     ff=get_psets(room)['Bathroom_RoughFloorXPSRequirements']['FinishedTileTopAboveRoughScreedMm']/1000
     z=ff+height/1000
     insulation=get_psets(room)['Bathroom_RoughFloorXPSRequirements']
@@ -170,9 +170,9 @@ def build(project, side='hygiene', model=None, save=True):
         'HotSideRequirement':'right_when_facing_mixer_confirmed_by_user',
         'ColdSide':'left_when_facing_mixer',
         'ViewingDirection':'negative_X_from_shower; viewer_right_is_positive_Y' if shower else 'positive_X_from_toilet; viewer_right_is_negative_Y',
-        'PairAxisFromWallBMm':450,'ProposedInletCentresMm':150,
+        'PairAxisFromWallBMm':round((yb-center)*1000),'ProposedInletCentresMm':150,
         'ProposedAxisAboveFinishedFloorMm':height,'HeightStatus':'ergonomic_proposal_not_universal_norm',
-        'HeightBasis':'GROHE_general_shower_controls_1050_to1300_by_body_height; 1150_project_choice' if shower else 'Oras_recommends_comfortable_reach; 700mm_is_project_choice_for_seated_use',
+        'HeightBasis':'GROHE_general_shower_controls_1050_to1300_by_body_height; 1150_project_choice' if shower else '600mm_above_finished_floor_confirmed_by_user',
         'HeightSource':'https://cdn.cloud.grohe.com/Literature/Brochures/EN/GROHE_F-digital_Deluxe_Planning_EN/original/GROHE_F-digital_Deluxe_Planning_EN.pdf' if shower else 'https://stories.oras.com/en/things-you-need-to-know-about-oras-bidetta-questions-and-answers',
         'ColdOutletGlobalId':coordinates['cold']['global_id'],'HotOutletGlobalId':coordinates['hot']['global_id'],
         'MixerCompatibility':'standard_GROHE_hot_left_conflicts_with_requested_hot_right; reverse_supply_solution_pending',
@@ -205,7 +205,7 @@ def build(project, side='hygiene', model=None, save=True):
         bpy.context.window.scene=scene
         bpy.context.preferences.filepaths.save_version=0
         bpy.ops.wm.save_as_mainfile(filepath=str(project/'models/house_preview.blend'))
-    result={'height_aff_mm':height,'inlet_centres_mm':150,'pair_from_wall_B_mm':450,
+    result={'height_aff_mm':height,'inlet_centres_mm':150,'pair_from_wall_B_mm':round((yb-center)*1000),
             'hot_viewer_side':'right','cold_viewer_side':'left','coordinates':coordinates,
             'validation_errors':len(logger.statements) if save else None,'original_product_ids_preserved':True,
             'full_supply_routes_created':False,'vertical_descents_to_XPS':True,

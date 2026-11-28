@@ -10,7 +10,7 @@ from ifcopenshell.api import root,spatial,geometry,pset,system
 from ifcopenshell.util.element import get_psets
 from mathutils import Vector
 
-def build(project):
+def build(project, save_preview=True):
     project=Path(project);sys.path.insert(0,str(project/"scripts"))
     import pipe_socket_geometry as sg, reducer_geometry as rg, fitting_catalog as fc
     for module in (sg,rg,fc):importlib.reload(module)
@@ -141,12 +141,12 @@ def build(project):
     left=get_psets(room).get('Bathroom_SurveySceneFrame',{}).get('FixedWallDSceneXMm',3879)/1000-get_psets(room)['Bathroom_ConstructionSurvey']['WallCToDAtBMm']/1000
     washer_axis=requirements['WasherBayWidthMm']/2
     basin_axis=requirements['BasinAxisFromBoilerWallMm']
-    Pwasher=np.array([left+washer_axis/1000,Y,.770]);Pbasin=np.array([left+basin_axis/1000,Y,.840])
+    Pwasher=np.array([left+washer_axis/1000,Y,.770]);Pbasin=np.array([left+basin_axis/1000,Y,floor+.530])
     ew,iw=elbow("Bathroom washer waste outlet",Pwasher,[0,1,0],down,
         extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":650,"AxisFromBoilerWallMm":300,
                "OutletGeometry":"integral_elbow_socket_faces_room"})
     eb,ib=elbow("Bathroom washbasin waste outlet",Pbasin,[0,1,0],down,
-        extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":720,"AxisFromBoilerWallMm":basin_axis,
+        extra={"WallSocketFaceY":wall,"AxisAboveFinishedFloorMm":530,"AxisFromBoilerWallMm":basin_axis,
                "OutletGeometry":"integral_elbow_socket_faces_room"})
     assert abs(iw["SocketMouth"][1]-wall)<1e-9 and abs(ib["SocketMouth"][1]-wall)<1e-9
     # Remove the former lateral washer offset; retain its products as disconnected references.
@@ -183,7 +183,7 @@ def build(project):
         properties={"z1Mm":wye32['z1_mm'],"z2Mm":wye32['z2_mm'],"z3Mm":wye32['z3_mm'],"LMm":wye32['L_mm'],
                     "BodyContour":"simplified_boolean_union; dimensioned_endpoint_anchors"})
     # Preserve the earlier3% gravity fall of the basin common run.
-    run=unit([-1,0,-.03]);b2=np.array([Pbasin[0],Y,previous_basin_turn[2]])
+    run=unit([-1,0,-.03]);b2=np.array([Pbasin[0],Y,min(previous_basin_turn[2],Pbasin[2]-.160)])
     # Intersection of the retained3% basin run with the45-degree line into the lowered wye.
     turn_x=(b2[2]-.03*b2[0]-teeP[2]+teeP[0])/(1-.03)
     b3=np.array([turn_x,Y,teeP[2]+turn_x-teeP[0]])
@@ -321,7 +321,7 @@ def build(project):
         "OutletAdapterStatus":"selected_basin_trap_and_washer_hose_connection_to_DN32_pending",
         "EngagementAudit":"Socket engagement audit - countertop",
         "AssemblyAllowanceStatus":"modeled_stop_reference; pipe2mm_gap; fitting_plain_leg_limit; verify_products",
-        "WasherAxisAboveFinishedFloorMm":650,"BasinAxisAboveFinishedFloorMm":720,
+        "WasherAxisAboveFinishedFloorMm":650,"BasinAxisAboveFinishedFloorMm":530,
         "ExistingSurveyPreserved":True,
         "FittingAngleStatus":"exact45_wye; basin_and_foot_modified_angles_pending_selected_products; washer_offset45s_retired",
         "HydraulicCapacityStatus":"combined_washer_basin_capacity_not_calculated"})
@@ -397,7 +397,7 @@ def build(project):
       "ConfirmedX/height axes retained. Washer drop is straight beneath its outlet; "
       "the wye is lowered directly into the floor-bend socket at the sameX. "
       "The former washer45-degree offset bends are retired/disconnected with their GlobalIds retained. "
-      "The basin upper bend height and3% run are retained; its lower turn and diagonal are refitted to the low wye. "
+      "The basin outlet is 530 mm above finished floor; its upper bend is lowered to retain socket engagement, with the 3% run and low wye retained. "
       f"A straightDN32 floor link enters the eccentric32 socket by{pipe_engagement*1000:.1f} mm, "
       "and its50 spigot enters the50 bend by45.5 mm. DN32 fitting engagement33.9 mm, "
       "ordinary pipe engagement32.4 mm. Manufacturer mounting/thermal instructions still required.\n\n"
@@ -407,6 +407,7 @@ def build(project):
       "Hydraulic capacity and selected washer discharge compatibility with DN32 remain unverified. "
       "All measured joints are in socket_engagement_countertop.csv.\n",
       encoding="utf-8")
+    if not save_preview:return {"products":len(products),"validation_errors":len(log.statements)}
     bpy.context.window.scene=bpy.data.scenes["Bathroom - rough survey"]
     for area in bpy.context.screen.areas:
         if area.type=="VIEW_3D":

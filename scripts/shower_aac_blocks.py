@@ -19,9 +19,9 @@ def build(project):
     assert design["ShowerFaceFromKitchenSideWallDMm"] == 940
     scene = bpy.data.scenes["Bathroom - rough survey"]
     oldwall = scene.objects["Rough shower partition"]
-    oldcurb = scene.objects["Rough shower curb"]
+    oldcurb = scene.objects.get("Rough shower curb")
     wallpoints = [oldwall.matrix_world @ v.co for v in oldwall.data.vertices]
-    curbpoints = [oldcurb.matrix_world @ v.co for v in oldcurb.data.vertices]
+    curbpoints = [oldcurb.matrix_world @ v.co for v in oldcurb.data.vertices] if oldcurb else [o.matrix_world @ v.co for o in scene.objects if o.name.startswith("AAC C") for v in o.data.vertices]
     x0 = min(v.x for v in wallpoints) * 1000
     y0 = min(v.y for v in wallpoints) * 1000
     y1 = max(v.y for v in wallpoints) * 1000

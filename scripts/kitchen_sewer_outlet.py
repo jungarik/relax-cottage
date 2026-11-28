@@ -23,7 +23,9 @@ def build(project):
     if normal[1]>0:normal=-normal
     x=ca[0]+160
     y=cb[1]+(1070-(x-cb[0])*normal[0])/normal[1]
-    point=np.array([x,y,0.])
+    from room_coordination import kitchen_z
+    origin_z=kitchen_z(room)
+    point=np.array([x,y,origin_z*1000])
     assert abs(np.dot(point[:2]-cb,normal)-1070)<1e-6
     assert abs(point[0]-ca[0]-160)<1e-6
     name='Kitchen existing sewer outlet Ø50 at rough screed'
@@ -81,12 +83,12 @@ def build(project):
     marker=line(name,paths,point/1000);marker['IFC GlobalId']=e.GlobalId
     projection=point[:2]-normal*1070
     line('Kitchen sewer outlet survey dimensions',[
-        [(ca[0]/1000,y/1000,.003),(x/1000,y/1000,.003)],
-        [(x/1000,y/1000,.003),(projection[0]/1000,projection[1]/1000,.003)]],(0,0,0),.0009)
+        [(ca[0]/1000,y/1000,origin_z+.003),(x/1000,y/1000,origin_z+.003)],
+        [(x/1000,y/1000,origin_z+.003),(projection[0]/1000,projection[1]/1000,origin_z+.003)]],(0,0,0),.0009)
     font=bpy.data.curves.new('Kitchen sewer outlet label','FONT')
     font.body='Ø50 · Z0 ROUGH\nC160 / B1070 mm';font.size=.055
     label=bpy.data.objects.new('Kitchen sewer outlet label',font);col.objects.link(label)
-    label.location=(x/1000+.080,y/1000-.080,.003);font.materials.append(material)
+    label.location=(x/1000+.080,y/1000-.080,origin_z+.003);font.materials.append(material)
     label['EngineeringRoom']='Kitchen';label['EngineeringCategory']='Notes'
     log=ifcopenshell.validate.json_logger();ifcopenshell.validate.validate(m,log);assert not log.statements,log.statements[:3]
     assert original<={e.GlobalId for e in m.by_type('IfcProduct')}

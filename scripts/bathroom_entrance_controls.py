@@ -26,7 +26,7 @@ def build(project):
     finished=props["Bathroom_RoughFloorXPSRequirements"]["FinishedTileTopAboveRoughScreedMm"]/1000
     z=finished+controls["MountingCenterHeightMm"]/1000
     radius=.034;pitch=.071;gap=.050
-    start=edge+gap;centres=[start+radius+i*pitch for i in range(3)]
+    start=edge+gap;centres=[start+radius+i*pitch for i in range(4)]
     assert abs((centres[0]-radius-edge)-gap)<1e-9
     assert abs(z-finished-.900)<1e-9
     col=bpy.data.collections.get("Bathroom entrance three backbox marks - proposed")
@@ -69,7 +69,7 @@ def build(project):
     obj=bpy.data.objects.new("WallD local marking reference - cutaway aid",mesh);col.objects.link(obj);mesh.materials.append(grey)
     obj["Status"]="reference_surface_at_survey_wall_plane; not_new_wall_geometry";obj.hide_render=True
     entities=[]
-    for index,(name,label,y) in enumerate(zip(("light","fan","floor thermostat"),("СВІТЛО","ВЕНТ.","ПІДЛОГА"),centres),1):
+    for index,(name,label,y) in enumerate(zip(("light","fan","floor thermostat","position 4"),("СВІТЛО","ВЕНТ.","ПІДЛОГА","4"),centres),1):
         name_ifc="Bathroom entrance backbox "+name
         e=next((o for o in m.by_type("IfcJunctionBox") if o.Name==name_ifc),None)
         if e is None:
@@ -115,7 +115,7 @@ def build(project):
     text("Control height label","900 мм",hy+.020,(finished+z)/2,.020)
     text("Wall identifier","СТІНА D · САНВУЗОЛ",.245,z+.137,.012)
     pset.edit_pset(m,pset=m.by_id(controls["id"]),properties={
-        "RequiredBackboxCount":3,"RequestedBathroomWall":"D","RequiredWallFace":"bathroom_inside_face",
+        "RequiredBackboxCount":4,"RequestedBathroomWall":"D","RequiredWallFace":"bathroom_inside_face",
         "RevealInsulationEdgeClearanceMm":50,
         "RevealInsulationClearanceReference":"insulation_edge_to_nearest_block_edge_along_wall_positiveY",
         "GapInterpretationStatus":"edge_to_edge_design_interpretation",
@@ -131,13 +131,13 @@ def build(project):
     log=ifcopenshell.validate.json_logger();ifcopenshell.validate.validate(m,log);assert not log.statements,log.statements[:3]
     m.write(str(project/"models/house.ifc"))
     (project/"exports/entrance_control_marks.md").write_text(
-      "# Three entrance backbox marks\n\n"
+      "# Four entrance backbox marks\n\n"
       "Inside bathroom wallD, shared with kitchenC. Centre height900mm above bathroom finished floor. "
       "50mm is interpreted edge-to-edge: from the rear/maxY edge of revealXPS to nearest marker/block edge. "
       f"XPS edgeY={edge*1000:.1f}mm; first circle edgeY={start*1000:.1f}; "
       f"illustrative centresY={', '.join(f'{v*1000:.1f}' for v in centres)}mm.\n\n"
       "68mm circles and71mm pitch are illustrative, not selected product dimensions. "
-      "Only the Blender cutaway aid has illustrative recesses: boxes68x45mm, upper and lower chases25x25mm. Source walls and insulation remain unchanged. IFC contains3junction-box identities with explicitly provisional "
+      "Only the Blender cutaway aid has illustrative recesses: boxes68x45mm, upper and lower chases25x25mm. Source walls and insulation remain unchanged. IFC contains four junction-box identities with explicitly provisional "
       "centres and no invented final body/depth. One25x25mm proposed vertical chase rises from the central box to the existing sloping ceiling; boxes are hollow68x45mm envelopes, matching the countertop study. One separate25x25mm floor-heating descent runs from the thermostat box bottom to finished floor120mm above rough screed; descent length866mm. Heating cable and sensor positions beyond the wall remain unselected.\n",
       encoding="utf-8")
     # Face the wall from the bathroom in schematic solid view.
@@ -175,7 +175,7 @@ def add_chase_marks(m,room,col,wall,centres,z,finished,line,text,orange,ink,grey
         rep=geometry.add_mesh_representation(m,context=context,vertices=[vertices],faces=[faces])
         geometry.assign_representation(m,product=e,representation=rep)
     for index,cy in enumerate(centres,1):
-        e=next(o for o in m.by_type("IfcJunctionBox") if (o.Name or "")=="Bathroom entrance backbox "+("light","fan","floor thermostat")[index-1])
+        e=next(o for o in m.by_type("IfcJunctionBox") if (o.Name or "")=="Bathroom entrance backbox "+("light","fan","floor thermostat","position 4")[index-1])
         local=[]
         for x,r in ((0,.034),(box_depth,.034),(box_depth,.032),(0,.032)):
             local.extend((x,r*math.cos(i*math.tau/64),r*math.sin(i*math.tau/64)) for i in range(64))

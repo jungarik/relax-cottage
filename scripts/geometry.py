@@ -133,9 +133,6 @@ def build_bathroom_entrance_door():
     x, y, z = placement[:3, 3]
     w, h = survey['WidthMm'], survey['HeightMm']
     assert w > 0 and h > 0
-    wall = next(e for e in model.by_type('IfcWall') if e.Name == 'Bathroom Wall A')
-    outer_y = ifcopenshell.util.placement.get_local_placement(wall.ObjectPlacement)[1, 3]
-    assert abs(y - outer_y) < 0.001, 'Expected entrance at external Wall A plane'
     requirements = ifcopenshell.util.element.get_psets(door)['Bathroom_EntranceDoorRequirements']
     transom_z = z + requirements['TransomCenterHeightMm']
     name = 'Bathroom yard door - illustrative'

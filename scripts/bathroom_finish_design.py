@@ -126,7 +126,11 @@ def build(project):
     ceiling.hide_render=True
     ceiling["Display"]="Ceiling removed in cutaway camera"
     copy("Rough shower partition","Finished shower partition",stone)
-    copy("Rough shower curb","Finished shower curb",stone)
+    if "Rough shower curb" in source.objects:
+        copy("Rough shower curb","Finished shower curb",stone)
+    else:
+        for obj in source.objects:
+            if obj.name.startswith("AAC C"):copy(obj.name,"Finished "+obj.name,stone)
     for name,mat in (("Bathroom countertop",counter),("Bathroom countertop end panel",counter),
                      ("Vessel basin 600 × 400 × 150 · fit study",ceramic),
                      ("Duravit factory IFC bowl and seat",ceramic),

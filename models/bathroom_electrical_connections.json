@@ -1,0 +1,386 @@
+{
+  "supply": {
+    "board": "K-DB-01",
+    "status": "open",
+    "circuit": null,
+    "terminal": null
+  },
+  "functional_connections": [
+    {
+      "from": "A-01, A-02, A-03",
+      "to": "Три розетки на стіні A",
+      "status": "Живлення відкрите"
+    },
+    {
+      "from": "B-01, B-02",
+      "to": "Дві розетки на стіні B",
+      "status": "Живлення відкрите"
+    },
+    {
+      "from": "B-03",
+      "to": "Обидва світильники дзеркала",
+      "status": "Підвід до коробки B відкритий"
+    },
+    {
+      "from": "D-01",
+      "to": "Основний стельовий плафон",
+      "status": "Траса відкрита"
+    },
+    {
+      "from": "D-02",
+      "to": "Вентилятор",
+      "status": "Траса відкрита"
+    },
+    {
+      "from": "D-03",
+      "to": "Світло в душі",
+      "status": "Траса відкрита"
+    },
+    {
+      "from": "D-04",
+      "to": "Електрична тепла підлога",
+      "status": "Спуск FH-01; продовження відкрите"
+    }
+  ],
+  "existing_routes": [
+    {
+      "mark": "SO-01",
+      "from": "B-02 · середня розетка",
+      "to": "Ряд коробок D",
+      "status": "Живлення відкрите"
+    },
+    {
+      "mark": "LT-01",
+      "from": "D-02 · старий відкритий кінець",
+      "to": "Коробка B над лівим світильником",
+      "status": "Підвід від B-03 уточнити"
+    },
+    {
+      "mark": "LT-02",
+      "from": "Коробка B над лівим світильником",
+      "to": "Лівий світильник дзеркала",
+      "status": "Траса є; клеми відкриті"
+    },
+    {
+      "mark": "LT-03",
+      "from": "Коробка B над лівим світильником",
+      "to": "Правий світильник дзеркала",
+      "status": "Траса є; клеми відкриті"
+    },
+    {
+      "mark": "LT-04",
+      "from": "Вимикач світла котельні · C",
+      "to": "Наявна коробка JB2 · C",
+      "status": "Траса є; клеми відкриті"
+    },
+    {
+      "mark": "FH-01",
+      "from": "D-04 · терморегулятор",
+      "to": "Низ штроби до підлоги",
+      "status": "Нижній кінець відкритий"
+    },
+    {
+      "mark": "RS-01",
+      "from": "JB2 через JB1 · стіна C",
+      "to": "Кут A–D",
+      "status": "Обидва кінці відкриті"
+    }
+  ],
+  "circuits": [
+    {
+      "id": "B-SOCKETS",
+      "board": "K-DB-01",
+      "dedicated_breaker": true,
+      "endpoints": [
+        "B-01",
+        "B-02"
+      ],
+      "route_status": "open"
+    },
+    {
+      "id": "A-SOCKETS",
+      "board": "K-DB-01",
+      "dedicated_breaker": true,
+      "endpoints": [
+        "A-01",
+        "A-02",
+        "A-03"
+      ],
+      "route_status": "open"
+    },
+    {
+      "id": "MIRROR",
+      "board": "K-DB-01",
+      "dedicated_breaker": true,
+      "control": "B-03",
+      "endpoints": [
+        "L1",
+        "L2"
+      ],
+      "existing_branches": [
+        "LT-02",
+        "LT-03"
+      ],
+      "route_status": "open"
+    },
+    {
+      "id": "SHOWER",
+      "board": "K-DB-01",
+      "dedicated_breaker": true,
+      "control": "D-03",
+      "power_supply_location": "K-DB-01",
+      "output_voltage_v": 12,
+      "links": [
+        {
+          "endpoints": [
+            "D-03",
+            "K-DB-01"
+          ],
+          "function": "switch control"
+        },
+        {
+          "endpoints": [
+            "K-DB-01",
+            "Shower lights"
+          ],
+          "function": "12 V output"
+        }
+      ],
+      "route_status": "open"
+    },
+    {
+      "id": "CEILING",
+      "board": "K-DB-01",
+      "dedicated_breaker": true,
+      "control": "D-01",
+      "endpoints": [
+        "Main ceiling light"
+      ],
+      "route_status": "open"
+    },
+    {
+      "id": "FAN",
+      "board": "K-DB-01",
+      "dedicated_breaker": true,
+      "control": "D-02",
+      "endpoints": [
+        "Bathroom fan"
+      ],
+      "route_status": "open"
+    }
+  ],
+  "wall_c_cables": [
+    {
+      "function": "Розетки",
+      "via": [
+        "JB1",
+        "JB2"
+      ],
+      "box_allocation": null,
+      "circuit_match": null
+    },
+    {
+      "function": "Освітлення",
+      "via": [
+        "JB1",
+        "JB2"
+      ],
+      "box_allocation": null,
+      "circuit_match": null
+    },
+    {
+      "function": "ТЕНи бойлера",
+      "from": "K-DB-01",
+      "via": [
+        "Wall C box area"
+      ],
+      "to": "Котельня",
+      "core_cross_section_mm2": 4,
+      "breakers": null
+    }
+  ],
+  "proposed_routes": [
+    {
+      "mark": "SO-A01",
+      "cable": "ВВГнг 3×2,5 мм²",
+      "endpoints": "K-DB-01 → A-02",
+      "length_mm": 3264,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "SO-A02",
+      "cable": "ВВГнг 3×2,5 мм²",
+      "endpoints": "A-02 → A-01",
+      "length_mm": 71,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "SO-A03",
+      "cable": "ВВГнг 3×2,5 мм²",
+      "endpoints": "A-02 → A-03",
+      "length_mm": 71,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "SO-B01",
+      "cable": "ВВГнг 3×2,5 мм²",
+      "endpoints": "K-DB-01 → B-02",
+      "length_mm": 7153,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "SO-B02",
+      "cable": "ВВГнг 3×2,5 мм²",
+      "endpoints": "B-02 → B-01",
+      "length_mm": 71,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "LT-M01",
+      "cable": "ВВГнг 3×1,5 мм²",
+      "endpoints": "K-DB-01 → JB-B",
+      "length_mm": 5872,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "SW-M01",
+      "cable": "ВВГнг 2×1,5 мм²",
+      "endpoints": "B-03 → JB-B",
+      "length_mm": 1410,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "LT-P01",
+      "cable": "ВВГнг 3×1,5 мм²",
+      "endpoints": "K-DB-01 → плафон",
+      "length_mm": 3480,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "SW-P01",
+      "cable": "ВВГнг 2×1,5 мм²",
+      "endpoints": "D-01 → точка підключення плафона",
+      "length_mm": 4467,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "VE-01",
+      "cable": null,
+      "endpoints": "K-DB-01 → зона вентиляційного виводу A",
+      "length_mm": 1826,
+      "status": "Вентилятор і тип живлення не вибрані"
+    },
+    {
+      "mark": "SW-V01",
+      "cable": "ВВГнг 2×1,5 мм²",
+      "endpoints": "D-02 → зона вентиляційного виводу A",
+      "length_mm": 2778,
+      "status": "Кінцевий вивід біля вентиляційної втулки; клеми відкриті"
+    },
+    {
+      "mark": "SW-S01",
+      "cable": "ВВГнг 2×1,5 мм²",
+      "endpoints": "D-03 → K-DB-01 / керування БЖ",
+      "length_mm": 1883,
+      "status": "Роль жил і схема блока живлення відкриті"
+    },
+    {
+      "mark": "LV-S01",
+      "cable": null,
+      "endpoints": "K-DB-01 / БЖ 12 В → душовий світильник біля D",
+      "length_mm": 2143,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "LV-S02",
+      "cable": null,
+      "endpoints": "Душ, D / вхід → D / B",
+      "length_mm": 425,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "LV-S03",
+      "cable": null,
+      "endpoints": "Душ, D / B → перегородка / B",
+      "length_mm": 738,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "LV-S04",
+      "cable": null,
+      "endpoints": "Душ, перегородка / B → перегородка / вхід",
+      "length_mm": 425,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "FH-P01",
+      "cable": "ВВГнг 3×2,5 мм²",
+      "endpoints": "K-DB-01 → D-04",
+      "length_mm": 1937,
+      "status": "Проєктний маршрут; проходи, клеми й укладання погодити"
+    },
+    {
+      "mark": "FH-L01",
+      "cable": null,
+      "endpoints": "Кінець FH-01 → край зони обігріву душу",
+      "length_mm": 996,
+      "status": "Резерв траси до краю зони; підвід системи не вибрано"
+    },
+    {
+      "mark": "SO-C01",
+      "cable": "ВВГнг 3×2,5 мм²",
+      "endpoints": "K-DB-01 → JB1; групу уточнити",
+      "length_mm": 4694,
+      "status": "JB1 і відповідність окремим колам попередні"
+    },
+    {
+      "mark": "LT-C01",
+      "cable": "ВВГнг 3×1,5 мм²",
+      "endpoints": "K-DB-01 → JB2; групу уточнити",
+      "length_mm": 4944,
+      "status": "JB2 і відповідність окремим колам попередні"
+    },
+    {
+      "mark": "BL-C01",
+      "cable": "4 мм² · тип і жили відкриті",
+      "endpoints": "K-DB-01 → вхід у котельню через зону JB2",
+      "length_mm": 5427,
+      "status": "До входу в котельню; довжина до клем ТЕНів не визначена"
+    },
+    {
+      "mark": "LT-02",
+      "cable": "ВВГнг 3×1,5 мм²",
+      "endpoints": "Лівий світильник дзеркала",
+      "length_mm": 421,
+      "status": "Наявна траса"
+    },
+    {
+      "mark": "LT-03",
+      "cable": "ВВГнг 3×1,5 мм²",
+      "endpoints": "Правий світильник дзеркала",
+      "length_mm": 1457,
+      "status": "Наявна траса"
+    },
+    {
+      "mark": "LT-04",
+      "cable": "ВВГнг 2×1,5 мм²",
+      "endpoints": "Вимикач освітлення котельні",
+      "length_mm": 1311,
+      "status": "Наявна траса"
+    },
+    {
+      "mark": "FH-01",
+      "cable": null,
+      "endpoints": "Терморегулятор теплої підлоги — спуск",
+      "length_mm": 866,
+      "status": "Спуск до підлоги; тип підводу системи уточнити"
+    },
+    {
+      "mark": "RS-01",
+      "cable": null,
+      "endpoints": "Резерв по стінах C та A",
+      "length_mm": 4393,
+      "status": "Резерв; призначення відкрите"
+    }
+  ]
+}

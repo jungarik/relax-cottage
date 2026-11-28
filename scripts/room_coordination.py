@@ -8,3 +8,7 @@ def bathroom_offset(room):
 
 def kitchen_y(room):
     return get_psets(room).get('Kitchen_CoordinationFrame',{}).get('InsideWallAProjectYMm',0)/1000
+
+def kitchen_z(room):
+    """Project Z of kitchen local rough screed; local height measurements stay unchanged."""
+    return get_psets(room).get('Kitchen_CoordinationFrame',{}).get('RoughScreedProjectZMm',0)/1000

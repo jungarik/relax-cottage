@@ -26,7 +26,8 @@ def build(project):
     walls={e.Name:e for e in m.by_type('IfcWall') if e.Name in ['A','B','C','D']}
     assert walls['C'].GlobalId==get_psets(bathroom)['Bathroom_Survey']['SharedWallGlobalId']
     height=2.884
-    from room_coordination import kitchen_y
+    from room_coordination import kitchen_y,kitchen_z
+    origin_z=kitchen_z(room)
     origin_y=kitchen_y(room)
     ca=np.array([-.100,origin_y]);cb=ca+[0,2.996];da=ca+[8.306,0]
     delta=da-cb;distance=np.linalg.norm(delta);u=delta/distance
@@ -65,7 +66,7 @@ def build(project):
         'WallAContinuity':'common_yard_facing_run_with_bathroom_wall_A; local_bathroom_step_retained',
         'PlanAssumption':'A_perpendicular_to_fixed_C; four_lengths_exact; angles_and_diagonals_not_surveyed',
         'SurveyedAnglesDegrees':None,'SurveyedDiagonalMm':None,
-        'FinishedFloorBuildUpMm':None,'KitchenToBathroomRoughFloorLevelDifferenceMm':None,
+        'FinishedFloorBuildUpMm':None,'KitchenToBathroomRoughFloorLevelDifferenceMm':get_psets(room).get('Kitchen_VerticalCoordination',{}).get('KitchenMinusBathroomRoughFloorMm'),
         'OpeningSurveyStatus':('all_rough_opening_sizes_offsets_and_bottom_levels_measured' if opening_bottoms_measured else 'rough_widths_heights_and_offsets_measured; window_sill_and_door_bottom_levels_pending') if opening_dimensions_measured else 'historical_dimensions_retained; rough_opening_dimensions_and_levels_pending',
         'FurnitureStatus':'existing_illustrative_layout_not_refitted_to_new_rough_shell'})
     record(room,'Kitchen_Survey',{'Data.Room.dimension_reference':'rough_inside_wall_faces',
@@ -74,7 +75,7 @@ def build(project):
         'Data.Room.wall_thickness_reference':'masonry_without_external_insulation' if measured_thickness is not None else None,
         'Data.Axes.z':'above kitchen local rough-screed datum',
         'Data.FloorReferenceZ':0,'Data.CeilingReferenceZ':2884,
-        'Data.DatumStatus':'local_rough_screed_reference; cross_room_levelling_and_finish_build_up_unknown'})
+        'Data.DatumStatus':'local_rough_screed_reference; project_Z_from_Kitchen_CoordinationFrame; finish_build_up_unknown'})
     for name,wall in walls.items():
         solid=wall.Representation.Representations[0].Items[0]
         assert solid.is_a('IfcExtrudedAreaSolid')
@@ -151,7 +152,7 @@ def build(project):
         shapes[name]=vv,ff
     def mesh_update(obj,vertices,faces):
         materials=list(obj.data.materials)
-        mesh=bpy.data.meshes.new(obj.name+' measured shell');mesh.from_pydata(vertices,[],faces);mesh.update()
+        mesh=bpy.data.meshes.new(obj.name+' measured shell');mesh.from_pydata([(x,y,z+origin_z) for x,y,z in vertices],[],faces);mesh.update()
         for material in materials:mesh.materials.append(material)
         obj.data=mesh;obj.matrix_world=np.eye(4).tolist()
     for name,wall in walls.items():
@@ -182,18 +183,18 @@ def build(project):
     mat=bpy.data.materials.get('Kitchen survey dimensions') or bpy.data.materials.new('Kitchen survey dimensions');mat.diffuse_color=(1,.65,.12,1)
     def text(body,position,size=.16):
         data=bpy.data.curves.new(body,'FONT');data.body=body;data.size=size;data.align_x='CENTER'
-        obj=bpy.data.objects.new(body,data);col.objects.link(obj);obj.location=(position[0],position[1]+origin_y,position[2]);data.materials.append(mat)
+        obj=bpy.data.objects.new(body,data);col.objects.link(obj);obj.location=(position[0],position[1]+origin_y,position[2]+origin_z);data.materials.append(mat)
     text('A · 8306 mm',(4.05,-.60,.01));text('B · 8317 mm',(4.05,3.55,.01))
     text('C · 2996 mm\nshared with bathroom D',(-1.05,1.50,.01),.12)
     text('D · 2996 mm',(9.15,1.50,.01),.12)
     text('ROUGH HEIGHT 2884 mm\nA/C right angle assumed; diagonals pending',(4.05,1.25,.02),.14)
     curve=bpy.data.curves.new('Kitchen rough ceiling outline','CURVE');curve.dimensions='3D';curve.bevel_depth=.005
     spline=curve.splines.new('POLY');spline.points.add(4)
-    for p,v in zip(spline.points,inside+[inside[0]]):p.co=(float(v[0]),float(v[1]),height,1)
+    for p,v in zip(spline.points,inside+[inside[0]]):p.co=(float(v[0]),float(v[1]),height+origin_z,1)
     obj=bpy.data.objects.new('Kitchen rough ceiling outline',curve);col.objects.link(obj);curve.materials.append(mat)
     obj['IFC_SourceGlobalId']=room.GlobalId
     scene.unit_settings.system='METRIC';scene.unit_settings.length_unit='MILLIMETERS'
-    scene['Datum']='Kitchen rough screed Z=0; relation to bathroom rough screed remains unmeasured'
+    scene['Datum']='Kitchen local rough screed Z=0; project elevation follows Kitchen_CoordinationFrame'
     scene['Survey']='A8306 B8317 C2996 D2996 H2884 mm; A/C perpendicular is a coordination assumption'
     # No bathroom fitting, marker or surveyed room size is altered.
     assert get_psets(bathroom)==bathroom_signature
@@ -206,7 +207,7 @@ def build(project):
         'shared_C_thickness_mm':wall_thickness['C'],'shared_C_kitchen_x_mm':-100,'shared_C_bathroom_x_mm':-300,
         'inside_corners_project_mm':[(v*1000).tolist() for v in inside],
         'plan_assumption':'A perpendicular to fixed C; angles and diagonals unmeasured',
-        'rough_floor_level_relation_to_bathroom':'unknown; existing local reference transforms retained',
+        'rough_floor_level_relation_to_bathroom':get_psets(room).get('Kitchen_VerticalCoordination',{}),
         'openings':('measured_rough_widths_heights_offsets_and_bottom_levels' if opening_bottoms_measured else 'measured rough widths/heights/offsets; sill/bottom levels display proposals') if opening_dimensions_measured else 'legacy sizes and vertical levels, not newly surveyed','furniture':'legacy illustrative layout not refitted',
         'wall_A':'common yard-facing continuation with bathroom A; original wall identities retained'}
     (project/'exports/kitchen_rough_survey.json').write_text(json.dumps(report,indent=2),encoding='utf-8')

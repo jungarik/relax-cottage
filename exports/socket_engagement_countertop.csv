@@ -9,6 +9,6 @@ Basin bend to wye link,34,33.9,34.4,0.5,42,0.0,generated_geometry; profile_stop_
 Basin link to wye,40,32.4,34.4,2.0,,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Low wye direct to foot bend,,33.9,34.4,0.5,46.0,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Foot bend to straight floor pipe,,33.9,34.4,0.5,45,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
-Straight floor pipe to eccentric32 socket,,32.4,39.5,7.1,86.71918296777156,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
+Straight floor pipe to eccentric32 socket,,32.4,39.5,7.1,86.71918296777167,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Reducer to50 bend,44.4,45.5,48.16,2.66,46,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
 Floor50 bend to socket,40,47.7,48.16,0.46,49,0.0,generated_geometry; profile_stop_not_manufacturer_insertion_spec,schematic_thermal_or_assembly_allowance; verify_actual_products
