@@ -8,7 +8,7 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 2995
+      "objects": 2998
     },
     {
       "scene": "02 House - furniture",
@@ -18,16 +18,16 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 1815
+      "objects": 1816
     }
   ],
-  "linked_geometry_instances": 1123,
-  "IFC_sha256_unchanged": "42c74c2df6e6ab3baf680eeb89ee1ef284943f25d0c95a0da7960273b8fd18bf",
-  "source_object_count_preserved": 2195,
+  "linked_geometry_instances": 1124,
+  "IFC_sha256_unchanged": "d11d7294850268bc1c5ddaa5d9f98bac63b44eb97b6bfa6cb7b36ea267654f48",
+  "source_object_count_preserved": 2196,
   "source_geometry_transforms_preserved": true,
   "sync": "linked geometry/materials and source transform constraints; rebuild after source replacement/new objects",
   "no_new_equipment_or_dimensions": true,
-  "derived_schematic_contours": 739,
+  "derived_schematic_contours": 740,
   "furniture_wall_bodies": "derived from current IFC B/C and measured A surfaces; source objects unchanged",
   "per_scene_cameras": true,
   "source_storage": "Excluded SOURCE collection; authoring scenes reconstructed temporarily when needed"
