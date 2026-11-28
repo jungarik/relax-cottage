@@ -146,13 +146,16 @@ def build(project):
         box("Drawer front "+str(index+1),(1.133,1.542,z),(1.527,1.560,z+.235),oak,.002)
     for xa,xb in ((.55,1.11),(1.15,1.51)):
         tube("Recessed cabinet pull",[(xa,1.537,.925),(xb,1.537,.925)],.004,dark)
-    box("Washer illustrative body",(-.065,1.570,.125),(.525,2.120,.945),white,.008)
-    box("Washer control fascia",(-.057,1.557,.845),(.517,1.572,.930),white,.004)
-    cylinder("Washer dial",(.10,1.547,.889),.028,.020,chrome)
-    box("Washer display",(.235,1.545,.870),(.440,1.555,.910),dark,.003)
-    cylinder("Washer door outer",(.230,1.550,.535),.222,.035,chrome)
-    cylinder("Washer door seal",(.230,1.527,.535),.196,.017,rubber)
-    cylinder("Washer door glass",(.230,1.515,.535),.169,.012,dark)
+    # LG F0J5NN4W overall selected envelope: 600 x 450 x 850 mm.
+    # The front details project 61 mm beyond the cabinet body; their union with
+    # the body therefore stays within the selected overall envelope.
+    box("LG F0J5NN4W | washing machine",(-.070,1.631,.120),(.530,2.020,.970),white,.008)
+    box("LG F0J5NN4W | control fascia",(-.057,1.618,.845),(.517,1.633,.930),white,.004)
+    cylinder("LG F0J5NN4W | dial",(.10,1.608,.889),.028,.020,chrome)
+    box("LG F0J5NN4W | display",(.235,1.606,.870),(.440,1.616,.910),dark,.003)
+    cylinder("LG F0J5NN4W | door outer",(.230,1.611,.535),.222,.035,chrome)
+    cylinder("LG F0J5NN4W | door seal",(.230,1.588,.535),.196,.017,rubber)
+    cylinder("LG F0J5NN4W | door glass",(.230,1.576,.535),.169,.012,dark)
     # Mirror lower edge leaves the established socket band exposed.
     box("Mirror dark backing",(-.070,back-.032,1.170),(1.568,back-.015,2.150),dark,.003)
     box("Full length mirror",(-.066,back-.034,1.174),(1.564,back-.032,2.146),mirror,.002)
