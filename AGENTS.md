@@ -1,3 +1,57 @@
+## Bonsai-integrated scripted IFC workflow
+- For every new or modified generator that creates or edits physical/BIM components, preserve the generator's parametric geometry and coordination logic, but treat Bonsai's active IFC project as the authoritative live session whenever one is loaded. Bonsai uses the IfcOpenShell authoring API; calling `ifcopenshell.api` directly is valid and is not a separate competing modeling approach.
+- Before an IFC mutation, detect whether the target `models/house.ifc` is the IFC file currently loaded in Bonsai. If it is, obtain the live IFC model through Bonsai's supported session/tool API for the installed version, apply IFC changes using IfcOpenShell API calls within Bonsai's transaction/undo mechanism, and synchronize the matching Blender authoring objects and Bonsai IFC-object mapping. Save through the live project workflow; do not independently `ifcopenshell.open()` and overwrite the same file while Bonsai holds a separate in-memory copy.
+- If no Bonsai IFC session is loaded, a standalone IfcOpenShell generator may open and update `models/house.ifc`; after the mutation, reload/reopen that IFC in Bonsai before review. Never leave the Blender/Bonsai session and the disk IFC on competing versions.
+- Continue to preserve product GlobalIds, IFC properties, room-coordinate frames, component-level identities, and the existing IFC-first rule. Bonsai integration does not authorize inventing circuit assignments, connections, dimensions, products, or unconfirmed system relationships.
+- Keep geometry construction in the existing Python generators and use Bonsai for its live IFC session, authoring transactions, IFC relationships/properties, inspection, and supported drawing workflows. Do not replace generators with UI-only operator calls merely to claim Bonsai usage; avoid depending on Bonsai internals where a stable IfcOpenShell API provides the authoring operation.
+- Keep generated view geometry distinct from IFC authoring products. After model changes, synchronize source objects and refresh the saved scenes using the existing `two_scene_workspace` / `house_scene_views` workflow; preserve the currently authorized scene set and all display rules. Do not create duplicate scene copies or edit generated view objects as BIM products.
+- Apply this workflow to all future additions and edits to water, drainage, electrical, and other building services. Existing one-time/legacy scripts are not to be rerun or mass-refactored automatically; when one is next changed or used for a requested mutation, inspect its IFC load/save path and adapt it to this rule before applying the change.
+
+## Deterministic MEP dependency and regeneration workflow
+
+Apply this procedure whenever scripts add, edit, move or delete service components, routes, terminals, chases or related display envelopes. Keep the three relationship types below distinct: system membership, physical connectivity and geometry dependency are not interchangeable.
+
+### 1. Identify the system and component scope
+- Before changing geometry, identify the confirmed discipline/system, the affected components and the intended operation. Record confirmed, proposed and unknown information separately.
+- System assignment (such as IfcDistributionSystem) groups/classifies products. It does not by itself mean that products touch, connect physically or move together.
+- Use aggregation, nesting, containment and hosting only for their actual assembly/ownership/spatial meanings. Do not use them as substitutes for port connectivity.
+- Do not infer electrical circuits, terminal assignments, fluid connections or system membership. Keep unconfirmed endpoints open and ask a concise question when an unknown affects the requested result.
+
+### 2. Define a stable port contract
+For each modeled connection point, record where available:
+- owner product GlobalId and a stable PortKey/name (for example inlet, outlet, branch_1);
+- local placement and orientation, transformed to world coordinates for validation;
+- domain/system type, FlowDirection and connection status;
+- nominal dimensions, profile, connector/interface type and engagement/insertion data;
+- source/provenance and whether each value is measured, manufacturer-sourced, user-confirmed, derived or unknown.
+
+Preserve unknown values as unknown. Do not invent tolerances, insertion depths, connector compatibility or manufacturer properties. Give ports stable keys so regenerated geometry can find the same logical endpoint even when object names or collection order change.
+
+### 3. Record confirmed physical topology
+- Represent a physical connection only when it is confirmed. In IFC, associate ports with their owning products and use IfcRelConnectsPorts for confirmed port-to-port connections; use the appropriate distribution system assignment separately.
+- Check compatible domain/system type and flow direction where specified. A port may participate in only one physical connection; model a tee, manifold or other multiway fitting as its own product with distinct ports, rather than attaching several products to one port.
+- Keep open ports explicitly open. Do not silently close a route, create an electrical circuit, or connect an outlet merely because geometry is nearby.
+- Preserve each independent component as a separate IFC product/GlobalId and Blender object. Geometric contact, shared materials and common system membership do not justify merging identities.
+
+### 4. Maintain a separate geometry-dependency graph
+- Derive route segments, fittings, drops, chase envelopes and service display envelopes from the relevant stable port keys/placements and confirmed design inputs.
+- Store dependencies through stable product GlobalIds, port keys and generator/property metadata. A chase/display dependency is not an IFC physical connection; do not create IfcRelConnectsPorts to represent mere geometric influence.
+- When an endpoint or component moves, identify fixed versus movable products, traverse only the affected dependency subgraph, and regenerate the dependent path/fittings/envelopes from current ports. Preserve unrelated branches and existing identities.
+- A replacement that changes a connection interface requires coordination of adjoining components. Do not move or merge adjacent products automatically unless that behavior is explicitly part of the confirmed rule.
+
+### 5. Apply the change as one coordinated update
+- Update the authoritative IFC and matching Blender authoring objects in the same operation. When Bonsai has the live IFC session, use its session/IfcOpenShell API and synchronization path; otherwise update IFC with the established scripts and reload/refresh the session as appropriate.
+- Regenerate only the affected products and their derived geometry. Preserve existing GlobalIds wherever product identity continues; assign new identities only to genuinely new products.
+- Refresh the required view scenes from the authoritative sources. View copies and contours remain derived presentation objects, not independent BIM products.
+
+### 6. Validate three separate layers
+- IFC/data: check schema-valid entities, product identities, port ownership, system assignments and required properties/relationships. Use IDS or equivalent data checks for information requirements; do not treat them as geometry validation.
+- Topology: traverse the confirmed connection graph; check port-to-port links, compatible domains/directions, one connection per port, and report open endpoints by stable component/port identity. Flag accidental duplicate or dangling relationships.
+- Geometry: compare world-space port positions and orientations; verify route/fitting coincidence and real engagement using known manufacturer geometry/data; check gaps, crossings and clearances against the project's stated rules. Do not invent a numeric tolerance where none is specified.
+- Report which products moved or were regenerated, which links were added/removed, which endpoints remain open, what assumptions were used, and any validation failures.
+
+### 7. Ask only for information that blocks a deterministic result
+If system membership, an endpoint, connection topology, fixed/movable status, interface dimensions or an applicable clearance rule is unknown and affects the requested edit, ask a concise clarification before dependent geometry is regenerated. Continue independent work that does not rely on the answer. Never rerun superseded one-time migrations or broad legacy generators when a targeted update is sufficient.
 ## Electrical coordination scene — three saved scenes
 - User explicitly approved three saved scenes in models/house_preview.blend. Keep 01 House - schematic, 02 House - furniture and 03 House - electrical. This supersedes earlier instructions that limited the file to two scenes.
 - The electrical scene derives from the same IFC and Blender source objects. Frame 1 is the installation view. Frame 2 is the connection diagram. Retain IFC cable marks across all views and identify open connections. Do not invent final circuits or terminal assignments.
