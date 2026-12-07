@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "ifcmcp-initial-audit-20261207",
+  "request_type": "audit",
+  "request_text": "First use of the official IfcMCP: inspect and validate a staged copy of the house model before enabling the editing workflow.",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [],
+    "elements": []
+  },
+  "map_review": {
+    "system_membership": {
+      "status": "not_applicable",
+      "basis": "Server setup and read-only whole-model baseline."
+    },
+    "physical_connectivity": {
+      "status": "not_applicable",
+      "basis": "Server setup and read-only whole-model baseline."
+    },
+    "geometry_dependencies": {
+      "status": "not_applicable",
+      "basis": "Server setup and read-only whole-model baseline."
+    }
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": []
+  },
+  "operations": []
+}

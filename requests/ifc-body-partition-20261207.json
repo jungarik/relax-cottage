@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "ifc-body-partition-20261207",
+  "request_type": "change",
+  "request_text": "Implement IFC Body as the source for the shower partition in both approved scenes and independently verify world geometry on reopen.",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [
+      {
+        "source_key": "room:bathroom"
+      }
+    ],
+    "elements": [
+      {
+        "global_id": "089AhNNCPE2BWysfMLTlQH"
+      }
+    ]
+  },
+  "map_review": {
+    "system_membership": {
+      "status": "not_applicable",
+      "basis": "This is a presentation-room classification correction; IFC system assignments are not changed."
+    },
+    "physical_connectivity": {
+      "status": "not_applicable",
+      "basis": "This is a presentation-room classification correction; IFC physical connections are not changed."
+    },
+    "geometry_dependencies": {
+      "status": "reviewed",
+      "basis": "Bathroom presentations depend on the source frame and the room-to-project transform."
+    }
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": [
+      {
+        "input": {
+          "global_id": "089AhNNCPE2BWysfMLTlQH"
+        },
+        "dependency_kind": "placement",
+        "dependent": {
+          "source_key": "view:exact-partition"
+        },
+        "status": "confirmed",
+        "evidence": "Scene mesh and placement derive from the product Body."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation_id": "render-ifc-body",
+      "action": "create",
+      "target": {
+        "ifc_class": "ScenePresentationRule",
+        "identity": {
+          "source_key": "view:exact-partition"
+        },
+        "name": "Use authoritative IFC Body"
+      },
+      "parameters": [
+        {
+          "key": "representation",
+          "value": "IFC Body in project coordinates",
+          "unit": "unitless",
+          "reference": {
+            "kind": "project_origin",
+            "status": "confirmed"
+          },
+          "status": "confirmed",
+          "provenance": "user_confirmed"
+        }
+      ],
+      "system_membership": {
+        "status": "not_applicable"
+      },
+      "ports": [],
+      "physical_connections": [],
+      "geometry_dependencies": [
+        {
+          "input": {
+            "global_id": "089AhNNCPE2BWysfMLTlQH"
+          },
+          "dependency_kind": "placement"
+        }
+      ],
+      "unresolved_questions": []
+    }
+  ]
+}

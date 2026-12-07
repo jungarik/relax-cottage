@@ -1,0 +1,100 @@
+{
+  "ifc": "models/house.ifc",
+  "output": "models/drawings/Bathroom Wall B electrical axonometric.svg",
+  "title": "САНВУЗОЛ · СТІНИ C–B · ЕЛЕКТРИЧНІ ШТРОБИ",
+  "wall_name": "Bathroom Wall B",
+  "datum_wall_name": "Bathroom Wall B",
+  "axis": "x",
+  "direction": 1,
+  "datum_side": "min",
+  "view_side": "min",
+  "depth_sign": 1,
+  "scale": 190,
+  "origin_x": 560,
+  "origin_y": 540,
+  "floor_depth": 0.9,
+  "zone_half_width": 0.055,
+  "legend_x": 1260,
+  "page_width": 1900,
+  "page_height": 1250,
+  "chases": [
+    {
+      "code": "B1",
+      "ifc_name": "Bathroom wall B chase below ring beam - proposed recess",
+      "section": "25 × 25 mm"
+    },
+    {
+      "code": "B2",
+      "ifc_name": "Bathroom washer cable chase - proposed recess",
+      "section": "25 × 25 mm"
+    },
+    {
+      "code": "B3",
+      "ifc_name": "Bathroom mirror left wire chase",
+      "section": "20 × 20 mm"
+    },
+    {
+      "code": "B4",
+      "ifc_name": "Bathroom mirror right wire chase",
+      "section": "20 × 20 mm"
+    },
+    {
+      "code": "B5",
+      "ifc_name": "Bathroom wall B backboxes B-01 to B-02 chase link - proposed recess",
+      "section": "25 × 25 mm"
+    },
+    {
+      "code": "B6",
+      "ifc_name": "Bathroom wall B backboxes B-02 to B-03 chase link - proposed recess",
+      "section": "25 × 25 mm"
+    },
+    {
+      "code": "B7",
+      "ifc_name": "Bathroom wall B mirror left light link chase - proposed recess",
+      "section": "25 × 25 mm",
+      "continuation_of": "B3"
+    },
+    {
+      "code": "B8",
+      "ifc_name": "Bathroom wall B mirror right light link chase - proposed recess",
+      "section": "25 × 25 mm",
+      "continuation_of": "B4"
+    }
+  ],
+  "devices": [
+    {
+      "code": "P1",
+      "ifc_name": "Bathroom washer socket box 1",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "P2",
+      "ifc_name": "Bathroom washer socket box 2",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "JB",
+      "ifc_name": "Bathroom wall B junction box above left mirror light",
+      "kind": "box"
+    },
+    {
+      "code": "E1",
+      "ifc_name": "Bathroom mirror left light",
+      "kind": "exit",
+      "anchor_chase": "B7"
+    },
+    {
+      "code": "E2",
+      "ifc_name": "Bathroom mirror right light",
+      "kind": "exit",
+      "anchor_chase": "B8"
+    },
+    {
+      "code": "B-03 / P3",
+      "ifc_name": "Bathroom electrical device B-03",
+      "kind": "switch",
+      "anchor_backbox": "Bathroom washer socket box 3"
+    }
+  ],
+  "c_wall_name": "Bathroom Wall Exterior side"
+}

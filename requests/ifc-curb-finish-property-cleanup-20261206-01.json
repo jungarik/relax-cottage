@@ -1,0 +1,1764 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "ifc-curb-finish-property-cleanup-20261206-01",
+  "request_type": "change",
+  "request_text": "Complete the user-confirmed curb removal by renaming the residual combined ShowerCurbAndWCBoxing finish property to WCBoxingFinish, preserving its WC-boxing finish value after the curb was deleted.",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "e2504f603f87a9638f92577a8ee7bd253a9c36d39249673044bcd7bb5889b5bb"
+  },
+  "scope": {
+    "rooms": [
+      {
+        "global_id": "1ZyoEHs6r18vbMzI5PSjrJ"
+      }
+    ],
+    "elements": [
+      {
+        "global_id": "1ZyoEHs6r18vbMzI5PSjrJ"
+      }
+    ]
+  },
+  "map_review": {
+    "system_membership": {
+      "status": "reviewed",
+      "basis": "Existing 20 IFC system-membership edges reconciled; new XPS covering is explicitly not an MEP system member."
+    },
+    "physical_connectivity": {
+      "status": "reviewed",
+      "basis": "Reconciled to current IFC: 43 IfcRelConnectsPorts edges; port owners are resolved through IfcRelNests; edge endpoints and owner products resolve. Open ports remain separately classified and are not inferred as connected."
+    },
+    "geometry_dependencies": {
+      "status": "reviewed",
+      "basis": "No geometry changes in this cleanup; the current 76 dependency edges remain resolved."
+    }
+  },
+  "relationship_maps": {
+    "system_membership": [
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "11QgYt9sLCa8PHxYL5G08Y"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "35ib7QHknC1gbhK4fZ5AuE"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "2jT8NL4L95G9iluRQBQihU"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "08bpFFGXbBThcfymG2F6lC"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "3Oqa13ctT1S9Gos5z2iqMq"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2i3YYqyor5M9rvnmjxwye2"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "35dmcv8QHDH98HjmucZZ0t"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2piiKPDfDB5hgl2$itCDkD"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2wukxj7NDD4xzAwstIxgJw"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "0Xtpf_V$PEZurjggw2zx9B"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1iNYBsn1H1FhmdNXHhOUoR"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1_0HYbZpj7pBrc26FgRhV6"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1suxIRPzH6RAlx66Y5wAHG"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2cpjQo4kv3DB5mtNrO2pZM"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "3HhFvXsgn9Wur_iddqtgZz"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1LfRB4Qyz9puMzYGdVbqo$"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "product": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "status": "not_applicable",
+        "evidence": "Floor insulation is a building element, not an MEP system member."
+      }
+    ],
+    "physical_connectivity": [
+      {
+        "from": {
+          "element": {
+            "global_id": "08bpFFGXbBThcfymG2F6lC"
+          },
+          "port_key": "Bathroom shower linear drain - FALA Olimp 900 / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "11QgYt9sLCa8PHxYL5G08Y"
+          },
+          "port_key": "FALA siphon and OD40 outlet - illustrative / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 14NqsDtnL1ZAgbC9IJnQCw"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "11QgYt9sLCa8PHxYL5G08Y"
+          },
+          "port_key": "FALA siphon and OD40 outlet - illustrative / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+          },
+          "port_key": "Bathroom shower 40 to 50 transition - proposed / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3fm1w4JVf6lQN_RvNQezPD"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+          },
+          "port_key": "Bathroom shower 40 to 50 transition - proposed / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2jT8NL4L95G9iluRQBQihU"
+          },
+          "port_key": "Bathroom shower DN50 inlet socket pipe / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2JkXCX2NPBjAhacT$laYaJ"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2jT8NL4L95G9iluRQBQihU"
+          },
+          "port_key": "Bathroom shower DN50 inlet socket pipe / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+          },
+          "port_key": "Bathroom shower DN50 downward bend / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 24A4AQ2e10zheBZMhJlHTG"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+          },
+          "port_key": "Bathroom shower DN50 downward bend / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "35ib7QHknC1gbhK4fZ5AuE"
+          },
+          "port_key": "Bathroom shower DN50 single floor socket / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1v7MOm50z9P8Xzqd23WprY"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0y$0sivYzFHvad8jmXsBBv"
+          },
+          "port_key": "Plain end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3sROYshsL6MPingMpU1wGE"
+          },
+          "port_key": "Socket mouth"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2PmnyOO$D5weYZJ76Y_mtD"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "17r_uRRPj1cwgeF7yPX3qo"
+          },
+          "port_key": "Plain end"
+        },
+        "to": {
+          "element": {
+            "global_id": "0y$0sivYzFHvad8jmXsBBv"
+          },
+          "port_key": "Socket mouth"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1An__fq5bDHOUqhB7b2Q0b"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1R1pla0cvEh9VeRazOmx5$"
+          },
+          "port_key": "Plain end"
+        },
+        "to": {
+          "element": {
+            "global_id": "17r_uRRPj1cwgeF7yPX3qo"
+          },
+          "port_key": "Socket mouth"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 10K54KkJD18uKUo9ho65vB"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2i3YYqyor5M9rvnmjxwye2"
+          },
+          "port_key": "Bathroom washer waste outlet / out1"
+        },
+        "to": {
+          "element": {
+            "global_id": "3HhFvXsgn9Wur_iddqtgZz"
+          },
+          "port_key": "Washer waste DN32 straight vertical socket pipe / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2QI0n5z8rAagZqmr9lVFiq"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3HhFvXsgn9Wur_iddqtgZz"
+          },
+          "port_key": "Washer waste DN32 straight vertical socket pipe / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2wukxj7NDD4xzAwstIxgJw"
+          },
+          "port_key": "Countertop waste DN32 45 wye / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2X3xqQVVP25eSFOtjM5cOv"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1iNYBsn1H1FhmdNXHhOUoR"
+          },
+          "port_key": "Bathroom washbasin waste outlet / out1"
+        },
+        "to": {
+          "element": {
+            "global_id": "3Oqa13ctT1S9Gos5z2iqMq"
+          },
+          "port_key": "Basin waste DN32 vertical socket pipe / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1gMQ9rKnv1UOvtipyxQm_p"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3Oqa13ctT1S9Gos5z2iqMq"
+          },
+          "port_key": "Basin waste DN32 vertical socket pipe / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1_0HYbZpj7pBrc26FgRhV6"
+          },
+          "port_key": "Basin waste DN32 turn into3percent run / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0Z_Ww188b8lP$SRPgpTWwu"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1_0HYbZpj7pBrc26FgRhV6"
+          },
+          "port_key": "Basin waste DN32 turn into3percent run / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2piiKPDfDB5hgl2$itCDkD"
+          },
+          "port_key": "Basin waste DN32 common socket run / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 231dFUUJ9Ehe3QwScrO39H"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2piiKPDfDB5hgl2$itCDkD"
+          },
+          "port_key": "Basin waste DN32 common socket run / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1LfRB4Qyz9puMzYGdVbqo$"
+          },
+          "port_key": "Basin waste DN32 turn toward wye / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1n38x0tsj9GAqKHSRaPIoi"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1LfRB4Qyz9puMzYGdVbqo$"
+          },
+          "port_key": "Basin waste DN32 turn toward wye / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2cpjQo4kv3DB5mtNrO2pZM"
+          },
+          "port_key": "Basin waste DN32 wye link / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2psY8aicDFggufDBeoHQUC"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2cpjQo4kv3DB5mtNrO2pZM"
+          },
+          "port_key": "Basin waste DN32 wye link / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2wukxj7NDD4xzAwstIxgJw"
+          },
+          "port_key": "Countertop waste DN32 45 wye / in2"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2qTJlzWGrFweEB2mOqkL7d"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2wukxj7NDD4xzAwstIxgJw"
+          },
+          "port_key": "Countertop waste DN32 45 wye / out3"
+        },
+        "to": {
+          "element": {
+            "global_id": "35dmcv8QHDH98HjmucZZ0t"
+          },
+          "port_key": "Countertop waste DN32 wall foot bend / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0WM_Itydf8cBYfj8$zfoSh"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "35dmcv8QHDH98HjmucZZ0t"
+          },
+          "port_key": "Countertop waste DN32 wall foot bend / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1suxIRPzH6RAlx66Y5wAHG"
+          },
+          "port_key": "Countertop waste DN32 straight floor link / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3xGVT1$NjEYBoFmBen3vTQ"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1suxIRPzH6RAlx66Y5wAHG"
+          },
+          "port_key": "Countertop waste DN32 straight floor link / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+          },
+          "port_key": "Countertop waste HTR172720 eccentric50_32 / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 14aQFkvjn3EhMX18q59ryw"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+          },
+          "port_key": "Countertop waste HTR172720 eccentric50_32 / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+          },
+          "port_key": "Countertop waste DN50 floor bend / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2A3CT6noXCDBC_gOLwsAq2"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+          },
+          "port_key": "Countertop waste DN50 floor bend / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Xtpf_V$PEZurjggw2zx9B"
+          },
+          "port_key": "Countertop waste DN50 single floor socket / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3p7jJzcob9veK3Z8tcII3t"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1XdT7P8dz1dxw4_jTldDRn"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 1 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+          },
+          "port_key": "Bathroom manifold route · cold washer / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3Z0h6FilX52vtwabmFNOZH"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0tXFTbq39D38wx2Aedhezl"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 3 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+          },
+          "port_key": "Bathroom manifold route · cold basin and existing WC tee / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 02cfAWn7j8luVR3_m_S1tK"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1HcIYHUwr1TPlBXKhqGpQr"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 5 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2M7cLVvc91svJvV6esQrOt"
+          },
+          "port_key": "Bathroom manifold route · cold hygiene shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1v1MUHkbDEGg6vIw0Rru$e"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0pDwuGGiP0bwaPRClRMKo6"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 7 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+          },
+          "port_key": "Bathroom manifold route · cold main shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0fKs_nLrDFgfwj0OLe_aXA"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0ylbZg2ErEkwXUWWbFquMi"
+          },
+          "port_key": "Bathroom hot potable-water manifold branch shutoff 2 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+          },
+          "port_key": "Bathroom manifold route · hot basin / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2XOOU2n6jA8BzrljKSaJoW"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "30THTnPr9DchslBrwNuRqJ"
+          },
+          "port_key": "Bathroom hot potable-water manifold branch shutoff 4 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+          },
+          "port_key": "Bathroom manifold route · hot hygiene shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1ktNzjx8f6EP_xQlsJnDBP"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "24VYIUI_9AzedSVc$28HFh"
+          },
+          "port_key": "Bathroom hot potable-water manifold branch shutoff 6 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2srFUBMi1EbumtqTF30wff"
+          },
+          "port_key": "Bathroom manifold route · hot main shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2PD0rxoXTA7OSTlDFLElNE"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "37zdG8_8n8n8z2o67QYa3B"
+          },
+          "port_key": "Bathroom manifold route · hot PP-R feed from boiler room / bathroom end"
+        },
+        "to": {
+          "element": {
+            "global_id": "1tUYUtXn99$94MQuhQ05Uo"
+          },
+          "port_key": "Bathroom manifold route · hot PP-R inlet transition / PP-R end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1mNrdJaFD3PhT49ZyZZZQN"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1tUYUtXn99$94MQuhQ05Uo"
+          },
+          "port_key": "Bathroom manifold route · hot PP-R inlet transition / valve end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3$MqQj0a5BDxVBivCp8O1N"
+          },
+          "port_key": "Bathroom hot potable-water manifold inlet shutoff / PP-R supply"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2Vz$TbVvXFTBR90DZlNNBg"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0zyuQ12Kb8OeZ5HkkPsTZG"
+          },
+          "port_key": "Bathroom manifold route · cold PP-R feed from boiler room / bathroom end"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Z1VKoOV9369jTVo9tLyo$"
+          },
+          "port_key": "Bathroom manifold route · cold PP-R inlet transition / PP-R end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1wAz_8GVf7Fvxjt0fh_QZL"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0Z1VKoOV9369jTVo9tLyo$"
+          },
+          "port_key": "Bathroom manifold route · cold PP-R inlet transition / valve end"
+        },
+        "to": {
+          "element": {
+            "global_id": "2IgQ2I$_j42vlr2VP7RL$Z"
+          },
+          "port_key": "Bathroom cold potable-water manifold inlet shutoff / PP-R supply"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 01De_ras5E4Boqd_ePr3Ke"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+          },
+          "port_key": "Bathroom manifold route · cold washer / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "1yeqGs38f98v_DciO2NZf5"
+          },
+          "port_key": "Washer PEX wall elbow - REHAU candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1zw8_da1P85ANhMPuQybiX"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+          },
+          "port_key": "Bathroom manifold route · cold basin and existing WC tee / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+          },
+          "port_key": "Bathroom basin cold tee to toilet - proposed / basin_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0z9nYdK$r2q8eeXsRyP2OY"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2M7cLVvc91svJvV6esQrOt"
+          },
+          "port_key": "Bathroom manifold route · cold hygiene shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "2716DH7yfDBuSK$HN0$GgW"
+          },
+          "port_key": "Bathroom hygiene shower cold wall outlet - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0xxj0xwUL5QOXSK0GLOemV"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+          },
+          "port_key": "Bathroom manifold route · cold main shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "06H7EFlUHFsQIIeHW03b1R"
+          },
+          "port_key": "Bathroom shower cold wall outlet - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2tasEAa_55chiFa5E_E5Fy"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+          },
+          "port_key": "Bathroom manifold route · hot basin / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "0eMgh_D9n7bfKF4aZV7PdC"
+          },
+          "port_key": "Bathroom basin hot PEX wall elbow - candidate / hot_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0XEayy9L56rhwPsj9BpfQF"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+          },
+          "port_key": "Bathroom manifold route · hot hygiene shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "39aAmK22TEq8Zn2jOAOF5T"
+          },
+          "port_key": "Bathroom hygiene shower hot wall outlet - candidate / hot_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0Jrgf$DxbBKu_izQnV4dDa"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2srFUBMi1EbumtqTF30wff"
+          },
+          "port_key": "Bathroom manifold route · hot main shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "088$tZRa50px4asJm5AWuA"
+          },
+          "port_key": "Bathroom shower hot wall outlet - candidate / hot_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 37DWqCdnz49AyPHHJT9g7l"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+          },
+          "port_key": "Bathroom basin cold tee to toilet - proposed / basin_upper_outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+          },
+          "port_key": "Bathroom basin cold PEX above toilet tee - proposed / cold_sink_tee_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1usxsXfRvCORo3p_H10mX7"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+          },
+          "port_key": "Bathroom basin cold PEX above toilet tee - proposed / cold_sink_outlet_end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3gtquuprr57B9JTL82bWfd"
+          },
+          "port_key": "Bathroom basin cold PEX wall elbow - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0klyaQzbD1gPwht6Eczy69"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+          },
+          "port_key": "Bathroom basin cold tee to toilet - proposed / wc_branch_outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2skbCCKGT3KvBrigipDPIy"
+          },
+          "port_key": "Bathroom toilet PEX branch from basin cold tee - proposed / tee_branch_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2pXi5mt8X8cw6pgrVaGGf_"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2skbCCKGT3KvBrigipDPIy"
+          },
+          "port_key": "Bathroom toilet PEX branch from basin cold tee - proposed / toilet_outlet_end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3gzIzGC3P158wPFtEMfhpY"
+          },
+          "port_key": "Bathroom toilet PEX wall elbow - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1XHYhYqzv6b8HO0jyPmvpM"
+      }
+    ],
+    "geometry_dependencies": [
+      {
+        "dependent": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "input": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "input": {
+          "global_id": "3OuRQvYEP4PfT3mKQfCBsT"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "input": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "input": {
+          "global_id": "32HQrZo3r5qAOC5ZHSMacA"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3sT99C6_zFVfST16VKU1TJ"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3sT99C6_zFVfST16VKU1TJ"
+        },
+        "input": {
+          "global_id": "1608UVNz54RvjE8RIVOpi4"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1i_7u7sP52QRq$a2mtY7bA"
+        },
+        "input": {
+          "global_id": "1fzgZ6Ijz6YgEGpFz3FHSZ"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1i_7u7sP52QRq$a2mtY7bA"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "input": {
+          "global_id": "3OuRQvYEP4PfT3mKQfCBsT"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1aV5GPyRfEtvlYhnh9ictr"
+        },
+        "input": {
+          "global_id": "32HQrZo3r5qAOC5ZHSMacA"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1aV5GPyRfEtvlYhnh9ictr"
+        },
+        "input": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "input": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0N9OBjhdv4I9M20c6wlHm6"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0N9OBjhdv4I9M20c6wlHm6"
+        },
+        "input": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3nmbxzjkfF_9UIBx4PA4uZ"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3nmbxzjkfF_9UIBx4PA4uZ"
+        },
+        "input": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3nmbxzjkfF_9UIBx4PA4uZ"
+        },
+        "input": {
+          "global_id": "1aV5GPyRfEtvlYhnh9ictr"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1T2UIOo7b0cQzT3UvBGSV5"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1T2UIOo7b0cQzT3UvBGSV5"
+        },
+        "input": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1T2UIOo7b0cQzT3UvBGSV5"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0E7aMYwXjCMeNKQ3SDsOhc"
+        },
+        "input": {
+          "global_id": "1fzgZ6Ijz6YgEGpFz3FHSZ"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0E7aMYwXjCMeNKQ3SDsOhc"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0E7aMYwXjCMeNKQ3SDsOhc"
+        },
+        "input": {
+          "global_id": "1i_7u7sP52QRq$a2mtY7bA"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "386MOPtTHEGBFnSWTfHxWU"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "06zUzv8Bz3pOeXXbysOuDp"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "387RL0K7LFN9SHegxGrxM4"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "1608UVNz54RvjE8RIVOpi4"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "3sT99C6_zFVfST16VKU1TJ"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+        },
+        "input": {
+          "global_id": "3gtquuprr57B9JTL82bWfd"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "input": {
+          "global_id": "3gzIzGC3P158wPFtEMfhpY"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+        },
+        "input": {
+          "global_id": "1XdT7P8dz1dxw4_jTldDRn"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+        },
+        "input": {
+          "global_id": "1yeqGs38f98v_DciO2NZf5"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+        },
+        "input": {
+          "global_id": "0tXFTbq39D38wx2Aedhezl"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2M7cLVvc91svJvV6esQrOt"
+        },
+        "input": {
+          "global_id": "1HcIYHUwr1TPlBXKhqGpQr"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2M7cLVvc91svJvV6esQrOt"
+        },
+        "input": {
+          "global_id": "2716DH7yfDBuSK$HN0$GgW"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+        },
+        "input": {
+          "global_id": "0pDwuGGiP0bwaPRClRMKo6"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+        },
+        "input": {
+          "global_id": "06H7EFlUHFsQIIeHW03b1R"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+        },
+        "input": {
+          "global_id": "0ylbZg2ErEkwXUWWbFquMi"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+        },
+        "input": {
+          "global_id": "0eMgh_D9n7bfKF4aZV7PdC"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+        },
+        "input": {
+          "global_id": "30THTnPr9DchslBrwNuRqJ"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+        },
+        "input": {
+          "global_id": "39aAmK22TEq8Zn2jOAOF5T"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2srFUBMi1EbumtqTF30wff"
+        },
+        "input": {
+          "global_id": "24VYIUI_9AzedSVc$28HFh"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2srFUBMi1EbumtqTF30wff"
+        },
+        "input": {
+          "global_id": "088$tZRa50px4asJm5AWuA"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "01Ts6Na3H6cx7SQ9CsLrjj"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "01Ts6Na3H6cx7SQ9CsLrjj"
+        },
+        "input": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0fKnXuxubAMvz3XRtvpsUJ"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0fKnXuxubAMvz3XRtvpsUJ"
+        },
+        "input": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2ltU4UstX9p8MS8EEvHhmO"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2ltU4UstX9p8MS8EEvHhmO"
+        },
+        "input": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "35N_e4xEfBKx1yUrsCjMlj"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "3MaUm79OD1xeUC6DPkUc$M"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "2mQH3cwZbD9ALteGNU7EOL"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "1Z3CAslOrLfwvfSX$Qq7xa"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "30JMZ4UHX4NPNMhpUnzBSS"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "089AhNNCPE2BWysfMLTlQH"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "35ib7QHknC1gbhK4fZ5AuE"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "0Xtpf_V$PEZurjggw2zx9B"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "2jT8NL4L95G9iluRQBQihU"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      },
+      {
+        "dependent": {
+          "source_key": "bathroom-xps-floor-50mm-continuous-20261206"
+        },
+        "input": {
+          "global_id": "3nEk5rP$v63vM8UtrNw5VT"
+        },
+        "dependency_kind": "clearance_envelope",
+        "status": "confirmed",
+        "evidence": "Coverage boundary or exact elevation-intersection cutout is derived from this IFC product."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation_id": "rename-curb-combined-finish-property",
+      "action": "update",
+      "target": {
+        "ifc_class": "IfcSpace",
+        "identity": {
+          "global_id": "1ZyoEHs6r18vbMzI5PSjrJ"
+        },
+        "name": "Bathroom"
+      },
+      "spatial_scope": {
+        "room": {
+          "global_id": "1ZyoEHs6r18vbMzI5PSjrJ"
+        },
+        "fixed_or_movable": "fixed"
+      },
+      "parameters": [
+        {
+          "key": "Bathroom_FinishDesignProposal.ShowerCurbAndWCBoxing",
+          "value": null,
+          "unit": null,
+          "reference": {
+            "kind": "other",
+            "status": "confirmed"
+          },
+          "status": "confirmed",
+          "provenance": "user_confirmed",
+          "evidence": "The curb was removed by explicit user request; delete the obsolete combined property."
+        },
+        {
+          "key": "Bathroom_FinishDesignProposal.WCBoxingFinish",
+          "value": "Foggy grey 600x600 mm, centred grid on WC boxing",
+          "unit": null,
+          "reference": {
+            "kind": "other",
+            "status": "confirmed"
+          },
+          "status": "confirmed",
+          "provenance": "derived_from_confirmed_inputs",
+          "evidence": "Preserve the existing finish choice for the WC boxing only."
+        }
+      ],
+      "system_membership": {
+        "status": "not_applicable"
+      },
+      "ports": [],
+      "physical_connections": [],
+      "geometry_dependencies": []
+    }
+  ]
+}

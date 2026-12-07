@@ -42,4 +42,4 @@ https://cdn.cloud.grohe.com/tpi/1000/1700/1780/1781/1781468/original/1781468.pdf
 
 Перевірка джерел:2026-11-13. На душовому боці є водорозетки1150мм AFF; його спільна штроба зміщена до600мм відB у бікA. Проєкції протилежних заглиблень більше не перекриваються. Поточний мінімальний геометричний залишок70мм не є перевіркою міцності. Кріплення, гідроізоляція, комплект ручного душу та захист води потребують координації з вибраними виробами.
 
-Джерело вимог і координат: `models/house.ifc`, pset `Bathroom_HygieneWaterOutlets` на `Bathroom shower partition`. Обладнання та труби: `scripts/bathroom_hygiene_water.py`. Геометрія штроб: `scripts/hygiene_chase_geometry.py`. Перевірка: `exports/hygiene_water_outlets.json`.
+Джерело вимог і координат: `models/house.ifc`, pset `Bathroom_HygieneWaterOutlets` на `Bathroom shower partition`. Обладнання та труби: `scripts/generators/bathroom_hygiene_water.py`. Геометрія штроб: `scripts/validations/hygiene_chase_geometry.py`. Перевірка: `exports/hygiene_water_outlets.json`.

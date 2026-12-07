@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Structured house-model request",
+  "description": "Required structured envelope for every house-model question, audit, or change. Pins the request to an IFC revision and records the three distinct relationship maps. A change document proposes intent and inputs; it is not geometry and does not itself authorize applying a change.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "request_id", "request_type", "request_text", "source_ifc", "scope", "map_review", "relationship_maps", "operations"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "request_id": {"type": "string", "minLength": 1},
+    "request_type": {"enum": ["question", "audit", "change"]},
+    "request_text": {"type": "string", "minLength": 1, "description": "The user's request in plain language, preserved verbatim or faithfully summarized."},
+    "source_ifc": {"$ref": "#/$defs/sourceIfc"},
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rooms", "elements"],
+      "properties": {
+        "rooms": {"type": "array", "items": {"$ref": "#/$defs/elementRef"}},
+        "elements": {"type": "array", "items": {"$ref": "#/$defs/elementRef"}}
+      }
+    },
+    "map_review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system_membership", "physical_connectivity", "geometry_dependencies"],
+      "properties": {
+        "system_membership": {"$ref": "#/$defs/mapReview"},
+        "physical_connectivity": {"$ref": "#/$defs/mapReview"},
+        "geometry_dependencies": {"$ref": "#/$defs/mapReview"}
+      }
+    },
+    "relationship_maps": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["system_membership", "physical_connectivity", "geometry_dependencies"],
+      "properties": {
+        "system_membership": {"type": "array", "items": {"$ref": "#/$defs/systemMembershipEdge"}},
+        "physical_connectivity": {"type": "array", "items": {"$ref": "#/$defs/physicalConnection"}},
+        "geometry_dependencies": {"type": "array", "items": {"$ref": "#/$defs/geometryDependencyEdge"}}
+      }
+    },
+    "operations": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/operation"}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"request_type": {"const": "change"}}, "required": ["request_type"]},
+      "then": {"properties": {"operations": {"minItems": 1}}}
+    },
+    {
+      "if": {"properties": {"request_type": {"enum": ["question", "audit"]}}, "required": ["request_type"]},
+      "then": {"properties": {"operations": {"maxItems": 0}}}
+    }
+  ],
+  "$defs": {
+    "globalId": {
+      "type": "string",
+      "pattern": "^[0-3][0-9A-Za-z_$]{21}$"
+    },
+    "sourceKey": {"type": "string", "minLength": 1},
+    "elementRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "global_id": {"$ref": "#/$defs/globalId"},
+        "source_key": {"$ref": "#/$defs/sourceKey"}
+      },
+      "oneOf": [
+        {"required": ["global_id"]},
+        {"required": ["source_key"]}
+      ]
+    },
+    "sourceIfc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "mapReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "basis"],
+      "properties": {
+        "status": {"enum": ["reviewed", "not_applicable", "unknown"]},
+        "basis": {"type": "string", "minLength": 1}
+      }
+    },
+    "systemMembershipEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["product", "status"],
+      "properties": {
+        "product": {"$ref": "#/$defs/elementRef"},
+        "system": {"$ref": "#/$defs/elementRef"},
+        "status": {"enum": ["confirmed", "proposed", "unassigned", "unknown", "not_applicable"]},
+        "evidence": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"enum": ["confirmed", "proposed"]}}, "required": ["status"]},
+          "then": {"required": ["system"]}
+        }
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "status"],
+      "properties": {
+        "kind": {
+          "enum": ["project_origin", "room_origin", "rough_screed", "finished_floor", "wall_face", "wall_axis", "ceiling_plane", "ring_beam_underside", "product_port", "other"]
+        },
+        "element": {"$ref": "#/$defs/elementRef"},
+        "face_key": {"type": "string", "minLength": 1},
+        "status": {"enum": ["confirmed", "proposed", "unknown"]}
+      }
+    },
+    "parameter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "value", "unit", "reference", "status", "provenance"],
+      "properties": {
+        "key": {"type": "string", "minLength": 1},
+        "value": {
+          "oneOf": [
+            {"type": "number"},
+            {"type": "string"},
+            {"type": "boolean"},
+            {"type": "array", "items": {"type": ["number", "null"]}},
+            {"type": "null"}
+          ]
+        },
+        "unit": {"type": ["string", "null"], "description": "Use explicit units such as mm, m, degree, or a documented unitless value; null only when unknown or not applicable."},
+        "reference": {"$ref": "#/$defs/reference"},
+        "status": {"enum": ["confirmed", "proposed", "derived", "unknown"]},
+        "provenance": {"enum": ["user_confirmed", "measured", "manufacturer", "derived_from_confirmed_inputs", "proposed_by_llm", "unknown"]},
+        "evidence": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "unknown"}}, "required": ["status"]},
+          "then": {"properties": {"value": {"type": "null"}}}
+        },
+        {
+          "if": {"properties": {"provenance": {"const": "unknown"}}, "required": ["provenance"]},
+          "then": {"properties": {"status": {"const": "unknown"}, "value": {"type": "null"}}}
+        }
+      ]
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["port_key", "domain", "flow_direction", "connection_status"],
+      "properties": {
+        "port_key": {"type": "string", "minLength": 1},
+        "domain": {"type": "string", "minLength": 1},
+        "flow_direction": {"enum": ["source", "sink", "source_and_sink", "not_applicable", "unknown"]},
+        "connection_status": {"enum": ["confirmed_connected", "open", "proposed", "unknown"]},
+        "local_position_mm": {
+          "type": ["array", "null"],
+          "items": {"type": ["number", "null"]},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "local_orientation": {
+          "type": ["array", "null"],
+          "items": {"type": ["number", "null"]},
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "nominal_interface": {"type": ["string", "null"]}
+      }
+    },
+    "endpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["element", "port_key"],
+      "properties": {
+        "element": {"$ref": "#/$defs/elementRef"},
+        "port_key": {"type": "string", "minLength": 1}
+      }
+    },
+    "physicalConnection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "status"],
+      "properties": {
+        "from": {"$ref": "#/$defs/endpoint"},
+        "to": {"$ref": "#/$defs/endpoint"},
+        "status": {"enum": ["confirmed", "proposed", "unknown"]},
+        "evidence": {"type": "string"}
+      }
+    },
+    "geometryDependency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input", "dependency_kind"],
+      "properties": {
+        "input": {"$ref": "#/$defs/elementRef"},
+        "dependency_kind": {"enum": ["placement", "route_geometry", "fitting_geometry", "chase_envelope", "clearance_envelope", "drawing_annotation"]},
+        "start_port_key": {"type": "string", "minLength": 1},
+        "end_port_key": {"type": "string", "minLength": 1}
+      }
+    },
+    "geometryDependencyEdge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dependent", "input", "dependency_kind"],
+      "properties": {
+        "dependent": {"$ref": "#/$defs/elementRef"},
+        "input": {"$ref": "#/$defs/elementRef"},
+        "dependency_kind": {"enum": ["placement", "route_geometry", "fitting_geometry", "chase_envelope", "clearance_envelope", "drawing_annotation"]},
+        "start_port_key": {"type": "string", "minLength": 1},
+        "end_port_key": {"type": "string", "minLength": 1},
+        "status": {"enum": ["confirmed", "proposed", "unknown"]},
+        "evidence": {"type": "string"}
+      }
+    },
+    "operation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["operation_id", "action", "target", "parameters", "system_membership", "ports", "physical_connections", "geometry_dependencies"],
+      "properties": {
+        "operation_id": {"type": "string", "minLength": 1},
+        "action": {"enum": ["create", "update", "retire", "remove"]},
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ifc_class", "identity"],
+          "properties": {
+            "ifc_class": {"type": "string", "minLength": 1},
+            "identity": {"$ref": "#/$defs/elementRef"},
+            "name": {"type": "string"}
+          }
+        },
+        "spatial_scope": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["room"],
+          "properties": {
+            "room": {"$ref": "#/$defs/elementRef"},
+            "host_wall": {"$ref": "#/$defs/elementRef"},
+            "wall_face_key": {"type": "string", "minLength": 1},
+            "fixed_or_movable": {"enum": ["fixed", "movable", "unknown"]}
+          }
+        },
+        "parameters": {"type": "array", "items": {"$ref": "#/$defs/parameter"}},
+        "system_membership": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status"],
+          "properties": {
+            "status": {"enum": ["confirmed", "proposed", "unassigned", "unknown", "not_applicable"]},
+            "system": {"$ref": "#/$defs/elementRef"}
+          }
+        },
+        "ports": {"type": "array", "items": {"$ref": "#/$defs/port"}},
+        "physical_connections": {"type": "array", "items": {"$ref": "#/$defs/physicalConnection"}},
+        "geometry_dependencies": {"type": "array", "items": {"$ref": "#/$defs/geometryDependency"}},
+        "removal_basis": {"type": "string", "description": "Required for retire/remove actions; records the user-confirmed reason and authority."},
+        "unresolved_questions": {"type": "array", "items": {"type": "string"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"action": {"const": "create"}}, "required": ["action"]},
+          "then": {"properties": {"target": {"properties": {"identity": {"required": ["source_key"], "properties": {"source_key": {"$ref": "#/$defs/sourceKey"}}}}}}}
+        },
+        {
+          "if": {"properties": {"action": {"enum": ["update", "retire", "remove"]}}, "required": ["action"]},
+          "then": {"properties": {"target": {"properties": {"identity": {"required": ["global_id"], "properties": {"global_id": {"$ref": "#/$defs/globalId"}}}}}}}
+        },
+        {
+          "if": {"properties": {"action": {"enum": ["retire", "remove"]}}, "required": ["action"]},
+          "then": {"required": ["removal_basis"]}
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "boiler-room-electrical-view-cleanup-20261207-01",
+  "request_type": "change",
+  "request_text": "Remove the bathroom sockets, backboxes, cables and chases from the boiler-room Blender view, keep them in the bathroom, find how they were classified into the boiler room, and prevent recurrence.",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [{"source_key": "room:boiler"}, {"source_key": "room:bathroom"}],
+    "elements": [
+      {"source_key": "view:boiler-room-electrical-representations"},
+      {"global_id": "1fzgZ6Ijz6YgEGpFz3FHSZ"},
+      {"global_id": "3Zj6eDx_P3$hCpR_W9fD6L"},
+      {"global_id": "1608UVNz54RvjE8RIVOpi4"},
+      {"global_id": "1T2UIOo7b0cQzT3UvBGSV5"},
+      {"global_id": "0E7aMYwXjCMeNKQ3SDsOhc"},
+      {"global_id": "3$EzUISaz33RVxHAKGGB0m"},
+      {"global_id": "1DYIh7Bmf0V8sc4lBQy_cP"},
+      {"global_id": "1i_7u7sP52QRq$a2mtY7bA"},
+      {"global_id": "3sT99C6_zFVfST16VKU1TJ"}
+    ]
+  },
+  "map_review": {
+    "system_membership": {"status": "not_applicable", "basis": "This is a presentation-room classification correction; IFC system assignments are not changed."},
+    "physical_connectivity": {"status": "not_applicable", "basis": "This is a presentation-room classification correction; IFC physical connections are not changed."},
+    "geometry_dependencies": {"status": "reviewed", "basis": "The confirmed failure was a second bathroom-frame translation on IFC-synchronized sources already in project-world coordinates. Apply the room transform once according to explicit source-frame metadata; IFC spatial containment remains Bathroom."}
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": [
+      {"dependent": {"source_key": "view:boiler-room-electrical-representations"}, "input": {"source_key": "pipeline:active-two-scene-manifest"}, "dependency_kind": "drawing_annotation", "status": "confirmed", "evidence": "The two general scenes are compiled from the active per-scene manifest."},
+      {"dependent": {"source_key": "view:boiler-room-electrical-representations"}, "input": {"source_key": "pipeline:source-coordinate-frame-contract"}, "dependency_kind": "placement", "status": "confirmed", "evidence": "Scene copies must use the identity frame for PROJECT_WORLD sources and the bathroom coordination frame for ROOM_LOCAL sources."}
+    ]
+  },
+  "operations": [
+    {
+      "operation_id": "exclude-bathroom-electrical-from-boiler-view",
+      "action": "create",
+      "target": {
+        "ifc_class": "ScenePresentationRule",
+        "identity": {"source_key": "view:boiler-room-electrical-exclusion"},
+        "name": "Keep bathroom electrical representations out of the boiler-room view"
+      },
+      "parameters": [
+        {"key": "SceneCoordinateFrame", "value": "PROJECT_WORLD for IFC-synchronized sources; ROOM_LOCAL for room-authored sources; apply the room transform exactly once", "unit": "unitless", "reference": {"kind": "other", "status": "confirmed"}, "status": "derived", "provenance": "derived_from_confirmed_inputs", "evidence": "IFC-synchronized source world bounds match the IFC shape before view compilation."},
+        {"key": "bathroom_electrical_in_boiler_view", "value": false, "unit": "unitless", "reference": {"kind": "other", "status": "confirmed"}, "status": "confirmed", "provenance": "user_confirmed"}
+      ],
+      "system_membership": {"status": "not_applicable"},
+      "ports": [],
+      "physical_connections": [],
+      "geometry_dependencies": [
+        {"input": {"source_key": "pipeline:active-two-scene-manifest"}, "dependency_kind": "drawing_annotation"},
+        {"input": {"source_key": "ifc:spatial-containment-and-host-wall"}, "dependency_kind": "placement"}
+      ],
+      "unresolved_questions": []
+    }
+  ]
+}

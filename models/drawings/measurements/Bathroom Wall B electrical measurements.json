@@ -1,0 +1,262 @@
+{
+  "schema": "ifc-electrical-chase-measurements/2",
+  "source_ifc": "C:\\temp\\kitchen\\models\\house.ifc",
+  "wall": {
+    "name": "Bathroom Wall B",
+    "global_id": "3MaUm79OD1xeUC6DPkUc$M",
+    "type": "IfcWall",
+    "length_mm": 3953.0,
+    "local_axis": "x",
+    "direction": 1,
+    "datum_product": "Bathroom Wall B",
+    "datum_global_id": "3MaUm79OD1xeUC6DPkUc$M",
+    "datum_world_coordinate_mm": -4253.0,
+    "floor_datum_world_z_mm": 20.0,
+    "ceiling_source": {
+      "product_name": "Bathroom",
+      "global_id": "1ZyoEHs6r18vbMzI5PSjrJ",
+      "property_set": "Bathroom_Survey",
+      "start_property": "CeilingHeightAtWallBMm",
+      "start_height_mm": 2200,
+      "end_property": "CeilingHeightAtWallBMm",
+      "end_height_mm": 2200,
+      "interpolation": "linear_from_A_to_B",
+      "height_reference": "rough_screed_top_to_ceiling",
+      "start_reference": "wall B datum end",
+      "end_reference": "wall B far end"
+    },
+    "ceiling_profile_local": [
+      {
+        "u_from_datum_mm": 0.0,
+        "height_from_floor_datum_mm": 2200.0,
+        "reference": "wall B datum end"
+      },
+      {
+        "u_from_datum_mm": 3953.0,
+        "height_from_floor_datum_mm": 2200.0,
+        "reference": "wall B far end"
+      }
+    ]
+  },
+  "measurement_rules": {
+    "datum": "ceiling",
+    "endpoint_tolerance_mm": 5.0,
+    "dimension_rounding_mm": "nearest integer",
+    "clearance": "ceiling_profile_height - chase_axis_height"
+  },
+  "chases": [
+    {
+      "code": "B1",
+      "ifc_global_id": "1DYIh7Bmf0V8sc4lBQy_cP",
+      "ifc_name": "Bathroom wall B chase below ring beam - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 325.0,
+          "height_from_floor_datum_mm": 2065.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 135.0
+        },
+        {
+          "u_from_datum_mm": 3967.5,
+          "height_from_floor_datum_mm": 2065.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 135.0
+        }
+      ]
+    },
+    {
+      "code": "B2",
+      "ifc_global_id": "3$EzUISaz33RVxHAKGGB0m",
+      "ifc_name": "Bathroom washer cable chase - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 325.0,
+          "height_from_floor_datum_mm": 960.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 1240.0
+        },
+        {
+          "u_from_datum_mm": 325.0,
+          "height_from_floor_datum_mm": 2065.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 135.0
+        }
+      ]
+    },
+    {
+      "code": "B3",
+      "ifc_global_id": "2MtPBvgCzC9fILVoobTSgn",
+      "ifc_name": "Bathroom mirror left wire chase",
+      "section": "20 × 20 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 500.0,
+          "height_from_floor_datum_mm": 1620.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 580.0
+        },
+        {
+          "u_from_datum_mm": 500.0,
+          "height_from_floor_datum_mm": 2065.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 135.0
+        }
+      ]
+    },
+    {
+      "code": "B4",
+      "ifc_global_id": "3vlyk5HN9B5BUginVF$PXp",
+      "ifc_name": "Bathroom mirror right wire chase",
+      "section": "20 × 20 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1500.0,
+          "height_from_floor_datum_mm": 1620.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 580.0
+        },
+        {
+          "u_from_datum_mm": 1500.0,
+          "height_from_floor_datum_mm": 2065.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 135.0
+        }
+      ]
+    },
+    {
+      "code": "B5",
+      "ifc_global_id": "1i_7u7sP52QRq$a2mtY7bA",
+      "ifc_name": "Bathroom wall B backboxes B-01 to B-02 chase link - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": false,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 254.0,
+          "height_from_floor_datum_mm": 960.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 1240.0
+        },
+        {
+          "u_from_datum_mm": 325.0,
+          "height_from_floor_datum_mm": 960.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 1240.0
+        }
+      ]
+    },
+    {
+      "code": "B6",
+      "ifc_global_id": "3sT99C6_zFVfST16VKU1TJ",
+      "ifc_name": "Bathroom wall B backboxes B-02 to B-03 chase link - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": false,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 325.0,
+          "height_from_floor_datum_mm": 960.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 1240.0
+        },
+        {
+          "u_from_datum_mm": 396.0,
+          "height_from_floor_datum_mm": 960.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 1240.0
+        }
+      ]
+    },
+    {
+      "code": "B7",
+      "ifc_global_id": "0F70$sN0P6fOzY_LCE_aQY",
+      "ifc_name": "Bathroom wall B mirror left light link chase - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": false,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 500.0,
+          "height_from_floor_datum_mm": 1520.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 680.0
+        },
+        {
+          "u_from_datum_mm": 500.0,
+          "height_from_floor_datum_mm": 1620.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 580.0
+        }
+      ]
+    },
+    {
+      "code": "B8",
+      "ifc_global_id": "1aV5GPyRfEtvlYhnh9ictr",
+      "ifc_name": "Bathroom wall B mirror right light link chase - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": false,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1500.0,
+          "height_from_floor_datum_mm": 1520.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 680.0
+        },
+        {
+          "u_from_datum_mm": 1500.0,
+          "height_from_floor_datum_mm": 1620.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 580.0
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "code": "P1",
+      "ifc_global_id": "1fzgZ6Ijz6YgEGpFz3FHSZ",
+      "ifc_name": "Bathroom washer socket box 1",
+      "centre_u_mm": 254.0,
+      "centre_height_mm": 960.0
+    },
+    {
+      "code": "P2",
+      "ifc_global_id": "3Zj6eDx_P3$hCpR_W9fD6L",
+      "ifc_name": "Bathroom washer socket box 2",
+      "centre_u_mm": 325.0,
+      "centre_height_mm": 960.0
+    },
+    {
+      "code": "P3",
+      "ifc_global_id": "1608UVNz54RvjE8RIVOpi4",
+      "ifc_name": "Bathroom washer socket box 3",
+      "centre_u_mm": 396.0,
+      "centre_height_mm": 960.0
+    },
+    {
+      "code": "JB",
+      "ifc_global_id": "0dayxYjt93oudvhtmRs3zu",
+      "ifc_name": "Bathroom wall B junction box above left mirror light",
+      "centre_u_mm": 542.0,
+      "centre_height_mm": 2041.0
+    },
+    {
+      "code": "E1",
+      "ifc_global_id": "3OuRQvYEP4PfT3mKQfCBsT",
+      "ifc_name": "Bathroom mirror left light",
+      "centre_u_mm": 500.0,
+      "centre_height_mm": 1520.0
+    },
+    {
+      "code": "E2",
+      "ifc_global_id": "32HQrZo3r5qAOC5ZHSMacA",
+      "ifc_name": "Bathroom mirror right light",
+      "centre_u_mm": 1500.0,
+      "centre_height_mm": 1520.0
+    }
+  ],
+  "warnings": []
+}

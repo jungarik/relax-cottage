@@ -1,0 +1,3734 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "ifc-audit-20261206-house-full-01",
+  "request_type": "audit",
+  "request_text": "Добре, ти можеш тепер перевірити IFC модель, щоб відповідала ifc change request схемі, конфлікти знайти, ще якісь невідповідності чи неконсистентність для подальшого виправлення",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "57578c931d6a1f40814bebc91db367e0d86c5ac1ee3a0afc99b56c59aa0a3457"
+  },
+  "scope": {
+    "rooms": [
+      {
+        "global_id": "0mr5bc19PPFuPip54FRflS"
+      },
+      {
+        "global_id": "1ZyoEHs6r18vbMzI5PSjrJ"
+      },
+      {
+        "global_id": "0K8XcihenAmhWmLc7zXYHa"
+      }
+    ],
+    "elements": [
+      {
+        "global_id": "0vVRRDQVLByBb9OYNCMKbE"
+      },
+      {
+        "global_id": "2DIwL00lr0iOe4cagWgV6a"
+      },
+      {
+        "global_id": "0vae1bvF53gQJL7o$E_4pI"
+      },
+      {
+        "global_id": "3$EzUISaz33RVxHAKGGB0m"
+      },
+      {
+        "global_id": "2MtPBvgCzC9fILVoobTSgn"
+      },
+      {
+        "global_id": "3vlyk5HN9B5BUginVF$PXp"
+      },
+      {
+        "global_id": "2f4SqazhjENhr$P4HB1z6w"
+      },
+      {
+        "global_id": "1Y5X0leT116xvWfcnOjA3q"
+      },
+      {
+        "global_id": "1xuVe_mjDBFupoRCOt9HWu"
+      },
+      {
+        "global_id": "2H3vxhCSn46ercG25FImVl"
+      },
+      {
+        "global_id": "1fSomQqUj8zQl07JBjGV0A"
+      },
+      {
+        "global_id": "1sB58Xndr9GxJ1oVqEgjVu"
+      },
+      {
+        "global_id": "0dUTpi1Kb5Cg_iXdGvtGVC"
+      },
+      {
+        "global_id": "3p9SGFOfz4XgnA6b7Sj7Gj"
+      },
+      {
+        "global_id": "06zUzv8Bz3pOeXXbysOuDp"
+      },
+      {
+        "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+      },
+      {
+        "global_id": "386MOPtTHEGBFnSWTfHxWU"
+      },
+      {
+        "global_id": "2tXlqO2U902QEQ9cXREujy"
+      },
+      {
+        "global_id": "1tTBJhToXBCeMpSe$8o2A5"
+      },
+      {
+        "global_id": "2bo6$7uzL0GfYhEQCz1PRX"
+      },
+      {
+        "global_id": "3sT99C6_zFVfST16VKU1TJ"
+      },
+      {
+        "global_id": "1MGxEuEqT2oRwguw1dy7p5"
+      },
+      {
+        "global_id": "2klgLvA2n9guGpjfL4Yiqy"
+      },
+      {
+        "global_id": "1i_7u7sP52QRq$a2mtY7bA"
+      },
+      {
+        "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+      },
+      {
+        "global_id": "1aV5GPyRfEtvlYhnh9ictr"
+      },
+      {
+        "global_id": "23w2qG06v0SBTi9YsZj108"
+      },
+      {
+        "global_id": "3noqyKu3zEcvqRyhAGZvzW"
+      },
+      {
+        "global_id": "09rEkjdeT3VOycxVlmzE0I"
+      },
+      {
+        "global_id": "101EoNprj30ASz2D_sOtYD"
+      },
+      {
+        "global_id": "1KNCM3ufv7$PTs8E8GpoNR"
+      },
+      {
+        "global_id": "1hHbYW5lnCa8cLzx9IN6$1"
+      },
+      {
+        "global_id": "0GaCCOLFz7CBsEZLFqS9hH"
+      },
+      {
+        "global_id": "1ZGcSUn4j13u2s_ZF5CwlM"
+      },
+      {
+        "global_id": "2Jw$D4rM5Dygw_TzA0A8I6"
+      },
+      {
+        "global_id": "1QedoRBNT1cgkPiqqsz34n"
+      },
+      {
+        "global_id": "2qta_eWOX88u8FuOhRVSpU"
+      },
+      {
+        "global_id": "3mXxL4VaHAphy162buyCrQ"
+      },
+      {
+        "global_id": "2ZoqZUGNf9YOqp62dsZAQE"
+      },
+      {
+        "global_id": "1yZvJqGDX6NhQr4Z1zG2y4"
+      },
+      {
+        "global_id": "3YGH14n8PBIOzHfzMS28_Y"
+      },
+      {
+        "global_id": "3ok_WFc995cRJ2abwiqc$9"
+      },
+      {
+        "global_id": "3ccRre3Ir5LPVzE$0X148k"
+      },
+      {
+        "global_id": "1zxnNYLILAUgd2TBK3APk4"
+      },
+      {
+        "global_id": "3V8Ns4t8D0Qv5q0FLRBMPD"
+      },
+      {
+        "global_id": "3$93o5NED7KxfynyZghbYM"
+      },
+      {
+        "global_id": "21UhRjxYv48ui2Kf5LZwN6"
+      },
+      {
+        "global_id": "14yXO5su91ugvpKXqDa$wv"
+      },
+      {
+        "global_id": "2SrMktOtv4uxvzqEOTTwsC"
+      },
+      {
+        "global_id": "2R5lSwJhL70vP4uba_U5Gu"
+      },
+      {
+        "global_id": "2mmAUcV010EPelS1$Qp0tL"
+      },
+      {
+        "global_id": "2wCx3dqs5BmQpvAEp45bzF"
+      },
+      {
+        "global_id": "0tenS1Sw9AsAxbqpP16YMO"
+      },
+      {
+        "global_id": "1g_GBPD9n2zB3vaBTzq8X3"
+      },
+      {
+        "global_id": "071gV0vtH4cvxbDOaGtgC7"
+      },
+      {
+        "global_id": "3XSesfTRf8GOm6FvNhMz3z"
+      },
+      {
+        "global_id": "09$t02wc571exXEsJ61ouo"
+      },
+      {
+        "global_id": "0eUTm_juj94Bn7BYrx84dl"
+      },
+      {
+        "global_id": "2W3H6MkAv8egtnwQXssrYY"
+      },
+      {
+        "global_id": "2d574Mg7fBm9h2TX$Nwkuf"
+      },
+      {
+        "global_id": "2hy_VcIVr9xgxuZI51IKPV"
+      },
+      {
+        "global_id": "0A77GOpUP3tPEP6x7O5C1l"
+      },
+      {
+        "global_id": "3HNWCFIzv8_RFdaqhVb6rF"
+      },
+      {
+        "global_id": "0oIKVB8nX9684xY3NLZg2f"
+      },
+      {
+        "global_id": "3S5z5DuIP0$OIjriJp$e9P"
+      },
+      {
+        "global_id": "3o5F292GD56OU1vxpwTmO6"
+      },
+      {
+        "global_id": "3Oncs63RDFQfZj8U12a$LO"
+      },
+      {
+        "global_id": "2yEHJR$sr3HR044$XMoAuy"
+      },
+      {
+        "global_id": "1ud5yr02b7hRfo9RWbw17t"
+      },
+      {
+        "global_id": "3NIr$958vAUxe83a_JlsBb"
+      },
+      {
+        "global_id": "1a654ANvr10OTWU3bqEKPU"
+      },
+      {
+        "global_id": "2Rpjp2elDAufyumPWok2J6"
+      },
+      {
+        "global_id": "3G9CMenk94FPKB$pCqlTl4"
+      },
+      {
+        "global_id": "1SbAW7HCX0UfFraajEdBt3"
+      },
+      {
+        "global_id": "3zR1zAFJDEgvAVgPF$zgGS"
+      },
+      {
+        "global_id": "2uEPSCbXTBN8fzBdaakP90"
+      },
+      {
+        "global_id": "0xYPM490jF5xSvTWRV8oNe"
+      },
+      {
+        "global_id": "1$HGASl5v9qhtoPwFv0V6x"
+      },
+      {
+        "global_id": "0DetmdLfL1VwsbtutjgF3k"
+      },
+      {
+        "global_id": "04n3PwXsD7AP_1UKEea_op"
+      },
+      {
+        "global_id": "2LnPF1ivnAyRtmMFdgV1ML"
+      },
+      {
+        "global_id": "0p01DhIvDF5wAb89luIsuC"
+      },
+      {
+        "global_id": "3s4vjEVVP1pwi1DM3$gk8X"
+      },
+      {
+        "global_id": "1iHC6nQVL2CeOm0rypl$bC"
+      },
+      {
+        "global_id": "0efjTFxqX8agTjr9dIAWNC"
+      },
+      {
+        "global_id": "05eeI0Yub6gxqZodS9sLWa"
+      },
+      {
+        "global_id": "2mCk6qDzbCEPTbHv6ZwVO4"
+      },
+      {
+        "global_id": "2nCYMlGNXBuvcSbzUk7OOM"
+      },
+      {
+        "global_id": "2Ls2Cka4rFugRj$Ip5pL3W"
+      },
+      {
+        "global_id": "15LXygM0b2GQ739AX64bIU"
+      },
+      {
+        "global_id": "1dCYxeyknDVxs0B7tVX$zy"
+      },
+      {
+        "global_id": "3alTVdvNHCtO7c6ZQtLMOY"
+      },
+      {
+        "global_id": "231Sp3Tij6Yxl4vxy7ItDg"
+      },
+      {
+        "global_id": "0WtbZalfH4cxbr7_DlDt1C"
+      },
+      {
+        "global_id": "3u7lDN75rE9v4PrLKEZ6mG"
+      },
+      {
+        "global_id": "1GPt$me0jF2AEJLguwTN2R"
+      },
+      {
+        "global_id": "3gWXz1GrrAteTtyd9h_rgg"
+      },
+      {
+        "global_id": "3$iuCtj1n56frR0_uM$X0s"
+      },
+      {
+        "global_id": "2_FuvqKH5ByBjchbN7uRop"
+      },
+      {
+        "global_id": "107Pso8zj3DP8ol3VPbn7Y"
+      },
+      {
+        "global_id": "0KSfgdYU58DBBYx47vC6jn"
+      },
+      {
+        "global_id": "2LknQkUY1DtAmuLHADi6c4"
+      },
+      {
+        "global_id": "1_dSAPBfvFX9BCh8tlqkze"
+      },
+      {
+        "global_id": "0Dv0Fl$X51DPfQ09GVSHS0"
+      },
+      {
+        "global_id": "1fgHQx8s55LPHzNd5COFz8"
+      },
+      {
+        "global_id": "2Xl1ad7597SuDIpju$plWU"
+      },
+      {
+        "global_id": "2ScdoZE9LADfL4qAl3KWd7"
+      },
+      {
+        "global_id": "29F_3Us4n13QPUnTqZUUhp"
+      },
+      {
+        "global_id": "0zQGOtBN55HxcmJVsaSS5g"
+      },
+      {
+        "global_id": "18_dkJX9DBcw6BZmqPQc4Q"
+      },
+      {
+        "global_id": "0iBCVWsED6nxSyK_BKzBdp"
+      },
+      {
+        "global_id": "3dCmuXAdzDLvd8joon7D_W"
+      },
+      {
+        "global_id": "0vOdtjp7927AFi9FUPH4lT"
+      },
+      {
+        "global_id": "2Lbp0ZSeT8FwM6Hf78ti9v"
+      },
+      {
+        "global_id": "35Jg8zY7jAlv1QMEb$_FL0"
+      },
+      {
+        "global_id": "1faCvid9H5zgr3kpONh3Ma"
+      },
+      {
+        "global_id": "38Bn8T$Qn5AR5ABjIc7bWR"
+      },
+      {
+        "global_id": "3y9DtbA19EBOUbtLoxzuIJ"
+      },
+      {
+        "global_id": "0apLBeVPf34wrgb4r9KXbO"
+      },
+      {
+        "global_id": "0QgulRnlD9Gvkd62a3Kl1Z"
+      },
+      {
+        "global_id": "0$B3xl0qD1HRcoON$hXEXZ"
+      },
+      {
+        "global_id": "3fn7YyRsr4FOxcj4jVp77Q"
+      },
+      {
+        "global_id": "0P34sBf2vBLQiZhJtJ6EI7"
+      },
+      {
+        "global_id": "2l49rIBKX0XAt9L4JkrhvS"
+      },
+      {
+        "global_id": "2s$LQvkZD6NPHXEIgjBvDS"
+      },
+      {
+        "global_id": "3bEjH2F05Bfw4g7X$vyR94"
+      },
+      {
+        "global_id": "17JbQUgAL5$Re2Fp6syzt2"
+      },
+      {
+        "global_id": "0M$F5bZpfDogqtYhCgVNJZ"
+      },
+      {
+        "global_id": "2YmJ3ij0TNf8jtFdxW_bwb"
+      },
+      {
+        "global_id": "2oXts83cvIigeH$ate8Cua"
+      },
+      {
+        "global_id": "0wc$SQPmfTLx$c3jgnVv6u"
+      },
+      {
+        "global_id": "1nkOs5cobVeuGPMMiF5$xQ"
+      },
+      {
+        "global_id": "1qgVaPIWPOjecbDARI4V4i"
+      },
+      {
+        "global_id": "3xI$rzOg5SnvlmOrVc9HrP"
+      },
+      {
+        "global_id": "3055cfWRzGzg7H92D1UBnL"
+      },
+      {
+        "global_id": "0iewS7r$nVzv1KSt$BPfRO"
+      },
+      {
+        "global_id": "0FYI83e9bStAyT1DPlth8X"
+      },
+      {
+        "global_id": "2i_oT53vDM_gn7FZIMKnWc"
+      },
+      {
+        "global_id": "0dg77zFL9V5RYyOfryYXvI"
+      },
+      {
+        "global_id": "1CDDL3HQvMI8PosS8mQsoh"
+      },
+      {
+        "global_id": "2nDQg2RD5MAxOqfJFRSB26"
+      },
+      {
+        "global_id": "0OkkpjDJ9PVOo$1E3ar59J"
+      },
+      {
+        "global_id": "0ZrJFhF6LOMeWIjFDhrZly"
+      },
+      {
+        "global_id": "0oDbIEcA1HAxt7OWEwmUzH"
+      },
+      {
+        "global_id": "39odDINQvUhBtFmzGuvxFO"
+      },
+      {
+        "global_id": "0y4D6hK6vSHPL$on3_F_ok"
+      },
+      {
+        "global_id": "3en6BqBA1RjgJX7NdtKsc$"
+      },
+      {
+        "global_id": "2mA3KjzGrRLhcKc7eRcPqa"
+      },
+      {
+        "global_id": "3zCwVaq5XIdOmjl_bBzDfa"
+      },
+      {
+        "global_id": "1q6v7GcHzR5eYlzEzuyFDv"
+      },
+      {
+        "global_id": "1RlLh$qlLOWuEiLkeTloGU"
+      },
+      {
+        "global_id": "1Ot0415QLNRffZ$pG1yTkI"
+      },
+      {
+        "global_id": "035yJvpITJ_A08YPSdhCb1"
+      },
+      {
+        "global_id": "2GpOTnP3fHUuwQcwuixmyg"
+      },
+      {
+        "global_id": "1SXn$ILd1QtfpUbB22WI9J"
+      },
+      {
+        "global_id": "1vBXD25UTTo8qQZBM9nhhc"
+      },
+      {
+        "global_id": "2t1O2DoXrKRA3p_UhrHoeH"
+      },
+      {
+        "global_id": "3q2tZrCATHHRxIVYLRZbWB"
+      },
+      {
+        "global_id": "1yoPrNvBzGTe1x2NjP142K"
+      },
+      {
+        "global_id": "0r2tVwBZbKSehoAaQJc8VW"
+      },
+      {
+        "global_id": "3p6DdKJJzPUObk_M6pqsxq"
+      },
+      {
+        "global_id": "3O8uYfYI5OEvJUiqTJNUqD"
+      },
+      {
+        "global_id": "0zKInNv8rTXfaq$6tnYS8n"
+      },
+      {
+        "global_id": "3ed1bHXgnGN8BxNwKGt5WB"
+      },
+      {
+        "global_id": "17HtvZxIbSHPdhf3OY5nKH"
+      },
+      {
+        "global_id": "3sxUCDvinKeBUDiMzTl2SI"
+      },
+      {
+        "global_id": "1PQO3037XHPhDyyJNlGTFk"
+      },
+      {
+        "global_id": "1bUqBHBcXRtuCfaRrdcjg7"
+      },
+      {
+        "global_id": "3mWRggCbPUKfqYhPP8$bbh"
+      },
+      {
+        "global_id": "0oPq1gLRXKqgVr5pnTHxDT"
+      },
+      {
+        "global_id": "1UYbICpY9VcxeT$_w_5s_K"
+      },
+      {
+        "global_id": "043zSDb7jP5BlYriPm0Zyk"
+      },
+      {
+        "global_id": "19WLMfMpPRKeno6$p0kEo$"
+      },
+      {
+        "global_id": "2RB5yEWaDRiAaOAuU__Xlr"
+      },
+      {
+        "global_id": "0o6otmh4LHBOxcEYgaGqqr"
+      },
+      {
+        "global_id": "22exl4wLPTveC1wZueXFXW"
+      },
+      {
+        "global_id": "3COo64qunT1uIZJV71hSo8"
+      },
+      {
+        "global_id": "1R0bkV$mnQJwQhdEOninX$"
+      },
+      {
+        "global_id": "3k6dhCCsfL3Av2zHcCiijV"
+      },
+      {
+        "global_id": "2m_9$KuLbTM9zpvW_9j2FO"
+      },
+      {
+        "global_id": "2f0rdW0ufNnudnTosjNUr1"
+      },
+      {
+        "global_id": "0gQsFfpb1MuPPUdhamK9MX"
+      },
+      {
+        "global_id": "0__RoLY35PxQiY5jVwCv9w"
+      },
+      {
+        "global_id": "2fog_LLwzUVhLNx4Ev34XF"
+      },
+      {
+        "global_id": "0CsZeHe9rVEBwPMsHAbNXv"
+      },
+      {
+        "global_id": "31xy3$15LTHu4roZX2SKnZ"
+      },
+      {
+        "global_id": "3HqV5YJMnH1Bwlh1U2IR_W"
+      },
+      {
+        "global_id": "27WJAo$3zPcgNYShWHaNh2"
+      },
+      {
+        "global_id": "1Fgkd9UNPJ_hDBm2yMnTRq"
+      },
+      {
+        "global_id": "1WSi9vjBPR7fjby40_Afq1"
+      },
+      {
+        "global_id": "0y1D5XUWrJCgaRjvnNzDS7"
+      },
+      {
+        "global_id": "1Ubn5KZCTJpxUwfXxFnmJ9"
+      },
+      {
+        "global_id": "2iiFcv$3TQgv1t0v2_0I3c"
+      },
+      {
+        "global_id": "3a1qYHMybOVvlfk3ZHgk09"
+      },
+      {
+        "global_id": "2WUUzlLmfNX9TVtPt1aaq2"
+      },
+      {
+        "global_id": "0LWAUdzqHVqBtyscYFpHl2"
+      },
+      {
+        "global_id": "3I5jOFHuXSuw1S6ddXruS3"
+      },
+      {
+        "global_id": "2AdBKUmjzHfeZzjDAaFyEA"
+      },
+      {
+        "global_id": "1w4mxR1wnU78dKpqSBwP02"
+      },
+      {
+        "global_id": "0eebDbuSfLtOY4yeA6jWzG"
+      },
+      {
+        "global_id": "0qPkLjjOzMcP21sQAeYRsa"
+      },
+      {
+        "global_id": "1XKRX2amfQ5egLKE$vuOOg"
+      },
+      {
+        "global_id": "2PwfEfqNjVDA9Z5LHU_ApF"
+      },
+      {
+        "global_id": "2xt604KmfTNQ4w78JDu2Lw"
+      },
+      {
+        "global_id": "3r6fMTTO1JaeKy7uMEcWnb"
+      },
+      {
+        "global_id": "0a_acXxl1LBup$1RMgeo2h"
+      },
+      {
+        "global_id": "0DQ9E7wETSevxwTvN6uC_B"
+      },
+      {
+        "global_id": "3WntHcRkbTd8_IrKApNq9z"
+      },
+      {
+        "global_id": "1PiFpWG2nT$uQ$Q6x3OgIx"
+      },
+      {
+        "global_id": "05H1KPbDTHJeIa8$UEF4po"
+      },
+      {
+        "global_id": "193SURoWPHlQlEPKKyUiaE"
+      },
+      {
+        "global_id": "0uTv8Tck1UcfFibxSbf_ym"
+      },
+      {
+        "global_id": "35nV0pIi9T4Bcj6pEjnVL8"
+      },
+      {
+        "global_id": "3Th45fTbDShfT_223E2ZxI"
+      },
+      {
+        "global_id": "2RnQHbZ7zUGOhCYmLT$lCa"
+      },
+      {
+        "global_id": "2rWhOzkyHL7gOjhB_s2Y91"
+      },
+      {
+        "global_id": "2dMnlHDP5New5oC5R0ihaM"
+      },
+      {
+        "global_id": "2zcl0co45UaRmsbpR63QU6"
+      },
+      {
+        "global_id": "0Tv42bRi5LRBCJJ9P6LY8G"
+      },
+      {
+        "global_id": "2Ix8jm3yTU3eCovFblfDFH"
+      },
+      {
+        "global_id": "2DfcNwqi1Hvu$f8M9RFLnO"
+      },
+      {
+        "global_id": "3qXlot$x5LHBSCfTKRMxuv"
+      },
+      {
+        "global_id": "1yHxNpP2XO8Q1nTQaXAD3B"
+      },
+      {
+        "global_id": "1zU8Y4aiXT4xea0ItRjzy0"
+      },
+      {
+        "global_id": "2ruLNo2t9K0hfw23VJA9$j"
+      },
+      {
+        "global_id": "3wp$O7BWXPPwRdwdI0XYNr"
+      },
+      {
+        "global_id": "3QZWd95rDT6PuMFiDj7yAc"
+      },
+      {
+        "global_id": "2og6vJ2q5QOPYS6jgmR_9W"
+      },
+      {
+        "global_id": "1D7zEQHVXK3x3FcPjrJqpt"
+      },
+      {
+        "global_id": "3LhR0pTYnIwPuM7VLjAZ1u"
+      },
+      {
+        "global_id": "3_g0KW5vLPTuYu4ybsaRLV"
+      },
+      {
+        "global_id": "3ZMu0dRfjIdOieOkVKDxdT"
+      },
+      {
+        "global_id": "0o_2CgVSDT9PuWax0v5Hnw"
+      },
+      {
+        "global_id": "2cAhzchdzMmQOlWf$RTcfZ"
+      },
+      {
+        "global_id": "2tf$ossOLN6RZkpHWg$f4k"
+      },
+      {
+        "global_id": "1uQTAFylnVZfeE_64l4bna"
+      },
+      {
+        "global_id": "0dfzkUr25LLwKLCInrzu$f"
+      },
+      {
+        "global_id": "0keQ6hYCnRnxPy_Sjt7yMJ"
+      },
+      {
+        "global_id": "0UixsNHgDSpPlC$R3ERTc4"
+      },
+      {
+        "global_id": "2__smF0nHHqPckN8$4SROP"
+      },
+      {
+        "global_id": "1ZphwZf0vJKupruO6j$b2x"
+      },
+      {
+        "global_id": "31p8tqYpXJzhu0Fm9Wql6x"
+      },
+      {
+        "global_id": "0zcY44VAbKTvFp_xl0h$Pa"
+      },
+      {
+        "global_id": "0UL91ORErG6xpFOkCYdjME"
+      },
+      {
+        "global_id": "3nNK7K4KjToAXAVNUwEBL_"
+      },
+      {
+        "global_id": "2gG6iTYLfRn8O9dXkpi55C"
+      },
+      {
+        "global_id": "2tRnxK4b1J2w_K$YxqAvEO"
+      },
+      {
+        "global_id": "2frLC2rZfS3PolaTXj3O1P"
+      },
+      {
+        "global_id": "2uUD1jt$PVtPzRldTV8$Y7"
+      },
+      {
+        "global_id": "3A3X0nF9fPKforpH86$QU9"
+      },
+      {
+        "global_id": "0mLES4PMDRsubM6_Y93gYr"
+      },
+      {
+        "global_id": "2ewwT_z59KNQIX1vrkys0h"
+      },
+      {
+        "global_id": "3aYOzXJ0zQpg9Zq6znCaad"
+      },
+      {
+        "global_id": "1KvmMkXu9SufGWFZCXJTNQ"
+      },
+      {
+        "global_id": "1TFd4Pf_XPmw3nKhRrpDq2"
+      },
+      {
+        "global_id": "2FSaxwZhXT2PapI5CxJH0S"
+      },
+      {
+        "global_id": "2Gbu1kuqHJ_e0vYtlufsHH"
+      },
+      {
+        "global_id": "0LzzBjGhDMV9g0XkQPqDrB"
+      },
+      {
+        "global_id": "1ic258AnHL5Pkd2FEy_66Z"
+      },
+      {
+        "global_id": "1IsX_w0sLLeOB3zajotkPM"
+      },
+      {
+        "global_id": "15SLJoWO5Hv8ulPDA3qYbg"
+      },
+      {
+        "global_id": "2Qr9rauFvLbAK3bKUSZoSs"
+      },
+      {
+        "global_id": "3qImVJSjLKqBSgw34tWj4D"
+      },
+      {
+        "global_id": "3GUqiSd15Ghui5_ns6iKYk"
+      },
+      {
+        "global_id": "0zEypmTw9N58gR9vr562Po"
+      },
+      {
+        "global_id": "14JzpmxSPGdRqIciOAUryS"
+      },
+      {
+        "global_id": "0ABwwGp_XRO9SNYvXFKjTl"
+      },
+      {
+        "global_id": "0eL1icubHKOvTpwS8O1wxI"
+      },
+      {
+        "global_id": "2tQBaPNh5MqAdIzYLtipPx"
+      },
+      {
+        "global_id": "2K$KooZZLMaeARhNK$k5Bs"
+      },
+      {
+        "global_id": "2SWvgkvmzSmOToGl$f_YWi"
+      },
+      {
+        "global_id": "0KMNCKdF9S8OyMW9HDywZp"
+      },
+      {
+        "global_id": "0YuyXB9ZPQ09s26JSeZqEt"
+      },
+      {
+        "global_id": "2bibsA8rjUpvZE6tnE62Bf"
+      },
+      {
+        "global_id": "2m0M2o$nXNDQRQ72TD59Qx"
+      },
+      {
+        "global_id": "2fXDuQfIjRSQR0mAYviMV3"
+      },
+      {
+        "global_id": "0ogrrTeh1T9QKOpzEOrHPz"
+      },
+      {
+        "global_id": "0IwHtZ3GrR1OhL_xMDtC2l"
+      },
+      {
+        "global_id": "33Vsl8$BrSkemS__5tTQIk"
+      },
+      {
+        "global_id": "2MrHOzW0HUY94pY_rUluhd"
+      },
+      {
+        "global_id": "1DglwY8AjMOxBcmp5Pk58W"
+      },
+      {
+        "global_id": "1P5CwZ1PbJO8AyP$n3N1zp"
+      },
+      {
+        "global_id": "17xZgbfm5R1u3kupKSwnGd"
+      },
+      {
+        "global_id": "02rkI0ajvTixpdMFr5ExBl"
+      },
+      {
+        "global_id": "0syO$8_QzHWAjwblYe44k_"
+      },
+      {
+        "global_id": "0iT8IpFczTkv7yzs0vNWqs"
+      },
+      {
+        "global_id": "1eggb3jGnO6Rgl94b8BWaR"
+      },
+      {
+        "global_id": "3myOOEMcrKOwFJySnDfnCJ"
+      },
+      {
+        "global_id": "13Em8g_ffKRusWi6HMBJwN"
+      },
+      {
+        "global_id": "1pNzSVUATNzw5Bl43dUmsU"
+      },
+      {
+        "global_id": "13bUt6PjbUXPVZN9yQohMC"
+      },
+      {
+        "global_id": "1O9T8hYm9R4P$QAqac8r8s"
+      },
+      {
+        "global_id": "3bP2c10pjIxh6lPt$Bek2K"
+      },
+      {
+        "global_id": "3740_XAELS$QX7PUSzjIkE"
+      },
+      {
+        "global_id": "3dYZsYjNrHe97rK0L_HXA8"
+      },
+      {
+        "global_id": "2QS6Pc7sPKP8QD1jktvUZS"
+      },
+      {
+        "global_id": "2U9mTe31rMGfKoB2zAU0di"
+      },
+      {
+        "global_id": "3JUGgjziLLJv9E$DMs_Xf1"
+      },
+      {
+        "global_id": "3d8BpAMizS9eyiHDXvgYKM"
+      },
+      {
+        "global_id": "3muOpFcmPG8ARu0Zds4CJI"
+      },
+      {
+        "global_id": "2MGS_gpdfMSPwnlS7QiTBT"
+      },
+      {
+        "global_id": "2qnqnSRH5TlfhDZIJuCpNH"
+      },
+      {
+        "global_id": "23iZZaOpvRlAE4rN3JMAVU"
+      },
+      {
+        "global_id": "3nevMWH1LRWx_jmpZ4aw50"
+      },
+      {
+        "global_id": "1F0C1MEDXMzB4Gg67EYmIq"
+      },
+      {
+        "global_id": "2jeGozannMPPzJv5JxnJTo"
+      },
+      {
+        "global_id": "3aCHpNoMXS28_GdtJ7Ky2B"
+      },
+      {
+        "global_id": "3JfOxW2dnJfPSfQT4IHp9l"
+      },
+      {
+        "global_id": "0RFSkIgdnMoQfWb$kMCA_7"
+      },
+      {
+        "global_id": "29VLUhih5NB9QK7P$B8uLm"
+      },
+      {
+        "global_id": "3CeUvl3LLPo8YsdhOacn93"
+      },
+      {
+        "global_id": "2XyTp76PvT6fXLI1X03b3q"
+      },
+      {
+        "global_id": "3Tu8vxTxDIoeNVHcB_1aGO"
+      },
+      {
+        "global_id": "0kyAUI4vrOpQ95SKUGy123"
+      },
+      {
+        "global_id": "2TTqlSMtDJt8CPSI9D3qgF"
+      },
+      {
+        "global_id": "1Tmvu1UjPGvRYMAmOVfmF1"
+      },
+      {
+        "global_id": "2uYB1DrmbJi9HD5k7LzR9t"
+      },
+      {
+        "global_id": "2$pUCTj_LMUR2qjghxSxOo"
+      },
+      {
+        "global_id": "3Qn2_$YALLhQyVoYVYxQmp"
+      },
+      {
+        "global_id": "3jQ42yTe9UgwaAM$edTD$u"
+      },
+      {
+        "global_id": "1X8x9ciZXL1w32ZihzNNTZ"
+      },
+      {
+        "global_id": "23i6OOxD1HDfkum24vVFxH"
+      },
+      {
+        "global_id": "02rvHQl59PRe3Y2Y_hDpRv"
+      },
+      {
+        "global_id": "2gwCVzqIrRifiFcaiZ6P8j"
+      },
+      {
+        "global_id": "334Wqtc4XSrgu92jCMl6wv"
+      },
+      {
+        "global_id": "0ttim7KJLSH9HtGxwKgCsu"
+      },
+      {
+        "global_id": "1HtpWdcHXRhRDihBrlj9EE"
+      },
+      {
+        "global_id": "3K1z5QECPJNxxWeurkqWAT"
+      },
+      {
+        "global_id": "1cPUnmThfGe8w$93I_8yeR"
+      },
+      {
+        "global_id": "0uaVb6BsTITgKndbyKDsIi"
+      },
+      {
+        "global_id": "0kHIPEcovHev5VdRztInVv"
+      },
+      {
+        "global_id": "23BdwbNLLLqx5rLsZ0l6Hm"
+      },
+      {
+        "global_id": "1MIZmwDWrEEwhtzP$JU4NN"
+      },
+      {
+        "global_id": "0TQZ3owizBLgSCm8kxVJRp"
+      },
+      {
+        "global_id": "2ty87dHyr3TQW70Ihkhe5b"
+      },
+      {
+        "global_id": "1AdK5o3Mf6cQFjYvSnS_Fz"
+      },
+      {
+        "global_id": "2cswAm8MDLSwod_uL6K4pk"
+      },
+      {
+        "global_id": "3kO30sjMfVexvT1TTIuATh"
+      },
+      {
+        "global_id": "1Z3CAslOrLfwvfSX$Qq7xa"
+      },
+      {
+        "global_id": "1f7IdbJ$jOMRBWr4vyo7_k"
+      },
+      {
+        "global_id": "35N_e4xEfBKx1yUrsCjMlj"
+      },
+      {
+        "global_id": "3MaUm79OD1xeUC6DPkUc$M"
+      },
+      {
+        "global_id": "2mQH3cwZbD9ALteGNU7EOL"
+      },
+      {
+        "global_id": "089AhNNCPE2BWysfMLTlQH"
+      },
+      {
+        "global_id": "3WDeTwTNv1gAN_b_OkkEBE"
+      },
+      {
+        "global_id": "2c0ay6gFnDpA1mxnSxSxih"
+      },
+      {
+        "global_id": "3Clw8rJOn3HB2JH8s68l4E"
+      },
+      {
+        "global_id": "2nbI5fkc56MB1Rwp4xlngR"
+      },
+      {
+        "global_id": "1TXBA51ZjL3Q7llgyDfJao"
+      },
+      {
+        "global_id": "1wd82SuQrQJemC04OTPyXH"
+      },
+      {
+        "global_id": "0ftcuN9Xb14ObgnXcCtv4H"
+      },
+      {
+        "global_id": "0NuCoiTvrBXQi9SWntA2U6"
+      },
+      {
+        "global_id": "0Fx$xXuBbF1ARPStPeVuFC"
+      },
+      {
+        "global_id": "1j$F0cuFHDdvVs7$Ai5rfF"
+      },
+      {
+        "global_id": "1zReh1uJfEPBcpQoYanlDb"
+      },
+      {
+        "global_id": "26R$4i5rL6sxqyQfLO8vES"
+      },
+      {
+        "global_id": "3Xz$HqBd51c81F64ebxS5h"
+      },
+      {
+        "global_id": "1QCtfXB1z89AlT$8BgpyxN"
+      },
+      {
+        "global_id": "3adMvTCWL0wuDDYjyGT69y"
+      },
+      {
+        "global_id": "3GWAHuXMj4QhWV8UCILRDB"
+      },
+      {
+        "global_id": "106TMVMqH7$vP4pC6v0xGg"
+      },
+      {
+        "global_id": "2nHlec4_D2aQt8n1AI5S6l"
+      },
+      {
+        "global_id": "3j3bww8LH24h6wiz4gP2mz"
+      },
+      {
+        "global_id": "1JZYeXQRb8Kx3CR8_NrK$c"
+      },
+      {
+        "global_id": "1M$suLPYX9DOGwcKbokhcD"
+      },
+      {
+        "global_id": "32E3ZnBRb3JPjooWmguPUo"
+      },
+      {
+        "global_id": "06Sikt60X71uQTIlKiPENZ"
+      },
+      {
+        "global_id": "1vJjB3cvT6RAZ$nqyDZe6l"
+      },
+      {
+        "global_id": "2wC5C_nn973OdvzMgZzVaM"
+      },
+      {
+        "global_id": "2Qoj_UmcrAZhOnDARK2uz_"
+      },
+      {
+        "global_id": "3LyfuRref2mvrSIXyg5$3z"
+      },
+      {
+        "global_id": "0uGLI_wQv7se_$I7TWYkpo"
+      },
+      {
+        "global_id": "229nRxLgz7EBVSD6ASo_ZH"
+      },
+      {
+        "global_id": "387RL0K7LFN9SHegxGrxM4"
+      },
+      {
+        "global_id": "0L1OPEaJX6tgZndWUJFFlU"
+      },
+      {
+        "global_id": "3RyfdyBKH5bANjzECGVJto"
+      },
+      {
+        "global_id": "2pn0iGF3z7xhwDkdziBop7"
+      },
+      {
+        "global_id": "27bGzDqyf3ZACyhFXAjCN4"
+      },
+      {
+        "global_id": "002AcUN25TYwiKuPqrIfcn"
+      },
+      {
+        "global_id": "1OKlsIS992JQirU0xG$yW_"
+      },
+      {
+        "global_id": "1XHxdkCor2VuWMLOKAFO2F"
+      },
+      {
+        "global_id": "2dB461RAnFfeZNay$pZVR8"
+      },
+      {
+        "global_id": "1eAh$HdZPC_OHdb1GPWUlC"
+      },
+      {
+        "global_id": "0ylbZg2ErEkwXUWWbFquMi"
+      },
+      {
+        "global_id": "1FkMn9lCj56vtZCoJK3g51"
+      },
+      {
+        "global_id": "30THTnPr9DchslBrwNuRqJ"
+      },
+      {
+        "global_id": "2ZTsqYxjP4mOjVpz7pl4tV"
+      },
+      {
+        "global_id": "24VYIUI_9AzedSVc$28HFh"
+      },
+      {
+        "global_id": "1e9wmef0nEOx9NejQdBdRL"
+      },
+      {
+        "global_id": "3$MqQj0a5BDxVBivCp8O1N"
+      },
+      {
+        "global_id": "1XdT7P8dz1dxw4_jTldDRn"
+      },
+      {
+        "global_id": "3BuC2XCmf0j9W9hkJI_cjo"
+      },
+      {
+        "global_id": "0tXFTbq39D38wx2Aedhezl"
+      },
+      {
+        "global_id": "36c1uiTpf5VAOKPgN9K$ZJ"
+      },
+      {
+        "global_id": "1HcIYHUwr1TPlBXKhqGpQr"
+      },
+      {
+        "global_id": "1aOoTTMYD9aAby5iw8FJwl"
+      },
+      {
+        "global_id": "0pDwuGGiP0bwaPRClRMKo6"
+      },
+      {
+        "global_id": "2IgQ2I$_j42vlr2VP7RL$Z"
+      },
+      {
+        "global_id": "1fzgZ6Ijz6YgEGpFz3FHSZ"
+      },
+      {
+        "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+      },
+      {
+        "global_id": "1608UVNz54RvjE8RIVOpi4"
+      },
+      {
+        "global_id": "2nLiBDgvH0FPlGgTRRI_Vv"
+      },
+      {
+        "global_id": "0gKo0Wnb977hP2vFFIXM1F"
+      },
+      {
+        "global_id": "3szvPsF0vC2QC8oSNPj8kP"
+      },
+      {
+        "global_id": "3$YJFkky9Dde$fhsF7gzd7"
+      },
+      {
+        "global_id": "1WrHj51I9EOhmHy5DRsLBG"
+      },
+      {
+        "global_id": "2emtAXZnH1x9DBq_SAOsbR"
+      },
+      {
+        "global_id": "0kgZhTkzP5gusWtRMXnlNy"
+      },
+      {
+        "global_id": "0v9zWkkZnDSQ8Q7qz_H0nw"
+      },
+      {
+        "global_id": "0EGf_VOIjDpuZf$JMb48Bc"
+      },
+      {
+        "global_id": "1WTTUh8Wz828OPkjhKPTuk"
+      },
+      {
+        "global_id": "2mKxtGiL12AP5GG6olQAMq"
+      },
+      {
+        "global_id": "2TBYmO8KX4wgSKrk6Qf0ag"
+      },
+      {
+        "global_id": "3ha3KewKv70hNIMwu60xMC"
+      },
+      {
+        "global_id": "1tWUp_7zn1l8H7ewfBRiTO"
+      },
+      {
+        "global_id": "0dayxYjt93oudvhtmRs3zu"
+      },
+      {
+        "global_id": "1iNYBsn1H1FhmdNXHhOUoR"
+      },
+      {
+        "global_id": "2i3YYqyor5M9rvnmjxwye2"
+      },
+      {
+        "global_id": "1yeqGs38f98v_DciO2NZf5"
+      },
+      {
+        "global_id": "0eMgh_D9n7bfKF4aZV7PdC"
+      },
+      {
+        "global_id": "3gtquuprr57B9JTL82bWfd"
+      },
+      {
+        "global_id": "11QgYt9sLCa8PHxYL5G08Y"
+      },
+      {
+        "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+      },
+      {
+        "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+      },
+      {
+        "global_id": "2iPfe3yxvBrgEDAwnz1g9A"
+      },
+      {
+        "global_id": "35ib7QHknC1gbhK4fZ5AuE"
+      },
+      {
+        "global_id": "0BuYrrFT9EpuRG4oUvozZ4"
+      },
+      {
+        "global_id": "2fTkI1ttf8iRCCx_XHcEgm"
+      },
+      {
+        "global_id": "3XV99oiK9Fr8YDVdNuoWAV"
+      },
+      {
+        "global_id": "2wukxj7NDD4xzAwstIxgJw"
+      },
+      {
+        "global_id": "1_0HYbZpj7pBrc26FgRhV6"
+      },
+      {
+        "global_id": "1LfRB4Qyz9puMzYGdVbqo$"
+      },
+      {
+        "global_id": "35dmcv8QHDH98HjmucZZ0t"
+      },
+      {
+        "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+      },
+      {
+        "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+      },
+      {
+        "global_id": "0Xtpf_V$PEZurjggw2zx9B"
+      },
+      {
+        "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+      },
+      {
+        "global_id": "3gzIzGC3P158wPFtEMfhpY"
+      },
+      {
+        "global_id": "2716DH7yfDBuSK$HN0$GgW"
+      },
+      {
+        "global_id": "39aAmK22TEq8Zn2jOAOF5T"
+      },
+      {
+        "global_id": "06H7EFlUHFsQIIeHW03b1R"
+      },
+      {
+        "global_id": "088$tZRa50px4asJm5AWuA"
+      },
+      {
+        "global_id": "3sROYshsL6MPingMpU1wGE"
+      },
+      {
+        "global_id": "17r_uRRPj1cwgeF7yPX3qo"
+      },
+      {
+        "global_id": "1R1pla0cvEh9VeRazOmx5$"
+      },
+      {
+        "global_id": "0gaUy9iDL0meMT0$BDaDdK"
+      },
+      {
+        "global_id": "22IQ8IZ756Lxc1eSa5QhpV"
+      },
+      {
+        "global_id": "0RbK3eECL7wQGcFVETPOF0"
+      },
+      {
+        "global_id": "1AWhqv$0P1Nw_OL3siU_RK"
+      },
+      {
+        "global_id": "3uaKz1XdT2APOSuv$e$ULu"
+      },
+      {
+        "global_id": "3kYhxX6KHAe8s_q6o3GZwz"
+      },
+      {
+        "global_id": "0xerC3SLDFE9k2Kazf2ul1"
+      },
+      {
+        "global_id": "31ItIQ2tn99QB1BjK4jV0Q"
+      },
+      {
+        "global_id": "1tUYUtXn99$94MQuhQ05Uo"
+      },
+      {
+        "global_id": "0Z1VKoOV9369jTVo9tLyo$"
+      },
+      {
+        "global_id": "28ZXKaC3D3RArFQEkKHEz$"
+      },
+      {
+        "global_id": "3dH09xqDL0$f8k8ZPHjiHL"
+      },
+      {
+        "global_id": "0N9OBjhdv4I9M20c6wlHm6"
+      },
+      {
+        "global_id": "3nmbxzjkfF_9UIBx4PA4uZ"
+      },
+      {
+        "global_id": "3zsvs7njX3C8mkJ9EqWxHP"
+      },
+      {
+        "global_id": "3vodzlck1AFB4XBrpNPR4D"
+      },
+      {
+        "global_id": "0uw1xY0Sj04xUhXjqKn9HQ"
+      },
+      {
+        "global_id": "3g2ohwT1fBDOpa5LhXvavy"
+      },
+      {
+        "global_id": "28kXzNMnbBFRMDWGQSSKLi"
+      },
+      {
+        "global_id": "0hjz2qKhrDqu9bWyqbBcqg"
+      },
+      {
+        "global_id": "1T2UIOo7b0cQzT3UvBGSV5"
+      },
+      {
+        "global_id": "0E7aMYwXjCMeNKQ3SDsOhc"
+      },
+      {
+        "global_id": "0KBGoiDar19AxZOKyq2WNr"
+      },
+      {
+        "global_id": "3zhSWDlLP2rP2weUElr9iX"
+      },
+      {
+        "global_id": "0w3pPqWi9CrhP$DWdmn5nm"
+      },
+      {
+        "global_id": "2y_lut1tX2zfAjg4ZniCKf"
+      },
+      {
+        "global_id": "016kPDy2DCbQX7V0RN28Vw"
+      },
+      {
+        "global_id": "3xHnMO5OH9Hw$aCCOPsC3E"
+      },
+      {
+        "global_id": "3JNnBUITDDDQKiIpRmBpSj"
+      },
+      {
+        "global_id": "0J0V5sqgDF3RfPPTz8tCIw"
+      },
+      {
+        "global_id": "21TcEICoL35PXzHZv2fssT"
+      },
+      {
+        "global_id": "1JX5Q$BLn5yO9rmHmNSURp"
+      },
+      {
+        "global_id": "1PacnLXvj7sQ6ofdsut0Os"
+      },
+      {
+        "global_id": "0CWYITIafElRWjmBEVlhTN"
+      },
+      {
+        "global_id": "22qpTh_d52nf6VrSgc9Hvi"
+      },
+      {
+        "global_id": "0zTeUQ3cbAgPJ4yyrdfE$a"
+      },
+      {
+        "global_id": "2bbc5QeZ1BtxqI09DgZwE6"
+      },
+      {
+        "global_id": "3Hvf1wwt97m95GcA08vR_Q"
+      },
+      {
+        "global_id": "252fwbMufAYuuRV52buYrJ"
+      },
+      {
+        "global_id": "3myH3TD0zCgQjhY7IkNR7J"
+      },
+      {
+        "global_id": "2oFBfpKMDFSPEmRY4Qnljt"
+      },
+      {
+        "global_id": "2jT8NL4L95G9iluRQBQihU"
+      },
+      {
+        "global_id": "3HhFvXsgn9Wur_iddqtgZz"
+      },
+      {
+        "global_id": "3Oqa13ctT1S9Gos5z2iqMq"
+      },
+      {
+        "global_id": "2piiKPDfDB5hgl2$itCDkD"
+      },
+      {
+        "global_id": "2cpjQo4kv3DB5mtNrO2pZM"
+      },
+      {
+        "global_id": "1suxIRPzH6RAlx66Y5wAHG"
+      },
+      {
+        "global_id": "3YPZgUGhT6Au_x$TTmE$HP"
+      },
+      {
+        "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+      },
+      {
+        "global_id": "2skbCCKGT3KvBrigipDPIy"
+      },
+      {
+        "global_id": "30a43uhjP1aBSNXMMy4OnJ"
+      },
+      {
+        "global_id": "3nEk5rP$v63vM8UtrNw5VT"
+      },
+      {
+        "global_id": "0y$0sivYzFHvad8jmXsBBv"
+      },
+      {
+        "global_id": "2rqCC5AZT5Yu_whZT5ECb5"
+      },
+      {
+        "global_id": "0gISbY9ID8duksLqs$tjaS"
+      },
+      {
+        "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+      },
+      {
+        "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+      },
+      {
+        "global_id": "2M7cLVvc91svJvV6esQrOt"
+      },
+      {
+        "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+      },
+      {
+        "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+      },
+      {
+        "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+      },
+      {
+        "global_id": "2srFUBMi1EbumtqTF30wff"
+      },
+      {
+        "global_id": "37zdG8_8n8n8z2o67QYa3B"
+      },
+      {
+        "global_id": "0zyuQ12Kb8OeZ5HkkPsTZG"
+      },
+      {
+        "global_id": "1X7H_Vp29IhxlMJy07FXwO"
+      },
+      {
+        "global_id": "2ah4HNBXL3SPiS2Mj0CiZB"
+      },
+      {
+        "global_id": "3lCreg7sf7f9VxTnCRgVQG"
+      },
+      {
+        "global_id": "1G$txOkqfANRiTkTTdyTbI"
+      },
+      {
+        "global_id": "1gZCwZlf1CsOZJRz8Z6GUr"
+      },
+      {
+        "global_id": "3wNZJ7KGn8PeNswo7CLDqm"
+      },
+      {
+        "global_id": "3OuRQvYEP4PfT3mKQfCBsT"
+      },
+      {
+        "global_id": "32HQrZo3r5qAOC5ZHSMacA"
+      },
+      {
+        "global_id": "0a4WnvuVvKYxaN9hsUEeLC"
+      },
+      {
+        "global_id": "1NGEniTfXIcxk9_DMQ3TNl"
+      },
+      {
+        "global_id": "1BdRjsYbzPkeKkoXzpQZ4F"
+      },
+      {
+        "global_id": "11E_D9$UjVrxxqYkz$kW7U"
+      },
+      {
+        "global_id": "2_1hwKBNjMLAeVbLhfV9b8"
+      },
+      {
+        "global_id": "2DspxNsGvDTQtNY4i_rAd9"
+      },
+      {
+        "global_id": "3ZaMuF7YX1ggV$AotOSV8g"
+      },
+      {
+        "global_id": "0sca35BoDEwA0mnYfEU10c"
+      },
+      {
+        "global_id": "2qZEkcfO95BBPGc_6jz4KU"
+      },
+      {
+        "global_id": "3MEIMaBMj7lAy1ffaOtlnb"
+      },
+      {
+        "global_id": "2BO7HK0lrEQupwCpHLCt6t"
+      },
+      {
+        "global_id": "3JtC8qZLT8huU$5vlKl3vo"
+      },
+      {
+        "global_id": "1EMjYn9EbEqvl88cNTGu6W"
+      },
+      {
+        "global_id": "2xFYxrbZPDc9Gf4U$PujwJ"
+      },
+      {
+        "global_id": "3zv7mw_N59DgIcFi77CMHE"
+      },
+      {
+        "global_id": "0MfXm9qB99tuGma61X_xGD"
+      },
+      {
+        "global_id": "08bpFFGXbBThcfymG2F6lC"
+      },
+      {
+        "global_id": "0w1UADl9b37x8EAYlTUCIT"
+      },
+      {
+        "global_id": "37LhHdz$H5ReodsyzIZy7t"
+      },
+      {
+        "global_id": "0L58X8hfjEVh_M3obF60sP"
+      },
+      {
+        "global_id": "32uVMq7lL1uOJzGh57N9GI"
+      },
+      {
+        "global_id": "351Bv8kcn9tfMxatOJJS2X"
+      },
+      {
+        "global_id": "1VO5WJK61Fr8jMz5wMvIxa"
+      },
+      {
+        "global_id": "1FKVxbNu10ThpmWNy$Czri"
+      },
+      {
+        "global_id": "1nd0isj6HAlhJpLMCH6QSS"
+      },
+      {
+        "global_id": "1On0X_CHD9MfujRqaSuq94"
+      },
+      {
+        "global_id": "3LwYSqVPv3XxmTOfVs1SBd"
+      },
+      {
+        "global_id": "0U59uC$rrAdf7YTZ_Tv5M0"
+      },
+      {
+        "global_id": "3XM0TLWzrCIxNdwuthvLae"
+      },
+      {
+        "global_id": "26HAQAw8v7Uub38_Tr_wPj"
+      },
+      {
+        "global_id": "2l_K8lsG166PeGMMMmdQG3"
+      },
+      {
+        "global_id": "3wj0CK4Q90UOv8pKrddb2W"
+      },
+      {
+        "global_id": "1_zfiQt$L8bPfcxAy7uSda"
+      },
+      {
+        "global_id": "27b9$sqLr4V8UMtGZoqGB7"
+      },
+      {
+        "global_id": "0KZ1AktWz9kutK1YFJSPD_"
+      },
+      {
+        "global_id": "0hK4OzZJb9AePargc9zyjh"
+      },
+      {
+        "global_id": "38RjYacrvC68HrxFHzt5td"
+      },
+      {
+        "global_id": "026$l6ku14wOSXnJaorUh3"
+      },
+      {
+        "global_id": "3Wy09hsqz9UBlGEcNQkWZ7"
+      },
+      {
+        "global_id": "35$VUsjL1BaAHtU62KssG2"
+      },
+      {
+        "global_id": "33$_F8H4TCKO38pN1wZJuD"
+      },
+      {
+        "global_id": "3GXxKrJ$1CzBOQ4kr$b$xw"
+      },
+      {
+        "global_id": "1JjWEJDcDErvmnE2nBSTic"
+      },
+      {
+        "global_id": "1HX_Iux6P3dfUzrPfLxOoi"
+      },
+      {
+        "global_id": "30MS$nSevFSOC6OnzE8BkM"
+      },
+      {
+        "global_id": "12qQ4DDZz2GACdcWuDa8t1"
+      },
+      {
+        "global_id": "15ovHVsCj84ha_RNVmcACn"
+      },
+      {
+        "global_id": "00yRHdvQjDKgijd4PoFZXg"
+      },
+      {
+        "global_id": "17lU7VCgDM3RD4syOMwlRS"
+      },
+      {
+        "global_id": "1MxAIAvQnRHwEZYB1EYDRI"
+      },
+      {
+        "global_id": "3NPagBea9TGvAjrQZwQJhL"
+      },
+      {
+        "global_id": "30JMZ4UHX4NPNMhpUnzBSS"
+      },
+      {
+        "global_id": "09LhiwS7H2cRyIMW1wss6p"
+      },
+      {
+        "global_id": "2HtCD8cILEVQiSXwjjjJ7G"
+      },
+      {
+        "global_id": "0vAxaXEOv959FY9427SIFG"
+      },
+      {
+        "global_id": "0YDPP5BcL2bvbJZIm438ho"
+      },
+      {
+        "global_id": "0H$dQa9gvFiPyKR5n_xXL1"
+      },
+      {
+        "global_id": "01Ts6Na3H6cx7SQ9CsLrjj"
+      },
+      {
+        "global_id": "0fKnXuxubAMvz3XRtvpsUJ"
+      },
+      {
+        "global_id": "2ltU4UstX9p8MS8EEvHhmO"
+      },
+      {
+        "global_id": "0R2VjDsU91uAMiMK5abFsW"
+      },
+      {
+        "global_id": "3TyQnRmIT8$RAN2LfhnkVw"
+      },
+      {
+        "global_id": "1COsjfv3HAguPl1B9yJgXS"
+      },
+      {
+        "global_id": "11KBxHVrz7aOR2piisY5Yj"
+      },
+      {
+        "global_id": "2ulPm0X_D4_vegX1ibDxRL"
+      },
+      {
+        "global_id": "0ygr$bJzrBohrbGKKo4L3C"
+      },
+      {
+        "global_id": "1uQJpaxojCIQLdFQCUhKP2"
+      },
+      {
+        "global_id": "1yFP6sb8L2fB5zjB80SFGI"
+      },
+      {
+        "global_id": "245NNG3iP3keVIDvV4wL8m"
+      },
+      {
+        "global_id": "0v$f9lFVzDtguiCLGxJB1w"
+      },
+      {
+        "global_id": "1COlWwwUfOx8u3V2t1dApb"
+      },
+      {
+        "global_id": "1E_4TpO9vHyvRE$i8_Fxyy"
+      },
+      {
+        "global_id": "33$35eRq1T8uzZA32x2okg"
+      },
+      {
+        "global_id": "0jjnSido5NIxSDXVNfPSZc"
+      },
+      {
+        "global_id": "1dhxkbmkrVSQ$59ToGmoez"
+      },
+      {
+        "global_id": "03_FMTR2DOXgmH41si4Wj6"
+      },
+      {
+        "global_id": "0UxAX6sDvPPRDl9oTHXoRq"
+      },
+      {
+        "global_id": "1FwvMHBiTPqQNCZz0uWThP"
+      },
+      {
+        "global_id": "3ZEjlYKCzBQeEyz$9WFvxa"
+      },
+      {
+        "global_id": "35h9dcalbKPudpWFTlp29Q"
+      },
+      {
+        "global_id": "1oJaRSObb3pPVu$M58aPgk"
+      },
+      {
+        "global_id": "0refO_rHH8Euq4GA0uZ4fn"
+      },
+      {
+        "global_id": "2bDtIZtMr68QEholo7V1L2"
+      },
+      {
+        "global_id": "0uHk77aiL9POPJqPIXVuqS"
+      },
+      {
+        "global_id": "0sa454LefCnfwhP4rHCgNJ"
+      },
+      {
+        "global_id": "3c1VDh7ff42BEV6LK_UGkD"
+      },
+      {
+        "global_id": "2wVDZ8bfn3x8YDOsprxigu"
+      },
+      {
+        "global_id": "0HzjTyeBf5MhQsAZnOsi$7"
+      },
+      {
+        "global_id": "23BWSw0Iv5dwQYGegiIaUr"
+      },
+      {
+        "global_id": "2hb5yMms57SAI3$HGGO9C2"
+      },
+      {
+        "global_id": "0mPzuMIHzE2AM0V4vM7s__"
+      },
+      {
+        "global_id": "3gCyp74ZvB0fYF_dvG$Y5C"
+      },
+      {
+        "global_id": "3rolo8I_XBjhpqyUVhAOMU"
+      },
+      {
+        "global_id": "394kGnylDAVRyQPi32zbgM"
+      },
+      {
+        "global_id": "2AW_jF_Mj7lB1bRigW0AaW"
+      },
+      {
+        "global_id": "2DZnOJk8PBGAuRfU7ZAJyu"
+      },
+      {
+        "global_id": "0bIKbIn$n2i8DDvwHL4kZ_"
+      },
+      {
+        "global_id": "3Jvbp_u_r1XfP8et1atlbX"
+      },
+      {
+        "global_id": "0pBsDLvcDFiAuNPyiGhF22"
+      },
+      {
+        "global_id": "3pdijahpzEe8ZMQ6bOBbRu"
+      },
+      {
+        "global_id": "1ePmM94b98QQJSQNRQ0$Af"
+      },
+      {
+        "global_id": "2wYoz3TKvCYhAtflCRBXi6"
+      },
+      {
+        "global_id": "0yGkSKuWDFFgV9cSabQYTR"
+      },
+      {
+        "global_id": "0z4fTAWQLDV8mCmobb2TFK"
+      },
+      {
+        "global_id": "1wAd2U_pLDkOY1y9j$G6CW"
+      },
+      {
+        "global_id": "0fFUbhJ3rBTxNZKSSQk7R0"
+      },
+      {
+        "global_id": "1BhGTWqZf1DOYWCCC5BfcK"
+      },
+      {
+        "global_id": "3dmLtcN7r6yuJGoKcf$xcQ"
+      },
+      {
+        "global_id": "2g5hYYD3b3pfaOYvik9Nsj"
+      },
+      {
+        "global_id": "1L1lMP0DX6AR$kxlh$b2zJ"
+      },
+      {
+        "global_id": "0Cx2ZFlc1E9wbmFW5ujYOW"
+      },
+      {
+        "global_id": "0sB$D7xzTD2OuOB49ZLEtY"
+      },
+      {
+        "global_id": "0A3a9fwRb8rPRbWVAFWvN1"
+      },
+      {
+        "global_id": "2vlm5wQWDA4hfb_8a41$WR"
+      },
+      {
+        "global_id": "1Zcis59DfFZOfajJPT66$h"
+      },
+      {
+        "global_id": "0Sw049GBT6DBD0uTsN6dvK"
+      },
+      {
+        "global_id": "01kCqoldzAYQY3uLxnIAIs"
+      },
+      {
+        "global_id": "0Jk_J3RL12QQkKgJUvJjAr"
+      },
+      {
+        "global_id": "1M7wrbyrTAZfLWH5zxSSiK"
+      },
+      {
+        "global_id": "3yIOEYbF1FGevsUCi3nM3r"
+      },
+      {
+        "global_id": "1jkt9F9ln3zg7sQtFOqegb"
+      },
+      {
+        "global_id": "0Fsv0t5KnERBR5FxFsGtow"
+      },
+      {
+        "global_id": "0ONnikODH2ygdk3627f9Wz"
+      },
+      {
+        "global_id": "0Myqw6U8jEruMbv87VJo7B"
+      },
+      {
+        "global_id": "2Ng$eQ7AXEIu3s_44cLLL6"
+      },
+      {
+        "global_id": "3fEK1zxFvFHROfGjBX8TTw"
+      },
+      {
+        "global_id": "3TXkQI7$X79h41iZ9imHq$"
+      },
+      {
+        "global_id": "3j6RoDCd9CafrRYdIHSbJA"
+      },
+      {
+        "global_id": "2w3Hfd_A9A1Q6b7vDYi9bc"
+      },
+      {
+        "global_id": "1QzAkKiwX2NwmXRQEsP3y3"
+      },
+      {
+        "global_id": "0U2umBUEX4QAAbDUIZkJHi"
+      },
+      {
+        "global_id": "3UIlZPe_fDMQaibON_CKhk"
+      },
+      {
+        "global_id": "3_0zdnODX1exjfCHCNLbiQ"
+      },
+      {
+        "global_id": "01ezcHPc584vfFbbHooTAH"
+      },
+      {
+        "global_id": "3gyZZPWqjAIvA3GLuSGqAb"
+      },
+      {
+        "global_id": "2771pn91HEpvf8HyTZVaJd"
+      },
+      {
+        "global_id": "2WwSZ4vAL0tQPf3QakrKCf"
+      },
+      {
+        "global_id": "3UKShOuu92KOX9NM4sh7R7"
+      },
+      {
+        "global_id": "1swFfMbG99SQ48QokZ3Vhv"
+      },
+      {
+        "global_id": "0hx1IT4pz43e94i2zfNQth"
+      },
+      {
+        "global_id": "1AXFxP9Or8qgBjWZJVV4Oy"
+      },
+      {
+        "global_id": "1IakoO46TCw9YhGYATb74z"
+      },
+      {
+        "global_id": "03UcDBB592iunZfxc9$EFg"
+      },
+      {
+        "global_id": "3CrPT_k_XFCehPGKundM6p"
+      },
+      {
+        "global_id": "0Hy6kSOErEY974j26W9$Rb"
+      },
+      {
+        "global_id": "3I11spQrH0exZhHKLMfn7w"
+      },
+      {
+        "global_id": "1shAJwFmr6xRyXVCCrh9Ca"
+      },
+      {
+        "global_id": "20YQgPVrb7De7xWvt5pCGK"
+      },
+      {
+        "global_id": "1YhjQMtWL8nQeOJU$19CL2"
+      },
+      {
+        "global_id": "1vJeIGGzX7cwSK$8zuRYzt"
+      },
+      {
+        "global_id": "3v6Z9MpqrDE9uA9x5SpZtQ"
+      },
+      {
+        "global_id": "3dJRXRaq1DUeXeVFZihU7c"
+      },
+      {
+        "global_id": "2b4NznpVfB5hxQZ4DwP_L_"
+      },
+      {
+        "global_id": "0iKTfHl3b6nOemzn7v00j$"
+      },
+      {
+        "global_id": "1OfNnx5Ub3NuGbZ1NdZbdj"
+      },
+      {
+        "global_id": "3nVh_6EIXDDeuTWKzgo2MP"
+      },
+      {
+        "global_id": "0XSE8VRebBdRPKxtlY1_Gt"
+      },
+      {
+        "global_id": "3HtzC1iTv73vgoa0ZBmoU8"
+      },
+      {
+        "global_id": "0oK$x$Y5164vJbucoePixL"
+      },
+      {
+        "global_id": "3wDpzwHsX5UfoLmeTtg0qq"
+      },
+      {
+        "global_id": "1Cd8z2$6nFFOslKVYreRIy"
+      },
+      {
+        "global_id": "14htAI7wrAgQ1MSyDkR8DY"
+      },
+      {
+        "global_id": "1ln5yBlffErOQWm8ywwEu0"
+      },
+      {
+        "global_id": "0GU$yeZjHDkvf$Ger4jvbI"
+      },
+      {
+        "global_id": "1ugZ7nGfP0fhiQ8ZzYO6Th"
+      },
+      {
+        "global_id": "0e_o6iJon7outNNB5fdUeS"
+      },
+      {
+        "global_id": "1EaBcLNDfAUgOBfQpqrSlD"
+      },
+      {
+        "global_id": "3LP7_cbs959eg4fhcBbBLL"
+      },
+      {
+        "global_id": "3YrvWTxR14y9Dl5oqGFocr"
+      },
+      {
+        "global_id": "0WOYHWSTH0TghqZDgiYach"
+      },
+      {
+        "global_id": "3c$9y8Z2T6Ie1mELK7m87J"
+      },
+      {
+        "global_id": "12TdUBCVT1dQfHms0LdrPC"
+      },
+      {
+        "global_id": "25HbXokgPC0QIwW95e3V7Q"
+      },
+      {
+        "global_id": "3P0lKrLZf8Gu0UtRSYGGSx"
+      },
+      {
+        "global_id": "0DivgXHVn1bAMtpn1GwX0e"
+      },
+      {
+        "global_id": "03AIs$R39BTxnpWLcdU8ZX"
+      },
+      {
+        "global_id": "3SInnh0tD3d9XU2ehwZZrG"
+      },
+      {
+        "global_id": "05hvwbD4rDf9G$V94jBhvC"
+      },
+      {
+        "global_id": "1VlZMW4Zb4lOyJhqMbOuOb"
+      },
+      {
+        "global_id": "0oYmHda7r3uO_ht3RS6TfT"
+      },
+      {
+        "global_id": "21L6FqOK90BfBhCn34rUe$"
+      },
+      {
+        "global_id": "3jZPOreQnFbgb31j8dQbMp"
+      },
+      {
+        "global_id": "28CyLCMknEI8ml4fiz8JMj"
+      },
+      {
+        "global_id": "1NLYUfkpf1Eh706VBRdvXL"
+      },
+      {
+        "global_id": "2$xgY70wLDt8TkRq9P3hzn"
+      },
+      {
+        "global_id": "2oiwuEbDHAv98ZQmedl5tB"
+      },
+      {
+        "global_id": "1E2BW2f_P6rRqqen4JAamA"
+      },
+      {
+        "global_id": "20NjTZvVzFCeWhAlBVzS1G"
+      },
+      {
+        "global_id": "1xZy0XYdTB3f7BMHihnmeC"
+      },
+      {
+        "global_id": "0UKC8DXWrBjRRM1VhBSoOZ"
+      },
+      {
+        "global_id": "1InwcZyfz70eVYMZYAujVD"
+      },
+      {
+        "global_id": "0WOda4Wfj5rQbxrAOSTr87"
+      },
+      {
+        "global_id": "3odnzcKObEDvELDcP4iuNk"
+      },
+      {
+        "global_id": "3PrxXLpd15PAvS_YNeoPnw"
+      },
+      {
+        "global_id": "3krPBlAhDFKBB6_VXStm9v"
+      },
+      {
+        "global_id": "2zwLYHGFv8UOBufABmr1Ru"
+      },
+      {
+        "global_id": "28rqENNdvByBUjT3DZGdi$"
+      },
+      {
+        "global_id": "07jsDYURDBQvZ0rWiFwdyc"
+      },
+      {
+        "global_id": "2p4U8ekNH2JhrCdVcc0S3k"
+      },
+      {
+        "global_id": "2uwfR8b2n0bRQ8A3V$Y$m8"
+      },
+      {
+        "global_id": "0cynP7M8T2dezljD4nbc__"
+      },
+      {
+        "global_id": "3BsUUDu7r71BVjei5Wk9f_"
+      },
+      {
+        "global_id": "3K9d$UiZ17Y8LHNINkyp2f"
+      },
+      {
+        "global_id": "0Lcz5$kNL7ChI11_bk_BtJ"
+      },
+      {
+        "global_id": "1wYKjM40z99x5NAJ5FWLdm"
+      },
+      {
+        "global_id": "1gbmQYgsjEFwoiBi6mb1R5"
+      },
+      {
+        "global_id": "0xkhiT_W5Piw1$$9RhBgbm"
+      },
+      {
+        "global_id": "2xV9uSV9DI7eLFGD2WDWE4"
+      },
+      {
+        "global_id": "1jlgi0CzXUyO6vfZXVlqr1"
+      }
+    ]
+  },
+  "map_review": {
+    "system_membership": {
+      "status": "reviewed",
+      "basis": "20 current IfcRelAssignsToGroup membership edges enumerated; these are IFC assertions, not independent approval of design intent."
+    },
+    "physical_connectivity": {
+      "status": "reviewed",
+      "basis": "124 IfcDistributionPort nodes; 43 IfcRelConnectsPorts edges; 38 ports have no physical connection; 0 link endpoints lack an owning product in IfcRelNests."
+    },
+    "geometry_dependencies": {
+      "status": "reviewed",
+      "basis": "62 references read from dependency property sets; 0 references do not resolve to product GlobalIds. This schema records edges but has no first-class inventory of dependency-free products."
+    }
+  },
+  "relationship_maps": {
+    "system_membership": [
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "11QgYt9sLCa8PHxYL5G08Y"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "35ib7QHknC1gbhK4fZ5AuE"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "2jT8NL4L95G9iluRQBQihU"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "3vjz9c5Fb5190k_ftR1bq4"
+        },
+        "product": {
+          "global_id": "08bpFFGXbBThcfymG2F6lC"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "3Oqa13ctT1S9Gos5z2iqMq"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2i3YYqyor5M9rvnmjxwye2"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "35dmcv8QHDH98HjmucZZ0t"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2piiKPDfDB5hgl2$itCDkD"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2wukxj7NDD4xzAwstIxgJw"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "0Xtpf_V$PEZurjggw2zx9B"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1iNYBsn1H1FhmdNXHhOUoR"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1_0HYbZpj7pBrc26FgRhV6"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1suxIRPzH6RAlx66Y5wAHG"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "2cpjQo4kv3DB5mtNrO2pZM"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "3HhFvXsgn9Wur_iddqtgZz"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      },
+      {
+        "system": {
+          "global_id": "0fyoVtWx5E2hLFNTEl363T"
+        },
+        "product": {
+          "global_id": "1LfRB4Qyz9puMzYGdVbqo$"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelAssignsToGroup"
+      }
+    ],
+    "physical_connectivity": [
+      {
+        "from": {
+          "element": {
+            "global_id": "08bpFFGXbBThcfymG2F6lC"
+          },
+          "port_key": "Bathroom shower linear drain - FALA Olimp 900 / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "11QgYt9sLCa8PHxYL5G08Y"
+          },
+          "port_key": "FALA siphon and OD40 outlet - illustrative / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 14NqsDtnL1ZAgbC9IJnQCw"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "11QgYt9sLCa8PHxYL5G08Y"
+          },
+          "port_key": "FALA siphon and OD40 outlet - illustrative / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+          },
+          "port_key": "Bathroom shower 40 to 50 transition - proposed / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3fm1w4JVf6lQN_RvNQezPD"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3Fs9GzBV9Et8B1txFM8IDl"
+          },
+          "port_key": "Bathroom shower 40 to 50 transition - proposed / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2jT8NL4L95G9iluRQBQihU"
+          },
+          "port_key": "Bathroom shower DN50 inlet socket pipe / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2JkXCX2NPBjAhacT$laYaJ"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2jT8NL4L95G9iluRQBQihU"
+          },
+          "port_key": "Bathroom shower DN50 inlet socket pipe / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+          },
+          "port_key": "Bathroom shower DN50 downward bend / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 24A4AQ2e10zheBZMhJlHTG"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0MLZJRwjn1Y9xOYFULMoW7"
+          },
+          "port_key": "Bathroom shower DN50 downward bend / outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "35ib7QHknC1gbhK4fZ5AuE"
+          },
+          "port_key": "Bathroom shower DN50 single floor socket / inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1v7MOm50z9P8Xzqd23WprY"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0y$0sivYzFHvad8jmXsBBv"
+          },
+          "port_key": "Plain end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3sROYshsL6MPingMpU1wGE"
+          },
+          "port_key": "Socket mouth"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2PmnyOO$D5weYZJ76Y_mtD"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "17r_uRRPj1cwgeF7yPX3qo"
+          },
+          "port_key": "Plain end"
+        },
+        "to": {
+          "element": {
+            "global_id": "0y$0sivYzFHvad8jmXsBBv"
+          },
+          "port_key": "Socket mouth"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1An__fq5bDHOUqhB7b2Q0b"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1R1pla0cvEh9VeRazOmx5$"
+          },
+          "port_key": "Plain end"
+        },
+        "to": {
+          "element": {
+            "global_id": "17r_uRRPj1cwgeF7yPX3qo"
+          },
+          "port_key": "Socket mouth"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 10K54KkJD18uKUo9ho65vB"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2i3YYqyor5M9rvnmjxwye2"
+          },
+          "port_key": "Bathroom washer waste outlet / out1"
+        },
+        "to": {
+          "element": {
+            "global_id": "3HhFvXsgn9Wur_iddqtgZz"
+          },
+          "port_key": "Washer waste DN32 straight vertical socket pipe / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2QI0n5z8rAagZqmr9lVFiq"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3HhFvXsgn9Wur_iddqtgZz"
+          },
+          "port_key": "Washer waste DN32 straight vertical socket pipe / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2wukxj7NDD4xzAwstIxgJw"
+          },
+          "port_key": "Countertop waste DN32 45 wye / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2X3xqQVVP25eSFOtjM5cOv"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1iNYBsn1H1FhmdNXHhOUoR"
+          },
+          "port_key": "Bathroom washbasin waste outlet / out1"
+        },
+        "to": {
+          "element": {
+            "global_id": "3Oqa13ctT1S9Gos5z2iqMq"
+          },
+          "port_key": "Basin waste DN32 vertical socket pipe / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1gMQ9rKnv1UOvtipyxQm_p"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3Oqa13ctT1S9Gos5z2iqMq"
+          },
+          "port_key": "Basin waste DN32 vertical socket pipe / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1_0HYbZpj7pBrc26FgRhV6"
+          },
+          "port_key": "Basin waste DN32 turn into3percent run / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0Z_Ww188b8lP$SRPgpTWwu"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1_0HYbZpj7pBrc26FgRhV6"
+          },
+          "port_key": "Basin waste DN32 turn into3percent run / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2piiKPDfDB5hgl2$itCDkD"
+          },
+          "port_key": "Basin waste DN32 common socket run / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 231dFUUJ9Ehe3QwScrO39H"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2piiKPDfDB5hgl2$itCDkD"
+          },
+          "port_key": "Basin waste DN32 common socket run / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1LfRB4Qyz9puMzYGdVbqo$"
+          },
+          "port_key": "Basin waste DN32 turn toward wye / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1n38x0tsj9GAqKHSRaPIoi"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1LfRB4Qyz9puMzYGdVbqo$"
+          },
+          "port_key": "Basin waste DN32 turn toward wye / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2cpjQo4kv3DB5mtNrO2pZM"
+          },
+          "port_key": "Basin waste DN32 wye link / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2psY8aicDFggufDBeoHQUC"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2cpjQo4kv3DB5mtNrO2pZM"
+          },
+          "port_key": "Basin waste DN32 wye link / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "2wukxj7NDD4xzAwstIxgJw"
+          },
+          "port_key": "Countertop waste DN32 45 wye / in2"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2qTJlzWGrFweEB2mOqkL7d"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2wukxj7NDD4xzAwstIxgJw"
+          },
+          "port_key": "Countertop waste DN32 45 wye / out3"
+        },
+        "to": {
+          "element": {
+            "global_id": "35dmcv8QHDH98HjmucZZ0t"
+          },
+          "port_key": "Countertop waste DN32 wall foot bend / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0WM_Itydf8cBYfj8$zfoSh"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "35dmcv8QHDH98HjmucZZ0t"
+          },
+          "port_key": "Countertop waste DN32 wall foot bend / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1suxIRPzH6RAlx66Y5wAHG"
+          },
+          "port_key": "Countertop waste DN32 straight floor link / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3xGVT1$NjEYBoFmBen3vTQ"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1suxIRPzH6RAlx66Y5wAHG"
+          },
+          "port_key": "Countertop waste DN32 straight floor link / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+          },
+          "port_key": "Countertop waste HTR172720 eccentric50_32 / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 14aQFkvjn3EhMX18q59ryw"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1d4KnrwLrDc8boFKZ0w60_"
+          },
+          "port_key": "Countertop waste HTR172720 eccentric50_32 / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+          },
+          "port_key": "Countertop waste DN50 floor bend / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2A3CT6noXCDBC_gOLwsAq2"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1SQwSudZ52kxB3n9i5QOUb"
+          },
+          "port_key": "Countertop waste DN50 floor bend / out2"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Xtpf_V$PEZurjggw2zx9B"
+          },
+          "port_key": "Countertop waste DN50 single floor socket / in1"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3p7jJzcob9veK3Z8tcII3t"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1XdT7P8dz1dxw4_jTldDRn"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 1 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+          },
+          "port_key": "Bathroom manifold route · cold washer / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 3Z0h6FilX52vtwabmFNOZH"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0tXFTbq39D38wx2Aedhezl"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 3 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+          },
+          "port_key": "Bathroom manifold route · cold basin and existing WC tee / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 02cfAWn7j8luVR3_m_S1tK"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1HcIYHUwr1TPlBXKhqGpQr"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 5 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2M7cLVvc91svJvV6esQrOt"
+          },
+          "port_key": "Bathroom manifold route · cold hygiene shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1v1MUHkbDEGg6vIw0Rru$e"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0pDwuGGiP0bwaPRClRMKo6"
+          },
+          "port_key": "Bathroom cold potable-water manifold branch shutoff 7 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+          },
+          "port_key": "Bathroom manifold route · cold main shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0fKs_nLrDFgfwj0OLe_aXA"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0ylbZg2ErEkwXUWWbFquMi"
+          },
+          "port_key": "Bathroom hot potable-water manifold branch shutoff 2 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+          },
+          "port_key": "Bathroom manifold route · hot basin / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2XOOU2n6jA8BzrljKSaJoW"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "30THTnPr9DchslBrwNuRqJ"
+          },
+          "port_key": "Bathroom hot potable-water manifold branch shutoff 4 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+          },
+          "port_key": "Bathroom manifold route · hot hygiene shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1ktNzjx8f6EP_xQlsJnDBP"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "24VYIUI_9AzedSVc$28HFh"
+          },
+          "port_key": "Bathroom hot potable-water manifold branch shutoff 6 / branch outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2srFUBMi1EbumtqTF30wff"
+          },
+          "port_key": "Bathroom manifold route · hot main shower / manifold end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2PD0rxoXTA7OSTlDFLElNE"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "37zdG8_8n8n8z2o67QYa3B"
+          },
+          "port_key": "Bathroom manifold route · hot PP-R feed from boiler room / bathroom end"
+        },
+        "to": {
+          "element": {
+            "global_id": "1tUYUtXn99$94MQuhQ05Uo"
+          },
+          "port_key": "Bathroom manifold route · hot PP-R inlet transition / PP-R end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1mNrdJaFD3PhT49ZyZZZQN"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1tUYUtXn99$94MQuhQ05Uo"
+          },
+          "port_key": "Bathroom manifold route · hot PP-R inlet transition / valve end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3$MqQj0a5BDxVBivCp8O1N"
+          },
+          "port_key": "Bathroom hot potable-water manifold inlet shutoff / PP-R supply"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2Vz$TbVvXFTBR90DZlNNBg"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0zyuQ12Kb8OeZ5HkkPsTZG"
+          },
+          "port_key": "Bathroom manifold route · cold PP-R feed from boiler room / bathroom end"
+        },
+        "to": {
+          "element": {
+            "global_id": "0Z1VKoOV9369jTVo9tLyo$"
+          },
+          "port_key": "Bathroom manifold route · cold PP-R inlet transition / PP-R end"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1wAz_8GVf7Fvxjt0fh_QZL"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0Z1VKoOV9369jTVo9tLyo$"
+          },
+          "port_key": "Bathroom manifold route · cold PP-R inlet transition / valve end"
+        },
+        "to": {
+          "element": {
+            "global_id": "2IgQ2I$_j42vlr2VP7RL$Z"
+          },
+          "port_key": "Bathroom cold potable-water manifold inlet shutoff / PP-R supply"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 01De_ras5E4Boqd_ePr3Ke"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+          },
+          "port_key": "Bathroom manifold route · cold washer / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "1yeqGs38f98v_DciO2NZf5"
+          },
+          "port_key": "Washer PEX wall elbow - REHAU candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1zw8_da1P85ANhMPuQybiX"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+          },
+          "port_key": "Bathroom manifold route · cold basin and existing WC tee / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+          },
+          "port_key": "Bathroom basin cold tee to toilet - proposed / basin_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0z9nYdK$r2q8eeXsRyP2OY"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2M7cLVvc91svJvV6esQrOt"
+          },
+          "port_key": "Bathroom manifold route · cold hygiene shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "2716DH7yfDBuSK$HN0$GgW"
+          },
+          "port_key": "Bathroom hygiene shower cold wall outlet - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0xxj0xwUL5QOXSK0GLOemV"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+          },
+          "port_key": "Bathroom manifold route · cold main shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "06H7EFlUHFsQIIeHW03b1R"
+          },
+          "port_key": "Bathroom shower cold wall outlet - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2tasEAa_55chiFa5E_E5Fy"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+          },
+          "port_key": "Bathroom manifold route · hot basin / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "0eMgh_D9n7bfKF4aZV7PdC"
+          },
+          "port_key": "Bathroom basin hot PEX wall elbow - candidate / hot_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0XEayy9L56rhwPsj9BpfQF"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+          },
+          "port_key": "Bathroom manifold route · hot hygiene shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "39aAmK22TEq8Zn2jOAOF5T"
+          },
+          "port_key": "Bathroom hygiene shower hot wall outlet - candidate / hot_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0Jrgf$DxbBKu_izQnV4dDa"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2srFUBMi1EbumtqTF30wff"
+          },
+          "port_key": "Bathroom manifold route · hot main shower / fixture end"
+        },
+        "to": {
+          "element": {
+            "global_id": "088$tZRa50px4asJm5AWuA"
+          },
+          "port_key": "Bathroom shower hot wall outlet - candidate / hot_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 37DWqCdnz49AyPHHJT9g7l"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+          },
+          "port_key": "Bathroom basin cold tee to toilet - proposed / basin_upper_outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+          },
+          "port_key": "Bathroom basin cold PEX above toilet tee - proposed / cold_sink_tee_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1usxsXfRvCORo3p_H10mX7"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+          },
+          "port_key": "Bathroom basin cold PEX above toilet tee - proposed / cold_sink_outlet_end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3gtquuprr57B9JTL82bWfd"
+          },
+          "port_key": "Bathroom basin cold PEX wall elbow - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 0klyaQzbD1gPwht6Eczy69"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+          },
+          "port_key": "Bathroom basin cold tee to toilet - proposed / wc_branch_outlet"
+        },
+        "to": {
+          "element": {
+            "global_id": "2skbCCKGT3KvBrigipDPIy"
+          },
+          "port_key": "Bathroom toilet PEX branch from basin cold tee - proposed / tee_branch_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 2pXi5mt8X8cw6pgrVaGGf_"
+      },
+      {
+        "from": {
+          "element": {
+            "global_id": "2skbCCKGT3KvBrigipDPIy"
+          },
+          "port_key": "Bathroom toilet PEX branch from basin cold tee - proposed / toilet_outlet_end"
+        },
+        "to": {
+          "element": {
+            "global_id": "3gzIzGC3P158wPFtEMfhpY"
+          },
+          "port_key": "Bathroom toilet PEX wall elbow - candidate / cold_supply_inlet"
+        },
+        "status": "confirmed",
+        "evidence": "IfcRelConnectsPorts 1XHYhYqzv6b8HO0jyPmvpM"
+      }
+    ],
+    "geometry_dependencies": [
+      {
+        "dependent": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "input": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "input": {
+          "global_id": "3OuRQvYEP4PfT3mKQfCBsT"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "input": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "input": {
+          "global_id": "32HQrZo3r5qAOC5ZHSMacA"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3sT99C6_zFVfST16VKU1TJ"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3sT99C6_zFVfST16VKU1TJ"
+        },
+        "input": {
+          "global_id": "1608UVNz54RvjE8RIVOpi4"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1i_7u7sP52QRq$a2mtY7bA"
+        },
+        "input": {
+          "global_id": "1fzgZ6Ijz6YgEGpFz3FHSZ"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1i_7u7sP52QRq$a2mtY7bA"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "input": {
+          "global_id": "3OuRQvYEP4PfT3mKQfCBsT"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1aV5GPyRfEtvlYhnh9ictr"
+        },
+        "input": {
+          "global_id": "32HQrZo3r5qAOC5ZHSMacA"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1aV5GPyRfEtvlYhnh9ictr"
+        },
+        "input": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "input": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0dayxYjt93oudvhtmRs3zu"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0N9OBjhdv4I9M20c6wlHm6"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0N9OBjhdv4I9M20c6wlHm6"
+        },
+        "input": {
+          "global_id": "0F70$sN0P6fOzY_LCE_aQY"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3nmbxzjkfF_9UIBx4PA4uZ"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3nmbxzjkfF_9UIBx4PA4uZ"
+        },
+        "input": {
+          "global_id": "3vlyk5HN9B5BUginVF$PXp"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3nmbxzjkfF_9UIBx4PA4uZ"
+        },
+        "input": {
+          "global_id": "1aV5GPyRfEtvlYhnh9ictr"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1T2UIOo7b0cQzT3UvBGSV5"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1T2UIOo7b0cQzT3UvBGSV5"
+        },
+        "input": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1T2UIOo7b0cQzT3UvBGSV5"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0E7aMYwXjCMeNKQ3SDsOhc"
+        },
+        "input": {
+          "global_id": "1fzgZ6Ijz6YgEGpFz3FHSZ"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0E7aMYwXjCMeNKQ3SDsOhc"
+        },
+        "input": {
+          "global_id": "3Zj6eDx_P3$hCpR_W9fD6L"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0E7aMYwXjCMeNKQ3SDsOhc"
+        },
+        "input": {
+          "global_id": "1i_7u7sP52QRq$a2mtY7bA"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "386MOPtTHEGBFnSWTfHxWU"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "06zUzv8Bz3pOeXXbysOuDp"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0KBGoiDar19AxZOKyq2WNr"
+        },
+        "input": {
+          "global_id": "2MtPBvgCzC9fILVoobTSgn"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "387RL0K7LFN9SHegxGrxM4"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "1608UVNz54RvjE8RIVOpi4"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "3sT99C6_zFVfST16VKU1TJ"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "3$EzUISaz33RVxHAKGGB0m"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3zhSWDlLP2rP2weUElr9iX"
+        },
+        "input": {
+          "global_id": "1DYIh7Bmf0V8sc4lBQy_cP"
+        },
+        "dependency_kind": "chase_envelope",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3QKq9pRsD4jwZBfR$J0mkd"
+        },
+        "input": {
+          "global_id": "3gtquuprr57B9JTL82bWfd"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "input": {
+          "global_id": "3gzIzGC3P158wPFtEMfhpY"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+        },
+        "input": {
+          "global_id": "1XdT7P8dz1dxw4_jTldDRn"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Hc5oLMu9A58BFzw8zv1fn"
+        },
+        "input": {
+          "global_id": "1yeqGs38f98v_DciO2NZf5"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+        },
+        "input": {
+          "global_id": "0tXFTbq39D38wx2Aedhezl"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3Jqr4T_hDD2PbMxIK3SY1N"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2M7cLVvc91svJvV6esQrOt"
+        },
+        "input": {
+          "global_id": "1HcIYHUwr1TPlBXKhqGpQr"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2M7cLVvc91svJvV6esQrOt"
+        },
+        "input": {
+          "global_id": "2716DH7yfDBuSK$HN0$GgW"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+        },
+        "input": {
+          "global_id": "0pDwuGGiP0bwaPRClRMKo6"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "3vnLWRHPj0zw90CXu0dCc2"
+        },
+        "input": {
+          "global_id": "06H7EFlUHFsQIIeHW03b1R"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+        },
+        "input": {
+          "global_id": "0ylbZg2ErEkwXUWWbFquMi"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "1vYrD3zYX2zfptAe8C5YlY"
+        },
+        "input": {
+          "global_id": "0eMgh_D9n7bfKF4aZV7PdC"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+        },
+        "input": {
+          "global_id": "30THTnPr9DchslBrwNuRqJ"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0Be6DRhqrFZxRpHsAkjdCh"
+        },
+        "input": {
+          "global_id": "39aAmK22TEq8Zn2jOAOF5T"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2srFUBMi1EbumtqTF30wff"
+        },
+        "input": {
+          "global_id": "24VYIUI_9AzedSVc$28HFh"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2srFUBMi1EbumtqTF30wff"
+        },
+        "input": {
+          "global_id": "088$tZRa50px4asJm5AWuA"
+        },
+        "dependency_kind": "route_geometry",
+        "evidence": "Bathroom_RouteDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "01Ts6Na3H6cx7SQ9CsLrjj"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "01Ts6Na3H6cx7SQ9CsLrjj"
+        },
+        "input": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0fKnXuxubAMvz3XRtvpsUJ"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "0fKnXuxubAMvz3XRtvpsUJ"
+        },
+        "input": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2ltU4UstX9p8MS8EEvHhmO"
+        },
+        "input": {
+          "global_id": "1pzaEnmKPDYhR_4ZGg5789"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      },
+      {
+        "dependent": {
+          "global_id": "2ltU4UstX9p8MS8EEvHhmO"
+        },
+        "input": {
+          "global_id": "2skbCCKGT3KvBrigipDPIy"
+        },
+        "dependency_kind": "placement",
+        "evidence": "Bathroom_GeometryDependency"
+      }
+    ]
+  },
+  "operations": []
+}

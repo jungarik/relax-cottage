@@ -8,7 +8,7 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 2998
+      "objects": 2875
     },
     {
       "scene": "02 House - furniture",
@@ -18,17 +18,77 @@
         "Bathroom",
         "Boiler"
       ],
-      "objects": 1816
+      "objects": 2132
     }
   ],
-  "linked_geometry_instances": 1124,
-  "IFC_sha256_unchanged": "d11d7294850268bc1c5ddaa5d9f98bac63b44eb97b6bfa6cb7b36ea267654f48",
-  "source_object_count_preserved": 2196,
+  "linked_geometry_instances": 1677,
+  "IFC_sha256_unchanged": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4",
+  "source_object_count_preserved": 1306,
   "source_geometry_transforms_preserved": true,
+  "coordinate_frame_instances": {
+    "schematic:Kitchen": {
+      "ROOM_LOCAL": 0,
+      "PROJECT_WORLD": 206
+    },
+    "schematic:Bathroom": {
+      "ROOM_LOCAL": 625,
+      "PROJECT_WORLD": 24
+    },
+    "schematic:Boiler": {
+      "ROOM_LOCAL": 0,
+      "PROJECT_WORLD": 4
+    },
+    "furniture:Kitchen": {
+      "ROOM_LOCAL": 0,
+      "PROJECT_WORLD": 199
+    },
+    "furniture:Bathroom": {
+      "ROOM_LOCAL": 602,
+      "PROJECT_WORLD": 13
+    },
+    "furniture:Boiler": {
+      "ROOM_LOCAL": 0,
+      "PROJECT_WORLD": 4
+    }
+  },
   "sync": "linked geometry/materials and source transform constraints; rebuild after source replacement/new objects",
   "no_new_equipment_or_dimensions": true,
-  "derived_schematic_contours": 740,
+  "derived_schematic_contours": 710,
   "furniture_wall_bodies": "derived from current IFC B/C and measured A surfaces; source objects unchanged",
   "per_scene_cameras": true,
-  "source_storage": "Excluded SOURCE collection; authoring scenes reconstructed temporarily when needed"
+  "source_storage": "Excluded SOURCE collection; authoring scenes reconstructed temporarily when needed",
+  "manifest_state": "ACTIVE",
+  "manifest_sha256": "589bb56f79b98320d087b8ceae42fbde3ac50e7750619cbc4bf56767e03f54a7",
+  "scene_manifest_coverage": [
+    {
+      "scene": "01 House - schematic",
+      "expected_product_ids": 560,
+      "actual_product_ids": 560,
+      "missing_global_ids": [],
+      "unexpected_global_ids": [],
+      "hidden_expected_global_ids": [],
+      "retired_objects": [],
+      "duplicate_representations": [],
+      "broken_source_links": [],
+      "missing_source_keys": [],
+      "errors": [],
+      "services_enabled": true
+    },
+    {
+      "scene": "02 House - furniture",
+      "expected_product_ids": 555,
+      "actual_product_ids": 555,
+      "missing_global_ids": [],
+      "unexpected_global_ids": [],
+      "hidden_expected_global_ids": [],
+      "retired_objects": [],
+      "duplicate_representations": [],
+      "broken_source_links": [],
+      "missing_source_keys": [],
+      "errors": [],
+      "services_enabled": true
+    }
+  ],
+  "in_memory_non_view_objects_with_stable_keys_before_save": 1307,
+  "view_objects_without_stable_keys": 0
 }

@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "blender-scene-refresh-20261207-01",
+  "request_type": "change",
+  "request_text": "А можеш тепер перебудувати сцени в блендер з новим виправленим скриптом?",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [],
+    "elements": [
+      {"source_key": "pipeline:house-two-scene-build"},
+      {"source_key": "pipeline:scene-manifest"}
+    ]
+  },
+  "map_review": {
+    "system_membership": {"status": "not_applicable", "basis": "Only two existing Blender presentation scenes are rebuilt; IFC system membership is not changed."},
+    "physical_connectivity": {"status": "not_applicable", "basis": "Only two existing Blender presentation scenes are rebuilt; IFC physical connectivity is not changed."},
+    "geometry_dependencies": {"status": "reviewed", "basis": "The scene build reads the pinned IFC geometry and active two-scene manifest; it does not write to the IFC."}
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": [
+      {"dependent": {"source_key": "pipeline:house-two-scene-build"}, "input": {"source_key": "pipeline:authoritative-ifc-geometry"}, "dependency_kind": "placement", "status": "confirmed", "evidence": "IFC SHA-256 is pinned in this request."},
+      {"dependent": {"source_key": "pipeline:house-two-scene-build"}, "input": {"source_key": "pipeline:scene-manifest"}, "dependency_kind": "drawing_annotation", "status": "confirmed", "evidence": "Runner preflight validates the active per-scene manifest against the same IFC hash."}
+    ]
+  },
+  "operations": [
+    {
+      "operation_id": "refresh-approved-two-scene-blender-project",
+      "action": "create",
+      "target": {
+        "ifc_class": "ScenePresentationBuild",
+        "identity": {"source_key": "pipeline:blender-scene-refresh-20261207-01"},
+        "name": "Transactional refresh of the approved two Blender scenes"
+      },
+      "parameters": [
+        {"key": "scene_set", "value": "01 House - schematic; 02 House - furniture", "unit": "unitless", "reference": {"kind": "other", "status": "confirmed"}, "status": "confirmed", "provenance": "user_confirmed"},
+        {"key": "ifc_mutation", "value": false, "unit": "unitless", "reference": {"kind": "other", "status": "confirmed"}, "status": "confirmed", "provenance": "user_confirmed"},
+        {"key": "execution", "value": "scene_build_runner.run", "unit": "unitless", "reference": {"kind": "other", "status": "confirmed"}, "status": "confirmed", "provenance": "derived_from_confirmed_inputs"}
+      ],
+      "system_membership": {"status": "not_applicable"},
+      "ports": [],
+      "physical_connections": [],
+      "geometry_dependencies": [
+        {"input": {"source_key": "pipeline:authoritative-ifc-geometry"}, "dependency_kind": "placement"},
+        {"input": {"source_key": "pipeline:scene-manifest"}, "dependency_kind": "drawing_annotation"}
+      ],
+      "unresolved_questions": []
+    }
+  ]
+}

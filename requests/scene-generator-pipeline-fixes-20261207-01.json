@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "scene-generator-pipeline-fixes-20261207-01",
+  "request_type": "change",
+  "request_text": "Implement all corrections in the audit file in the recommended implementation order.",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [],
+    "elements": [
+      {"source_key": "pipeline:scripts/views/scene_manifest_contract.py"},
+      {"source_key": "pipeline:scripts/views/ifc_blender_geometry.py"},
+      {"source_key": "pipeline:scripts/views/scene_build_runner.py"},
+      {"source_key": "pipeline:scripts/validations/scene_geometry_contract.py"},
+      {"source_key": "pipeline:scripts/validations/atomic_file_transaction.py"},
+      {"source_key": "pipeline:tests/test_scene_pipeline_contracts.py"}
+    ]
+  },
+  "map_review": {
+    "system_membership": {"status": "not_applicable", "basis": "This change updates Blender scene-generation and validation code only; IFC system assignments are neither read for design changes nor modified."},
+    "physical_connectivity": {"status": "not_applicable", "basis": "This change updates Blender scene-generation and validation code only; IFC physical connections are unchanged."},
+    "geometry_dependencies": {"status": "reviewed", "basis": "The pipeline will consume existing IFC geometry as read-only input and record explicit source-to-view dependencies; no IFC dependency relationship is changed."}
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": []
+  },
+  "operations": [
+    {
+      "operation_id": "implement-deterministic-scene-pipeline",
+      "action": "create",
+      "target": {
+        "ifc_class": "SceneGenerationPipeline",
+        "identity": {"source_key": "pipeline:house-two-scene-build"},
+        "name": "Deterministic IFC-derived Blender scene pipeline"
+      },
+      "parameters": [
+        {"key": "scope", "value": "two approved saved scenes only", "unit": "unitless", "reference": {"kind": "other", "status": "confirmed"}, "status": "confirmed", "provenance": "user_confirmed"},
+        {"key": "ifc_mutation", "value": false, "unit": "unitless", "reference": {"kind": "other", "status": "confirmed"}, "status": "confirmed", "provenance": "user_confirmed"},
+        {"key": "implementation_order", "value": "1 duplicate and stale coverage validation; 2 explicit-unit IFC geometry adapter; 3 staged runner with rollback and reopen verification; 4 geometry fidelity checks; 5 focused failure fixtures", "unit": "ordered description", "reference": {"kind": "other", "status": "confirmed"}, "status": "confirmed", "provenance": "user_confirmed"}
+      ],
+      "system_membership": {"status": "not_applicable"},
+      "ports": [],
+      "physical_connections": [],
+      "geometry_dependencies": [
+        {"input": {"source_key": "pipeline:authoritative-ifc-geometry"}, "dependency_kind": "placement"},
+        {"input": {"source_key": "pipeline:active-two-scene-manifest"}, "dependency_kind": "drawing_annotation"}
+      ],
+      "unresolved_questions": []
+    }
+  ]
+}

@@ -1,0 +1,278 @@
+{
+  "schema": "ifc-electrical-chase-measurements/2",
+  "source_ifc": "C:\\temp\\kitchen\\models\\house.ifc",
+  "wall": {
+    "name": "Bathroom",
+    "global_id": "1ZyoEHs6r18vbMzI5PSjrJ",
+    "type": "IfcSpace",
+    "length_mm": 2093.0,
+    "local_axis": "y",
+    "direction": -1,
+    "datum_product": "Bathroom Wall B",
+    "datum_global_id": "3MaUm79OD1xeUC6DPkUc$M",
+    "datum_world_coordinate_mm": 1893.0,
+    "floor_datum_world_z_mm": 20.0,
+    "ceiling_source": {
+      "product_name": "Bathroom",
+      "global_id": "1ZyoEHs6r18vbMzI5PSjrJ",
+      "property_set": "Bathroom_Survey",
+      "start_property": "CeilingHeightAtWallBMm",
+      "start_height_mm": 2200,
+      "end_property": "CeilingHeightAtWallAMm",
+      "end_height_mm": 2700,
+      "interpolation": "linear_from_A_to_B",
+      "height_reference": "rough_screed_top_to_ceiling",
+      "start_reference": "Bathroom Wall B / wall D corner",
+      "end_reference": "door-side Bathroom Wall A / wall D corner"
+    },
+    "ceiling_profile_local": [
+      {
+        "u_from_datum_mm": 0.0,
+        "height_from_floor_datum_mm": 2200.0,
+        "reference": "Bathroom Wall B / wall D corner"
+      },
+      {
+        "u_from_datum_mm": 2093.0,
+        "height_from_floor_datum_mm": 2700.0,
+        "reference": "door-side Bathroom Wall A / wall D corner"
+      }
+    ]
+  },
+  "measurement_rules": {
+    "datum": "ceiling",
+    "endpoint_tolerance_mm": 5.0,
+    "dimension_rounding_mm": "nearest integer",
+    "clearance": "ceiling_profile_height - chase_axis_height"
+  },
+  "chases": [
+    {
+      "code": "D1",
+      "ifc_global_id": "06zUzv8Bz3pOeXXbysOuDp",
+      "ifc_name": "Bathroom wall D level chase from wall B - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1796.0,
+          "height_from_floor_datum_mm": 2247.5,
+          "ceiling_height_from_floor_datum_mm": 2629.0,
+          "clearance_to_ceiling_mm": 381.6
+        },
+        {
+          "u_from_datum_mm": 2009.0,
+          "height_from_floor_datum_mm": 2247.5,
+          "ceiling_height_from_floor_datum_mm": 2679.9,
+          "clearance_to_ceiling_mm": 432.5
+        }
+      ]
+    },
+    {
+      "code": "D2",
+      "ifc_global_id": "386MOPtTHEGBFnSWTfHxWU",
+      "ifc_name": "Bathroom wall D direct chase from B to box 4 - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 0.0,
+          "height_from_floor_datum_mm": 2065.0,
+          "ceiling_height_from_floor_datum_mm": 2200.0,
+          "clearance_to_ceiling_mm": 135.0
+        },
+        {
+          "u_from_datum_mm": 1796.0,
+          "height_from_floor_datum_mm": 2247.5,
+          "ceiling_height_from_floor_datum_mm": 2629.0,
+          "clearance_to_ceiling_mm": 381.6
+        }
+      ]
+    },
+    {
+      "code": "D3",
+      "ifc_global_id": "2f4SqazhjENhr$P4HB1z6w",
+      "ifc_name": "Bathroom entrance central cable chase - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1938.0,
+          "height_from_floor_datum_mm": 934.0,
+          "ceiling_height_from_floor_datum_mm": 2663.0,
+          "clearance_to_ceiling_mm": 1729.0
+        },
+        {
+          "u_from_datum_mm": 1938.0,
+          "height_from_floor_datum_mm": 2247.5,
+          "ceiling_height_from_floor_datum_mm": 2663.0,
+          "clearance_to_ceiling_mm": 415.5
+        }
+      ]
+    },
+    {
+      "code": "D4",
+      "ifc_global_id": "1Y5X0leT116xvWfcnOjA3q",
+      "ifc_name": "Bathroom entrance floor heating downward chase - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1796.0,
+          "height_from_floor_datum_mm": -0.0,
+          "ceiling_height_from_floor_datum_mm": 2629.0,
+          "clearance_to_ceiling_mm": 2629.0
+        },
+        {
+          "u_from_datum_mm": 1796.0,
+          "height_from_floor_datum_mm": 866.0,
+          "ceiling_height_from_floor_datum_mm": 2629.0,
+          "clearance_to_ceiling_mm": 1763.0
+        }
+      ]
+    },
+    {
+      "code": "D5",
+      "ifc_global_id": "1MGxEuEqT2oRwguw1dy7p5",
+      "ifc_name": "Bathroom wall D backboxes D-01 to D-02 chase link - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": false,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1973.5,
+          "height_from_floor_datum_mm": 887.5,
+          "ceiling_height_from_floor_datum_mm": 2671.5,
+          "clearance_to_ceiling_mm": 1784.0
+        },
+        {
+          "u_from_datum_mm": 1973.5,
+          "height_from_floor_datum_mm": 912.5,
+          "ceiling_height_from_floor_datum_mm": 2671.5,
+          "clearance_to_ceiling_mm": 1759.0
+        }
+      ]
+    },
+    {
+      "code": "D6",
+      "ifc_global_id": "2klgLvA2n9guGpjfL4Yiqy",
+      "ifc_name": "Bathroom wall D backboxes D-02 to D-03 chase link - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": false,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1902.5,
+          "height_from_floor_datum_mm": 887.5,
+          "ceiling_height_from_floor_datum_mm": 2654.5,
+          "clearance_to_ceiling_mm": 1767.0
+        },
+        {
+          "u_from_datum_mm": 1902.5,
+          "height_from_floor_datum_mm": 912.5,
+          "ceiling_height_from_floor_datum_mm": 2654.5,
+          "clearance_to_ceiling_mm": 1742.0
+        }
+      ]
+    },
+    {
+      "code": "D7",
+      "ifc_global_id": "1tTBJhToXBCeMpSe$8o2A5",
+      "ifc_name": "Bathroom wall D ceiling chase to main light - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 1054.7,
+          "height_from_floor_datum_mm": 2162.2,
+          "ceiling_height_from_floor_datum_mm": 2451.9,
+          "clearance_to_ceiling_mm": 289.8
+        },
+        {
+          "u_from_datum_mm": 1054.7,
+          "height_from_floor_datum_mm": 2347.6,
+          "ceiling_height_from_floor_datum_mm": 2451.9,
+          "clearance_to_ceiling_mm": 104.4
+        }
+      ]
+    },
+    {
+      "code": "D8",
+      "ifc_global_id": "2bo6$7uzL0GfYhEQCz1PRX",
+      "ifc_name": "Bathroom wall D ceiling chase to shower lights - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension_in_schedule": true,
+      "axis_endpoints": [
+        {
+          "u_from_datum_mm": 645.0,
+          "height_from_floor_datum_mm": 2120.5,
+          "ceiling_height_from_floor_datum_mm": 2354.1,
+          "clearance_to_ceiling_mm": 233.5
+        },
+        {
+          "u_from_datum_mm": 645.0,
+          "height_from_floor_datum_mm": 2309.6,
+          "ceiling_height_from_floor_datum_mm": 2354.1,
+          "clearance_to_ceiling_mm": 44.5
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "code": "D-01",
+      "ifc_global_id": "2nLiBDgvH0FPlGgTRRI_Vv",
+      "ifc_name": "Bathroom entrance backbox light",
+      "centre_u_mm": 2009.0,
+      "centre_height_mm": 900.0
+    },
+    {
+      "code": "D-02",
+      "ifc_global_id": "0gKo0Wnb977hP2vFFIXM1F",
+      "ifc_name": "Bathroom entrance backbox fan",
+      "centre_u_mm": 1938.0,
+      "centre_height_mm": 900.0
+    },
+    {
+      "code": "D-03",
+      "ifc_global_id": "3szvPsF0vC2QC8oSNPj8kP",
+      "ifc_name": "Bathroom entrance backbox floor thermostat",
+      "centre_u_mm": 1867.0,
+      "centre_height_mm": 900.0
+    },
+    {
+      "code": "D-04",
+      "ifc_global_id": "0kgZhTkzP5gusWtRMXnlNy",
+      "ifc_name": "Bathroom entrance backbox position 4",
+      "centre_u_mm": 1796.0,
+      "centre_height_mm": 900.0
+    },
+    {
+      "code": "JB-01",
+      "ifc_global_id": "2TBYmO8KX4wgSKrk6Qf0ag",
+      "ifc_name": "Bathroom wall D upper junction box above backbox 1",
+      "centre_u_mm": 2009.0,
+      "centre_height_mm": 2247.5
+    },
+    {
+      "code": "JB-02",
+      "ifc_global_id": "2mKxtGiL12AP5GG6olQAMq",
+      "ifc_name": "Bathroom wall D junction box at upper chase junction",
+      "centre_u_mm": 1938.0,
+      "centre_height_mm": 2247.5
+    },
+    {
+      "code": "JB-03",
+      "ifc_global_id": "3ha3KewKv70hNIMwu60xMC",
+      "ifc_name": "Bathroom wall D upper junction box above backbox 3",
+      "centre_u_mm": 1867.0,
+      "centre_height_mm": 2247.5
+    },
+    {
+      "code": "JB-04",
+      "ifc_global_id": "1tWUp_7zn1l8H7ewfBRiTO",
+      "ifc_name": "Bathroom wall D upper junction box above backbox 4",
+      "centre_u_mm": 1796.0,
+      "centre_height_mm": 2247.5
+    }
+  ],
+  "warnings": [
+    "Separate IfcWall D geometry is missing; wall outline uses the IFC space boundary."
+  ]
+}

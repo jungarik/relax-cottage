@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "bathroom-source-frame-20261207",
+  "request_type": "change",
+  "request_text": "Correct misplaced shower partition in Blender and prevent implicit coordinate frames for future bathroom sources and edits.",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [
+      {
+        "source_key": "room:boiler"
+      },
+      {
+        "source_key": "room:bathroom"
+      }
+    ],
+    "elements": [
+      {
+        "global_id": "089AhNNCPE2BWysfMLTlQH"
+      }
+    ]
+  },
+  "map_review": {
+    "system_membership": {
+      "status": "not_applicable",
+      "basis": "This is a presentation-room classification correction; IFC system assignments are not changed."
+    },
+    "physical_connectivity": {
+      "status": "not_applicable",
+      "basis": "This is a presentation-room classification correction; IFC physical connections are not changed."
+    },
+    "geometry_dependencies": {
+      "status": "reviewed",
+      "basis": "Bathroom presentations depend on the source frame and the room-to-project transform."
+    }
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": [
+      {
+        "dependent": {
+          "source_key": "view:bathroom-source-frame"
+        },
+        "input": {
+          "source_key": "pipeline:active-two-scene-manifest"
+        },
+        "dependency_kind": "drawing_annotation",
+        "status": "confirmed",
+        "evidence": "The two general scenes are compiled from the active per-scene manifest."
+      },
+      {
+        "dependent": {
+          "source_key": "view:bathroom-source-frame"
+        },
+        "input": {
+          "source_key": "pipeline:source-coordinate-frame-contract"
+        },
+        "dependency_kind": "placement",
+        "status": "confirmed",
+        "evidence": "Scene copies must use the identity frame for PROJECT_WORLD sources and the bathroom coordination frame for ROOM_LOCAL sources."
+      }
+    ]
+  },
+  "operations": [
+    {
+      "operation_id": "require-source-frame",
+      "action": "create",
+      "target": {
+        "ifc_class": "ScenePresentationRule",
+        "identity": {
+          "source_key": "view:bathroom-source-frame"
+        },
+        "name": "Require an explicit or verified legacy frame"
+      },
+      "parameters": [
+        {
+          "key": "SceneCoordinateFrame",
+          "value": "PROJECT_WORLD for IFC-synchronized sources; ROOM_LOCAL for room-authored sources; apply the room transform exactly once",
+          "unit": "unitless",
+          "reference": {
+            "kind": "other",
+            "status": "confirmed"
+          },
+          "status": "derived",
+          "provenance": "derived_from_confirmed_inputs",
+          "evidence": "IFC-synchronized source world bounds match the IFC shape before view compilation."
+        }
+      ],
+      "system_membership": {
+        "status": "not_applicable"
+      },
+      "ports": [],
+      "physical_connections": [],
+      "geometry_dependencies": [
+        {
+          "input": {
+            "source_key": "pipeline:source-coordinate-frame-contract"
+          },
+          "dependency_kind": "placement"
+        }
+      ],
+      "unresolved_questions": []
+    }
+  ]
+}

@@ -27,7 +27,7 @@
     "Kitchen and Bathroom - survey preview",
     "Scene"
   ],
-  "IFC_sha256_unchanged": "d11d7294850268bc1c5ddaa5d9f98bac63b44eb97b6bfa6cb7b36ea267654f48",
+  "IFC_sha256_unchanged": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4",
   "critical_nodes_visible_and_positioned": [
     "Kitchen existing sewer outlet \u00d850 at rough screed",
     "Bathroom wall C existing junction box 1",
@@ -39,17 +39,17 @@
   ],
   "object_geometry_material_camera_light_data_deleted": false,
   "before": {
-    "scenes": 13,
-    "objects": 4284,
-    "meshes": 1799,
-    "curves": 4733,
-    "file_bytes": 17057271
+    "scenes": 12,
+    "objects": 3706,
+    "meshes": 1077,
+    "curves": 1619,
+    "file_bytes": 6537736
   },
   "after": {
-    "scenes": 3,
-    "objects": 4284,
-    "meshes": 1799,
-    "curves": 4733,
-    "file_bytes": 17057271
+    "scenes": 2,
+    "objects": 3706,
+    "meshes": 1077,
+    "curves": 1619,
+    "file_bytes": 6537736
   }
 }

@@ -1,0 +1,143 @@
+{
+  "ifc": "models/house.ifc",
+  "output": "models/drawings/Bathroom Wall D electrical axonometric.svg",
+  "title": "САНВУЗОЛ · СТІНА D · ЕЛЕКТРИЧНІ ШТРОБИ",
+  "subtitle": "Аксонометрія осей штроб і коробок на стіні D",
+  "description": "IFC-derived wall-D chase axes and markers. The sloped ceiling profile is read from the Bathroom_Survey property set on the Bathroom IfcSpace.",
+  "footer": "Осі та коробки — house.ifc. Стеля D інтерпольована за IFC-відмітками 2200 мм біля стіни B і 2700 мм біля стіни A.",
+  "wall_name": "Bathroom",
+  "datum_wall_name": "Bathroom Wall B",
+  "c_wall_name": "Bathroom Wall B",
+  "axis": "y",
+  "direction": -1,
+  "datum_side": "min",
+  "view_side": "max",
+  "depth_sign": 1,
+  "scale": 250,
+  "origin_x": 620,
+  "origin_y": 650,
+  "floor_depth": 0.9,
+  "zone_half_width": 0.055,
+  "show_zones": true,
+  "legend_x": 1230,
+  "page_width": 1900,
+  "page_height": 1250,
+  "legend_notes": [
+    "Для трас уздовж стіни: край 1 біля B, край 2 біля дверного кута A; вертикальні — знизу догори.",
+    "Стеля санвузла похила: 2200 мм біля B → 2700 мм біля A (IFC).",
+    "Пунктир — вісь; сіра зона — зона штроби. Кабелів немає.",
+    "Окрема геометрія IfcWall D відсутня; контур D показаний за IFC-простором."
+  ],
+  "chases": [
+    {
+      "code": "D1",
+      "ifc_name": "Bathroom wall D level chase from wall B - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": true
+    },
+    {
+      "code": "D2",
+      "ifc_name": "Bathroom wall D direct chase from B to box 4 - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": true
+    },
+    {
+      "code": "D3",
+      "ifc_name": "Bathroom entrance central cable chase - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": true
+    },
+    {
+      "code": "D4",
+      "ifc_name": "Bathroom entrance floor heating downward chase - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": true
+    },
+    {
+      "code": "D5",
+      "ifc_name": "Bathroom wall D backboxes D-01 to D-02 chase link - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": false
+    },
+    {
+      "code": "D6",
+      "ifc_name": "Bathroom wall D backboxes D-02 to D-03 chase link - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": false
+    },
+    {
+      "code": "D7",
+      "ifc_name": "Bathroom wall D ceiling chase to main light - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": true
+    },
+    {
+      "code": "D8",
+      "ifc_name": "Bathroom wall D ceiling chase to shower lights - proposed recess",
+      "section": "25 × 25 mm",
+      "dimension": true
+    }
+  ],
+  "devices": [
+    {
+      "code": "D-01",
+      "ifc_name": "Bathroom entrance backbox light",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "D-02",
+      "ifc_name": "Bathroom entrance backbox fan",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "D-03",
+      "ifc_name": "Bathroom entrance backbox floor thermostat",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "D-04",
+      "ifc_name": "Bathroom entrance backbox position 4",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "JB-01",
+      "ifc_name": "Bathroom wall D upper junction box above backbox 1",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "JB-02",
+      "ifc_name": "Bathroom wall D junction box at upper chase junction",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "JB-03",
+      "ifc_name": "Bathroom wall D upper junction box above backbox 3",
+      "kind": "subrozetnik"
+    },
+    {
+      "code": "JB-04",
+      "ifc_name": "Bathroom wall D upper junction box above backbox 4",
+      "kind": "subrozetnik"
+    }
+  ],
+  "dimension_datum": "ceiling",
+  "dimension_endpoint_tolerance_mm": 5,
+  "dimension_layout": "schedule",
+  "show_wall_height_dimension": false,
+  "wall_end_reference": {
+    "product_name": "Bathroom Wall A",
+    "side": "max"
+  },
+  "ceiling_profile_source": {
+    "product_name": "Bathroom",
+    "pset_name": "Bathroom_Survey",
+    "start_property": "CeilingHeightAtWallBMm",
+    "end_property": "CeilingHeightAtWallAMm",
+    "slope_property": "CeilingSlope",
+    "height_reference_pset": "Bathroom_ConstructionSurvey",
+    "start_reference": "Bathroom Wall B / wall D corner",
+    "end_reference": "door-side Bathroom Wall A / wall D corner"
+  },
+  "measurement_output": "models/drawings/measurements/Bathroom Wall D electrical measurements.json",
+  "ceiling_profile_label": "Профіль стелі: B 2200 мм → A 2700 мм"
+}

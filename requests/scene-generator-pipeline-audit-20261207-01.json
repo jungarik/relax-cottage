@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "scene-generator-pipeline-audit-20261207-01",
+  "request_type": "audit",
+  "request_text": "В цьому і проблема ці скрипти мають невідповідності баги та пропуски, тому сцени інколи виходять не зовсім точні. Ці скрипти потрібно покращувати якось, я поки не знаю як.",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [],
+    "elements": [
+      {"source_key": "script:scripts/views/house_scene_views.py"},
+      {"source_key": "script:scripts/views/scene_manifest_contract.py"},
+      {"source_key": "script:scripts/views/two_scene_workspace.py"},
+      {"source_key": "script:scripts/views/room_coordination.py"}
+    ]
+  },
+  "map_review": {
+    "system_membership": {"status": "unknown", "basis": "This is a read-only audit of the scene-generation pipeline; IFC system-membership edges are outside this audit and will not be changed."},
+    "physical_connectivity": {"status": "unknown", "basis": "This is a read-only audit of the scene-generation pipeline; IFC physical-connectivity edges are outside this audit and will not be changed."},
+    "geometry_dependencies": {"status": "unknown", "basis": "The audit will inspect how the view pipeline consumes geometry dependencies but will not change IFC dependency relationships."}
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": []
+  },
+  "operations": []
+}

@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "request_id": "blender-bathroom-scene-refresh-20261206-01",
+  "request_type": "audit",
+  "request_text": "А ти можеш оновити тепер сцену в блендер?",
+  "source_ifc": {
+    "path": "models/house.ifc",
+    "sha256": "73f41c2a7fbefb76fa27e58e95349547485404ce5f160a7f689f1da036c1c6e4"
+  },
+  "scope": {
+    "rooms": [
+      {"global_id": "1ZyoEHs6r18vbMzI5PSjrJ"}
+    ],
+    "elements": [
+      {"global_id": "3s7LxHGMD9xA8F2Nbb4kGF"},
+      {"global_id": "3WDeTwTNv1gAN_b_OkkEBE"},
+      {"global_id": "3GXxKrJ$1CzBOQ4kr$b$xw"},
+      {"global_id": "1JjWEJDcDErvmnE2nBSTic"},
+      {"global_id": "1F0C1MEDXMzB4Gg67EYmIq"},
+      {"global_id": "23iZZaOpvRlAE4rN3JMAVU"},
+      {"global_id": "2jeGozannMPPzJv5JxnJTo"},
+      {"global_id": "2qnqnSRH5TlfhDZIJuCpNH"},
+      {"global_id": "3aCHpNoMXS28_GdtJ7Ky2B"},
+      {"global_id": "3nevMWH1LRWx_jmpZ4aw50"}
+    ]
+  },
+  "map_review": {
+    "system_membership": {"status": "reviewed", "basis": "No IFC relationships are changed by this scene refresh; reuse the current IFC assignments."},
+    "physical_connectivity": {"status": "reviewed", "basis": "No physical connection edges are changed by this scene refresh."},
+    "geometry_dependencies": {"status": "reviewed", "basis": "Bathroom XPS display derives from its current IFC covering geometry; deleted curb products have no current IFC geometry."}
+  },
+  "relationship_maps": {
+    "system_membership": [],
+    "physical_connectivity": [],
+    "geometry_dependencies": []
+  },
+  "operations": []
+}

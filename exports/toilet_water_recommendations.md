@@ -21,4 +21,4 @@
 - За наступною вказівкою користувача заглиблення в стіні B змодельовані: горизонтальна штроба549x35x25мм, кишеня трійника60x80x30мм і кишеня водорозетки80x60x30мм. XPS не вирізаний. Це модельна пропозиція під кандидатні комплектуючі; допустимість штроби в несучій стіні потребує окремої перевірки. Деталі: `exports/shower_and_toilet_water_recesses.md`.
 - Перевірити спільну витрату умивальника та наповнення бачка для кандидатного підводу Ø16. Остаточні товщина стінки труби, модель/розміри трійника та діаметри його портів залишаються невибраними; геометрія трійника схематична, не для виготовлення.
 
-Авторитетний запис: `Bathroom_ToiletWaterConnection` у `models/house.ifc`. Генератор: `scripts/bathroom_toilet_water.py`, запуск після `bathroom_basin_water.py`. Повторний запуск зберігає GlobalIds. Результати перевірок: `exports/toilet_water_proposal.json`.
+Авторитетний запис: `Bathroom_ToiletWaterConnection` у `models/house.ifc`. Генератор: `scripts/generators/bathroom_toilet_water.py`, запуск після `bathroom_basin_water.py`. Повторний запуск зберігає GlobalIds. Результати перевірок: `exports/toilet_water_proposal.json`.
